@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LiquidGlassHeader } from "@/components/ui/LiquidGlass";
 
 const LIENS = [
-  { id: "pourquoi", label: "Pourquoi BUILD" },
+  { id: "pour-qui", label: "Pour qui" },
   { id: "contenu", label: "Ce que tu reçois" },
   { id: "prix", label: "Prix" },
   { id: "faq", label: "Questions" },
@@ -23,12 +23,11 @@ export function DaNav({ loggedIn, homeBase = "" }: { loggedIn: boolean; homeBase
         {LIENS.map((l) => (
           <a key={l.id} href={`${homeBase}#${l.id}`}>{l.label}</a>
         ))}
-        <Link href="/ressources">Ressources</Link>
       </nav>
       {loggedIn ? (
         <Link className="btn btn--p btn--s" href="/dashboard">Mon espace</Link>
       ) : (
-        <Link className="btn btn--p btn--s" href="/login?mode=signup">Commencer</Link>
+        <Link className="btn btn--p btn--s" href="/login?mode=signup">Bloc 1 gratuit</Link>
       )}
     </LiquidGlassHeader>
   );

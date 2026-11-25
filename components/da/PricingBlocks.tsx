@@ -14,6 +14,7 @@ import {
 import { getOfferFacts, selectPricingView } from "@/lib/pricingView";
 import { DaIcon } from "./DaIcon";
 import { Tile } from "./Tile";
+import { ToolLogo } from "@/components/ToolLogo";
 
 /** Bouton d'achat : un vrai lien, ou un bouton visiblement éteint avec une phrase honnête. Jamais un lien mort. */
 function BuyButton({ href, tone, describedBy, children }: { href: string | null; tone: "btn--p" | "btn--g"; describedBy: string; children: ReactNode }) {
@@ -39,11 +40,17 @@ function Prix({ amount, lines }: { amount: number; lines: [string, string] }) {
   );
 }
 
-function Liste({ items }: { items: string[] }) {
+type Ligne = { texte: string; logo?: string; icone?: "play" | "check" | "skill" };
+
+/** Une ligne = un repère visuel (logo connu ou pictogramme) et quelques mots. Le visiteur parcourt, il ne lit pas. */
+function Liste({ items }: { items: Ligne[] }) {
   return (
-    <ul className="offre__liste">
+    <ul className="offre__liste offre__liste--vis">
       {items.map((item) => (
-        <li key={item}><DaIcon name="check" /><span>{item}</span></li>
+        <li key={item.texte}>
+          <span className="offre__repere">{item.logo ? <ToolLogo name={item.logo} size={64} /> : <DaIcon name={item.icone ?? "check"} />}</span>
+          <span>{item.texte}</span>
+        </li>
       ))}
     </ul>
   );
@@ -70,16 +77,18 @@ export function PricingBlocks({ tier, links, unverified = false }: { tier: strin
                 <Tile logo="figma" size={78} />
               </div>
               <div className="offre__nom"><h3 className="t-2" id="px-f">{FONDATIONS_LABEL}</h3></div>
+              <p className="offre__pour">Pour poser le socle business</p>
               <Prix amount={FONDATIONS_PRICE} lines={["paiement unique", "accès à vie"]} />
               <Liste
                 items={[
-                  "Fondations et LA DISTILLATION en vidéo",
-                  `${facts.skillsFondations} skills prêts à l'emploi`,
-                  "Ton premier résultat à présenter",
-                  "Ton assistant IA connaît ton contenu",
+                  { icone: "play", texte: "Le socle business en vidéo" },
+                  { logo: "Claude Code", texte: `${facts.skillsFondations} skills prêts à l'emploi` },
+                  { icone: "check", texte: "Un premier résultat à montrer" },
+                  { logo: "BUILD", texte: "Un assistant qui connaît le cours" },
                 ]}
               />
-              <BuyButton href={links.fondations} tone="btn--g" describedBy="px-f-off">Prendre {FONDATIONS_LABEL}</BuyButton>
+              <BuyButton href={links.fondations} tone="btn--g" describedBy="px-f-off">Commencer avec {FONDATIONS_LABEL}</BuyButton>
+              <p className="offre__rassure">Paiement unique et sécurisé par Stripe.</p>
             </article>
           ) : null}
           {show("coffre") ? (
@@ -95,16 +104,18 @@ export function PricingBlocks({ tier, links, unverified = false }: { tier: strin
                 <h3 className="t-2" id="px-c">{COFFRE_LABEL}</h3>
                 <span className="offre__rec">Recommandé</span>
               </div>
+              <p className="offre__pour">Pour le prestataire et le spécialiste métier</p>
               <Prix amount={COFFRE_PRICE} lines={["paiement unique", "accès à vie"]} />
               <Liste
                 items={[
-                  `Fondations et les ${facts.blocs} blocs en vidéo`,
-                  `Les ${facts.skillsCoffre} skills d'Orsayn, dont ORACLE`,
-                  "Hermes Agent et la méthode agentique",
-                  "Ton assistant IA connaît tout BUILD",
+                  { icone: "play", texte: `Fondations + ${facts.blocs} blocs en vidéo` },
+                  { logo: "Claude Code", texte: `Les ${facts.skillsCoffre} skills d'Orsayn` },
+                  { logo: "Hermes Agent", texte: "Un agent IA qui travaille pour toi" },
+                  { logo: "BUILD", texte: "Un assistant qui connaît tout BUILD" },
                 ]}
               />
-              <BuyButton href={links.coffre} tone="btn--p" describedBy="px-c-off">Prendre {COFFRE_LABEL}</BuyButton>
+              <BuyButton href={links.coffre} tone="btn--p" describedBy="px-c-off">Ouvrir {COFFRE_LABEL}</BuyButton>
+              <p className="offre__rassure">Paiement unique et sécurisé par Stripe. Tu peux commencer par Fondations et payer la différence plus tard.</p>
             </article>
           ) : null}
         </div>
@@ -141,10 +152,10 @@ export function PricingBlocks({ tier, links, unverified = false }: { tier: strin
             <p className="px-gain">Tu as déjà {FONDATIONS_LABEL}. Tu ajoutes :</p>
             <Liste
               items={[
-                `Les ${facts.blocs} blocs en vidéo`,
-                `${facts.skillsExtra} skills de plus, dont ORACLE`,
-                "Hermes Agent et la méthode agentique",
-                "Ton assistant IA connaît tout BUILD",
+                { icone: "play", texte: `Les ${facts.blocs} blocs en vidéo` },
+                { logo: "Claude Code", texte: `${facts.skillsExtra} skills de plus` },
+                { logo: "Hermes Agent", texte: "Un agent IA qui travaille pour toi" },
+                { logo: "BUILD", texte: "Un assistant qui connaît tout BUILD" },
               ]}
             />
             {/* Le lien Stripe du complément n'est jamais dans la page : la porte serveur décide selon le niveau du compte. */}

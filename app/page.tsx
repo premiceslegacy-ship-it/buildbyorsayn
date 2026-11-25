@@ -4,8 +4,10 @@ import Link from "next/link";
 import { DaRoot } from "@/components/da/DaRoot";
 import { DaNav } from "@/components/da/DaNav";
 import { DaFooter } from "@/components/da/DaFooter";
-import { DaIcon } from "@/components/da/DaIcon";
-import { HeroScene } from "@/components/da/HeroScene";
+import { CitationsIA } from "@/components/da/CitationsIA";
+import { SonTitre } from "@/components/da/SonTitre";
+import { MotAnime } from "@/components/da/MotAnime";
+import { PourQui } from "@/components/da/PourQui";
 import { LandingBento } from "@/components/da/LandingBento";
 import { PricingSection } from "@/components/da/PricingSection";
 import { FreeResourcesTeaser } from "@/components/da/FreeResourcesTeaser";
@@ -15,8 +17,8 @@ import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { getCheckoutLinks } from "@/lib/checkoutLinks";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
-const PAGE_TITLE = "Construis un vrai projet avec l'IA, puis apprends à le refaire | BUILD";
-const PAGE_DESCRIPTION = "Des vidéos, des skills et un assistant qui connaît la méthode. Tu pars d'une idée et tu finis avec une offre, un site en ligne et la façon de recommencer.";
+const PAGE_TITLE = "L'IA va changer le monde. Fais-en un vrai levier business. | BUILD";
+const PAGE_DESCRIPTION = "Tout change chaque semaine. Apprends à en faire un service que des entreprises paient, à partir de ce que tu sais faire.";
 const SITE_URL = getSiteOrigin();
 
 // Une `openGraph` définie ici remplace celle du layout en entier : on remet donc le site, l'image et la langue.
@@ -42,17 +44,6 @@ export const metadata: Metadata = {
 };
 
 
-const BEFORE = [
-  "Tu testes des outils d'IA sans savoir quoi en faire.",
-  "Tu vois des projets bien présentés, sans savoir par où commencer.",
-  "Tu repars de zéro à chaque projet.",
-];
-const AFTER = [
-  "Tu cadres une offre et le dossier qui l'explique.",
-  "Tu construis le site qui la présente avec les skills d'une agence.",
-  "Tu as un projet réel à montrer et une méthode pour le refaire.",
-];
-
 export default async function HomePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -70,7 +61,7 @@ export default async function HomePage() {
   const loggedIn = Boolean(user);
   const start = loggedIn
     ? { href: "/dashboard", label: "Ouvrir mon espace" }
-    : { href: "/login?mode=signup", label: "Commencer gratuitement" };
+    : { href: "/login?mode=signup", label: "Regarder le bloc 1 gratuitement" };
 
   return (
     <DaRoot>
@@ -79,61 +70,42 @@ export default async function HomePage() {
       <main>
         <section className="hero">
           <div className="wrap hero__txt">
-            <h1 className="t-aff t-center">
-              Construis un vrai projet avec l&apos;IA, <span className="mot">puis apprends à le refaire.</span>
+            <h1 className="t-aff t-center hero__titre">
+              <span>L&apos;IA va changer le <MotAnime mot="monde" largeur={3.1} objet={1.65} src="/da/titre/planete.png" feutre />.</span>{" "}
+              <span><span className="mot">Fais-en un vrai levier</span> <MotAnime mot="business" largeur={4.05} src="/da/titre/sac.png" decale degrade />.</span>
             </h1>
-            <p className="t-lede t-center">
-              Des vidéos, des skills et un assistant qui connaît la méthode. Tu pars d&apos;une idée et tu finis avec une offre, un site en ligne et la façon de&nbsp;recommencer.
+            <p className="t-lede t-center hero__sous">
+              Tout change chaque semaine. Apprends à en faire un service que des entreprises paient, à partir de ce que tu sais&nbsp;faire.
             </p>
             <div className="hero__act">
               <Link className="btn btn--p" href={start.href}>{start.label}</Link>
-              <a className="btn btn--g" href="#prix">Voir les prix</a>
+              <a className="btn btn--g" href="#prix">Voir les offres</a>
+              <SonTitre />
             </div>
+            {loggedIn ? null : <p className="hero__rassure">Sans carte bancaire. Tu regardes, puis tu décides.</p>}
           </div>
 
-          <HeroScene />
+          <CitationsIA />
         </section>
 
-        <section className="sec" id="pourquoi" aria-labelledby="pourquoi-titre">
-          <div className="wrap">
-            <div className="sec__tete">
-              <h2 className="t-1" id="pourquoi-titre">Tu utilises l&apos;IA. Il te manque encore un projet concret.</h2>
-              <p className="t-lede">Donne-lui un cadre pour passer de l&apos;idée au livrable.</p>
-            </div>
-            <div className="cmp">
-              <article className="cmp__col">
-                <div className="cmp__tete"><span className="pastille">Aujourd&apos;hui</span></div>
-                <ul className="cmp__lignes">
-                  {BEFORE.map((line) => (
-                    <li key={line}><i><DaIcon name="x" /></i><span>{line}</span></li>
-                  ))}
-                </ul>
-              </article>
-              <article className="cmp__col cmp__col--apres">
-                <div className="cmp__tete"><span className="pastille">Avec BUILD</span></div>
-                <ul className="cmp__lignes">
-                  {AFTER.map((line) => (
-                    <li key={line}><i><DaIcon name="check" /></i><span>{line}</span></li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-          </div>
-        </section>
+        <PourQui />
 
         <LandingBento />
 
-        <FreeResourcesTeaser loggedIn={loggedIn} />
-
         <PricingSection tier={tier} links={links} id="prix" unverified={accessUnverified} />
+
+        <FreeResourcesTeaser loggedIn={loggedIn} />
 
         <Faq />
 
         <section className="final">
           <div className="wrap">
-            <h2 className="t-1 t-center">Prêt à <span className="mot">t&apos;y mettre ?</span></h2>
-            <p className="t-lede t-center">Le bloc 1 est gratuit.</p>
-            <Link className="btn btn--p" href={start.href}>{start.label}</Link>
+            <h2 className="t-1 t-center">Le bloc 1 est gratuit. <span className="mot">Regarde-le aujourd&apos;hui.</span></h2>
+            <p className="t-lede t-center">Tu verras vite si BUILD est fait pour toi. Et si c&apos;est le cas, les offres t&apos;attendent juste au-dessus.</p>
+            <div className="hero__act">
+              <Link className="btn btn--p" href={start.href}>{start.label}</Link>
+              <a className="btn btn--g" href="#prix">Voir les offres</a>
+            </div>
           </div>
         </section>
       </main>

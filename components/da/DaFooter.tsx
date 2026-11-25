@@ -15,7 +15,7 @@ export function DaFooter({ homeBase = "", loggedIn = false }: { homeBase?: strin
           <nav aria-label="BUILD">
             <h3>BUILD</h3>
             <ul>
-              <li><a href={`${homeBase}#pourquoi`}>Pourquoi BUILD</a></li>
+              <li><a href={`${homeBase}#pour-qui`}>Pour qui</a></li>
               <li><a href={`${homeBase}#contenu`}>Ce que tu reçois</a></li>
               <li><a href={`${homeBase}#prix`}>Prix</a></li>
               <li><a href={`${homeBase}#faq`}>Questions</a></li>

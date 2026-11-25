@@ -2,9 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ResourcePreview } from "@/components/ressources/ResourcePreview";
 import { FREE_RESOURCES } from "@/lib/freeResources";
+import { ToolLogo } from "@/components/ToolLogo";
+import { DaIcon } from "./DaIcon";
+
+/** Chaîne YouTube de Samuel (identifiant de chaîne stable, même si le pseudo change). */
+const YOUTUBE_CHAINE = "https://www.youtube.com/channel/UCshSWqv8V_H0w2N4Jq9WpmA";
 
 /**
- * Section de l'accueil : un aperçu visuel du catalogue de ressources gratuites, qui ouvre la page /ressources.
+ * Section de l'accueil placée après les prix : la porte gratuite pour qui hésite (ressources, puis la chaîne YouTube pour les débutants).
  * Le catalogue grandit : ici, les cartes viennent de lib/freeResources.ts.
  */
 export function FreeResourcesTeaser({ loggedIn }: { loggedIn: boolean }) {
@@ -12,8 +17,8 @@ export function FreeResourcesTeaser({ loggedIn }: { loggedIn: boolean }) {
     <section className="sec" id="ressources" aria-labelledby="ressources-titre">
       <div className="wrap">
         <div className="sec__tete">
-          <h2 className="t-1" id="ressources-titre">Essaie d&apos;abord, <span className="mot">avec des ressources gratuites.</span></h2>
-          <p className="t-lede">Des skills à télécharger avec un compte gratuit. Le rendu est visible avant de t&apos;inscrire.</p>
+          <h2 className="t-1" id="ressources-titre">Pas encore prêt&nbsp;? <span className="mot">Commence gratuitement.</span></h2>
+          <p className="t-lede">Des skills à télécharger avec un compte gratuit, et des vidéos complètes sur YouTube.</p>
         </div>
         <ul className="rt-cartes">
           {FREE_RESOURCES.map((resource) => (
@@ -34,6 +39,14 @@ export function FreeResourcesTeaser({ loggedIn }: { loggedIn: boolean }) {
             </Link>
           </li>
         </ul>
+        <a className="pq__debut" href={YOUTUBE_CHAINE} target="_blank" rel="noopener noreferrer">
+          <span className="pq__debut-logo"><ToolLogo name="YouTube" size={96} /></span>
+          <span className="pq__debut-txt">
+            <b>Tu débutes en business&nbsp;?</b>
+            <span>Les bases sont sur ma chaîne YouTube, gratuitement.</span>
+          </span>
+          <DaIcon name="external" />
+        </a>
       </div>
     </section>
   );

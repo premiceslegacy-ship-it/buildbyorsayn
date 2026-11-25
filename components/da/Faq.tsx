@@ -7,6 +7,18 @@ function faqItems() {
   const facts = getOfferFacts();
   return [
     {
+      q: "BUILD, c'est pour qui ?",
+      a: "Pour deux profils : celui qui a déjà les outils mais pas de client, et celui qui a un métier et veut en faire un service avec l'IA. Si tu cherches un revenu passif en quelques semaines, ce n'est pas pour toi.",
+    },
+    {
+      q: "C'est quoi un skill ?",
+      a: "Un skill est un fichier d'instructions que ton assistant IA (Claude, ChatGPT) relit à chaque tâche. Tu écris ta méthode une fois, il l'applique à chaque fois.",
+    },
+    {
+      q: "Qui est derrière BUILD ?",
+      a: "BUILD est la branche formation d'Orsayn, une agence IA qui travaille avec ces skills.",
+    },
+    {
       q: "C'est un paiement unique ou un abonnement ?",
       a: "Un paiement unique. Pas d'abonnement, pas de frais qui reviennent chaque mois. Ton accès est à vie.",
     },

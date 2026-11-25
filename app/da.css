@@ -220,3 +220,12 @@
 .da .texte th { color: var(--t1); font-weight: 600; width: 34%; }
 
 @media (prefers-reduced-motion: reduce) { .da *, .da *::before, .da *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+/* lignes d'offre illustrées : un logo ou un pictogramme, puis quelques mots */
+.da .offre__liste--vis li { grid-template-columns: 36px 1fr; align-items: center; gap: 14px; }
+.da .offre__repere { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(241,245,242,.07); color: var(--em); }
+.da .offre__repere .ic { margin: 0; width: 18px; height: 18px; }
+.da .offre__repere .tlg, .da .offre__repere img { display: block; width: 30px; height: 30px; object-fit: contain; }
+.da .offre__repere:has(.tlg) { background: none; }
+.da .offre__pour { margin-top: -16px; font: 500 15px/1.3 var(--font); color: var(--t3); }
+.da .offre--rec .offre__pour { color: var(--menthe); }
+.da .offre__rassure { margin-top: -14px; font: 500 13px/1.4 var(--font); color: var(--t3); text-align: center; text-wrap: pretty; }
