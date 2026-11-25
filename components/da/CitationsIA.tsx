@@ -67,7 +67,7 @@ export function CitationsIA() {
     <figure className="cit" aria-label="Ce qu'en disent ceux qui construisent l'IA">
       <ul className="cit__grille">
         {CITATIONS.map((c) => (
-          <li key={c.id} className="cit__carte" style={{ "--photo": `url(${c.photo})` } as CSSProperties}>
+          <li key={c.id} className="cit__carte" style={{ "--flou": `url(/da/citations/flou-${c.id}.jpg)` } as CSSProperties}>
             <div className="cit__photo">
               <Image src={c.photo} alt={c.nom} width={480} height={600} sizes="(min-width: 1100px) 270px, (min-width: 640px) 45vw, 78vw" />
               <span className="cit__logo" aria-hidden="true">

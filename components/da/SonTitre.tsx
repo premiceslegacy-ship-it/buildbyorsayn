@@ -6,8 +6,8 @@ import { DaIcon } from "./DaIcon";
 /**
  * Petite expérience sonore du titre : un son discret quand un mot devient objet, un autre quand il revient.
  * Les sons viennent de la banque personnelle de Samuel (fichiers légers, chargés quand le son s'allume).
- * Les navigateurs interdisent le son avant un geste du visiteur : il s'active au premier clic, toucher ou touche,
- * sauf si le visiteur l'a coupé (choix gardé dans le navigateur). Le bouton haut-parleur le coupe ou le remet.
+ * Allumé par défaut. Les navigateurs bloquent le son avant un geste du visiteur : il part dès le premier clic, toucher ou touche.
+ * Il ne joue que quand le titre est à l'écran. Le bouton haut-parleur le coupe ou le remet (choix gardé dans le navigateur).
  */
 type Son = "monde-in" | "monde-out" | "business-in" | "business-out";
 
@@ -66,11 +66,13 @@ function jouer(ctx: AudioContext, son: Son) {
 }
 
 export function SonTitre() {
-  const [actif, setActif] = useState(false);
+  // le son est voulu par défaut : le bouton l'affiche allumé, sauf si le visiteur l'a coupé lors d'une visite précédente
+  const [actif, setActif] = useState(true);
   const ctxRef = useRef<AudioContext | null>(null);
-  const actifRef = useRef(false);
+  const actifRef = useRef(true);
+  const visibleRef = useRef(true);
 
-  const allumer = () => {
+  const preparer = () => {
     if (!ctxRef.current) {
       const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return;
@@ -78,21 +80,30 @@ export function SonTitre() {
     }
     void ctxRef.current.resume();
     for (const url of new Set(Object.values(FICHIERS))) void charger(ctxRef.current, url);
-    actifRef.current = true;
-    setActif(true);
   };
 
-  // premier geste du visiteur : le son s'allume, sauf s'il l'a coupé lors d'une visite précédente
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (lireChoix() === "off") return;
-    const geste = () => { if (!actifRef.current && lireChoix() !== "off") allumer(); };
-    window.addEventListener("pointerdown", geste, { once: true });
-    window.addEventListener("keydown", geste, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", geste);
-      window.removeEventListener("keydown", geste);
-    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || lireChoix() === "off") {
+      actifRef.current = false;
+      // l'état affiché suit au rendu suivant (le choix vient du navigateur, inconnu côté serveur)
+      const id = requestAnimationFrame(() => setActif(false));
+      return () => cancelAnimationFrame(id);
+    }
+    // certains navigateurs laissent déjà jouer le son ; sinon le premier geste du visiteur le débloque
+    preparer();
+    const geste = () => { if (actifRef.current) preparer(); };
+    const evenements = ["pointerdown", "mousedown", "touchend", "keydown"] as const;
+    evenements.forEach((e) => window.addEventListener(e, geste, { once: true, passive: true }));
+    return () => evenements.forEach((e) => window.removeEventListener(e, geste));
+  }, []);
+
+  // le son ne joue que tant que le titre est à l'écran : plus bas dans la page, silence
+  useEffect(() => {
+    const titre = document.querySelector(".hero__titre");
+    if (!titre) return;
+    const obs = new IntersectionObserver(([entree]) => { visibleRef.current = entree.isIntersecting; }, { threshold: 0.4 });
+    obs.observe(titre);
+    return () => obs.disconnect();
   }, []);
 
   // suit l'avancée des animations CSS du titre et joue un son aux deux moments de bascule
@@ -109,7 +120,7 @@ export function SonTitre() {
         if (p === null) return;
         const avant = precedent.get(anim);
         precedent.set(anim, p);
-        if (avant === undefined || !actifRef.current || !ctx || document.hidden) return;
+        if (avant === undefined || !actifRef.current || !visibleRef.current || !ctx || ctx.state !== "running" || document.hidden) return;
         const mot = el.closest(".ma--decale") ? "business" : "monde";
         if (avant < 0.38 && p >= 0.38) jouer(ctx, `${mot}-in`);
         if (avant < 0.86 && p >= 0.86) jouer(ctx, `${mot}-out`);
@@ -126,7 +137,9 @@ export function SonTitre() {
       ecrireChoix("off");
     } else {
       ecrireChoix("on");
-      allumer();
+      actifRef.current = true;
+      setActif(true);
+      preparer();
     }
   };
 

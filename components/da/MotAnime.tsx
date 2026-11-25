@@ -17,7 +17,7 @@ export function MotAnime({ mot, src, largeur, objet = 1.3, feutre = false, decal
       </span>
       {feutre ? (
         <svg className="ma__feutre" viewBox="0 0 220 100" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength={1} d="M34 26 C 78 6, 168 4, 204 30 C 226 48, 210 82, 152 92 C 92 100, 20 90, 11 62 C 3 36, 52 15, 112 12 C 144 11, 168 14, 184 19" />
+          <path pathLength={1} d="M48 14 C 100 2, 178 6, 206 30 C 228 52, 206 86, 146 95 C 86 103, 16 90, 8 60 C 2 32, 52 10, 118 8 C 146 7, 166 10, 182 15" />
         </svg>
       ) : null}
     </span>
