@@ -179,38 +179,40 @@
 .da .pq__vis > svg path { fill: none; stroke: url(#pqg1); stroke-width: 1.6; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; animation: coule 1.6s linear infinite; }
 .da .pq__logo { position: absolute; width: clamp(40px, 4.4vw, 54px); aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
 .da .pq__logo:nth-child(odd) { animation: flotte-s 6s ease-in-out infinite; }
-.da .pq__logo .tlg, .da .pq__logo img, .da .pq__mini .tlg, .da .pq__mini img, .da .pq__logos .tlg, .da .pq__logos img, .da .pq__debut-logo .tlg, .da .pq__debut-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.da .pq__logo .tlg, .da .pq__logo img, .da .pq__debut-logo .tlg, .da .pq__debut-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-/* carte « Ton offre », posée sur deux cartes en pile */
-.da .pq__offre, .da .pq__pile { position: absolute; left: 70%; top: 50%; width: min(240px, 52%); translate: -50% -50%; }
-.da .pq__offre { padding: 14px; display: grid; gap: 12px; z-index: 2; }
-.da .pq__pile i { position: absolute; inset: -60px 0; border-radius: 16px; background: #0b0e0c; box-shadow: inset 0 0 0 1px rgba(241,245,242,.08); }
-.da .pq__pile i:first-child { rotate: -6deg; translate: -10px 6px; opacity: .55; }
-.da .pq__pile i:last-child { rotate: 4deg; translate: 8px 2px; opacity: .8; }
-.da .pq__offre dl { display: grid; gap: 6px; margin: 0; }
-.da .pq__offre dl div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(241,245,242,.05); }
-.da .pq__offre dt { font: 500 12px/1.2 var(--font); color: var(--t3); }
-.da .pq__offre dd { margin: 0; font: 600 13px/1.2 var(--font); color: var(--t1); text-align: right; }
-.da .pq__mini { display: flex; gap: 4px; }
-.da .pq__mini .tlg { width: 26px; height: 26px; }
+/* profil 1 : l'e-mail du client qui dit oui (interface Gmail claire) */
+.da .mail-bloc { position: absolute; left: 46%; top: 52%; width: min(300px, 50%); translate: 0 -50%; z-index: 2; }
+.da .mail { position: relative; border-radius: 16px; background: #fff; color: #1f1f1f; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; font-family: var(--font); }
+.da .mail__barre { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #f6f8fc; border-bottom: 1px solid #eceff3; font: 600 11.5px/1 var(--font); color: #444746; }
+.da .mail__barre .tlg { width: 18px; height: 18px; }
+.da .mail__barre .tlg img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.da .mail__barre em { margin-left: auto; font-style: normal; font-weight: 500; color: #747775; }
+.da .mail__de { display: flex; align-items: center; gap: 10px; padding: 12px 14px 4px; }
+.da .mail__av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #0b8043; color: #fff; font: 700 11px/1 var(--font); }
+.da .mail__de b { display: block; font: 700 12.5px/1.2 var(--font); color: #1f1f1f; }
+.da .mail__de small { display: block; margin-top: 2px; font: 500 11.5px/1.2 var(--font); color: #5f6368; }
+.da .mail__corps { margin: 0; padding: 6px 14px 12px; font: 500 12.5px/1.45 var(--font); color: #1f1f1f; }
+.da .mail__rep { display: flex; gap: 6px; padding: 0 14px 14px; }
+.da .mail__rep span { height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font: 600 11px/1 var(--font); color: #0b57d0; box-shadow: inset 0 0 0 1px #c4c7c5; white-space: nowrap; }
+.da .mail__ok { position: absolute; z-index: 3; right: 10px; top: 0; translate: 0 -60%; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 8px; border-radius: 999px; font: 700 12px/1 var(--font); color: var(--sur-em); background: var(--em); box-shadow: 0 10px 24px -8px rgba(34,217,110,.8); }
+.da .mail__ok .ic { width: 14px; height: 14px; stroke-width: 3; }
 
-/* flux « de ton métier vers ton IA » */
-.da .pq__flux { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0; padding: 20px; }
-.da .pq__noeud { display: flex; align-items: center; gap: 14px; width: min(300px, 100%); padding: 14px 16px; }
-.da .pq__noeud small { display: block; font: 500 12px/1.2 var(--font); color: var(--t3); }
-.da .pq__noeud b { display: block; font: 600 17px/1.2 var(--font-t); color: var(--encre); }
-.da .pq__noeud em { margin-left: auto; font: 500 12px/1 var(--font); font-style: normal; color: var(--menthe); }
-.da .pq__rond { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(241,245,242,.1); color: var(--t1); }
-.da .pq__rond .ic { width: 17px; height: 17px; }
-.da .pq__rond--em { background: var(--em); color: var(--sur-em); box-shadow: 0 0 0 6px rgba(34,217,110,.14), 0 0 24px rgba(34,217,110,.5); }
-.da .pq__pont { position: relative; display: grid; place-items: center; height: 84px; width: 100%; }
-.da .pq__pont::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed rgba(34,217,110,.5); }
-.da .pq__pont .pq__rond { position: relative; }
-.da .pq__pont i { position: absolute; left: calc(50% + 30px); font: 600 12px/1 var(--font); font-style: normal; color: var(--menthe); letter-spacing: .04em; }
-.da .pq__logos { display: flex; }
-.da .pq__logos .tlg { width: 38px; height: 38px; margin-right: -6px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
-.da .pq__logos .tlg:last-child { margin-right: 6px; }
-.da .pq__ok { margin-top: 14px; height: 28px; }
+/* profil 2 : le métier écrit en skill, appliqué dans Claude Code */
+.da .cc { position: absolute; inset: 22px 22px; display: grid; grid-template-rows: auto 1fr auto; border-radius: 14px; overflow: hidden; background: #1a1a19; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.08); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.da .cc__barre { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: #262624; border-bottom: 1px solid rgba(255,255,255,.06); font: 500 11.5px/1 var(--font); color: rgba(250,249,245,.7); }
+.da .cc__points { display: flex; gap: 6px; margin-right: 6px; }
+.da .cc__points i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .da .cc__points i:nth-child(2) { background: #febc2e; } .da .cc__points i:nth-child(3) { background: #28c840; }
+.da .cc__barre img { width: 14px; height: 14px; }
+.da .cc__fichier { padding: 10px 14px 0; min-height: 0; overflow: hidden; }
+.da .cc__onglet { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--font); color: #d97757; }
+.da .cc__onglet .ic { width: 12px; height: 12px; }
+.da .cc pre { margin: 10px 0 0; font: 400 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(250,249,245,.82); white-space: pre-wrap; }
+.da .cc pre b { color: #fff; font-weight: 700; } .da .cc pre u { text-decoration: none; color: #d97757; }
+.da .cc__term { padding: 10px 14px 12px; background: #141413; border-top: 1px solid rgba(255,255,255,.06); display: grid; gap: 5px; }
+.da .cc__term p { margin: 0; font: 400 11.5px/1.35 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(250,249,245,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.da .cc__term b { color: #fff; font-weight: 600; }
+.da .cc__pr { color: rgba(250,249,245,.5); } .da .cc__pt { color: #d97757; } .da .cc__ok { color: var(--em); }
 
 /* texte de la carte */
 .da .pq__txt { display: grid; gap: 14px; justify-items: start; align-content: start; padding: 24px 28px 30px; }
@@ -227,7 +229,7 @@
 .da .pq__debut-txt b { font: 600 17px/1.25 var(--font-t); color: var(--encre); }
 .da .pq__debut-txt span { font: 400 15px/1.35 var(--font); color: var(--t2); }
 .da .pq__debut > .ic { width: 22px; height: 22px; color: var(--em); flex: none; }
-@media (max-width: 520px) { .da .pq__txt { padding: 20px 20px 24px; } .da .pq__offre, .da .pq__pile { left: 64%; width: 56%; } .da .pq__offre dd { font-size: 12px; } }
+@media (max-width: 520px) { .da .pq__txt { padding: 20px 20px 24px; } .da .mail-bloc { left: 34%; width: 62%; } .da .mail__rep span:last-child { display: none; } .da .cc { inset: 14px; } .da .cc pre { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .da .pq__vis > svg path, .da .pq__logo { animation: none; } }
 
 /* ───────── vignettes : chaque carte montre un petit morceau d'interface, comme une vraie capture ───────── */
@@ -352,3 +354,18 @@
 .da .pq__cta:hover { background: var(--dense); }
 .da .pq__cta .ic { width: 16px; height: 16px; stroke-width: 2.4; }
 .da #ressources .pq__debut { margin-top: clamp(20px, 2.4vw, 28px); }
+
+/* « Ton IA connaît BUILD » : ChatGPT derrière, une vraie conversation Claude devant */
+.da .ia { position: relative; width: min(340px, 100%); height: 290px; }
+.da .ia__gpt { position: absolute; right: -6px; top: 0; width: 78%; padding: 10px 12px 14px; border-radius: 14px; background: #212121; box-shadow: 0 20px 40px -20px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.08); opacity: .72; scale: .94; transform-origin: top right; }
+.da .ia__gpt-tete { display: flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); color: #ececec; }
+.da .ia__gpt-tete img { filter: invert(1); }
+.da .ia__gpt-moi { margin: 10px 0 0 auto; width: fit-content; max-width: 90%; padding: 7px 10px; border-radius: 14px; background: #303030; font: 500 11.5px/1.3 var(--font); color: #ececec; }
+.da .ia__gpt-rep { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font: 500 11px/1 var(--font); color: #afafaf; }
+.da .ia__gpt-rep .tlg, .da .ia__gpt-rep img, .da .ia__outil .tlg, .da .ia__outil img { width: 16px; height: 16px; display: block; object-fit: contain; }
+.da .ia__claude { position: absolute; left: 0; bottom: 0; width: 88%; display: grid; gap: 9px; padding: 12px 14px 14px; border-radius: 16px; background: #262624; box-shadow: 0 30px 60px -22px rgba(0,0,0,.95), inset 0 0 0 1px rgba(255,255,255,.09); font-family: var(--font); }
+.da .ia__tete { display: flex; align-items: center; gap: 7px; font: 600 12.5px/1 var(--font); color: #faf9f5; }
+.da .ia__moi { margin: 0 0 0 auto; width: fit-content; max-width: 88%; padding: 8px 11px; border-radius: 14px; background: #141413; font: 500 12px/1.35 var(--font); color: #faf9f5; }
+.da .ia__outil { display: flex; align-items: center; gap: 7px; margin: 0; width: fit-content; padding: 6px 10px 6px 7px; border-radius: 10px; background: rgba(250,249,245,.06); box-shadow: inset 0 0 0 1px rgba(250,249,245,.1); font: 500 11px/1.2 var(--font); color: rgba(250,249,245,.72); }
+.da .ia__rep { margin: 0; font: 400 12.5px/1.5 var(--font); color: #faf9f5; text-wrap: pretty; }
+.da .ia__src { justify-self: start; font: 600 10.5px/1 var(--font); color: #d97757; }

@@ -97,18 +97,28 @@ export function LandingBento() {
 
           <article className="vig vig--4">
             <div className="vig__vis">
-              <div className="chat ui" aria-hidden="true">
-                <div className="chat__tete">
-                  <Tile logo="claude" />
-                  <Tile logo="openai" />
-                  <span className="ui__pill"><b />BUILD connecté</span>
+              {/* Une vraie conversation : ChatGPT derrière, Claude devant. L'outil appelé porte le titre réel de l'outil BUILD. */}
+              <div className="ia" aria-hidden="true">
+                <div className="ia__gpt">
+                  <div className="ia__gpt-tete">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand-logos/openai.svg" alt="" width={14} height={14} />
+                    <span>ChatGPT</span>
+                  </div>
+                  <p className="ia__gpt-moi">Quel prix pour ma première offre&nbsp;?</p>
+                  <p className="ia__gpt-rep"><ToolLogo name="BUILD" size={40} />Recherche dans BUILD</p>
                 </div>
-                <p className="bulle bulle--moi">Quel prix pour mon offre&nbsp;?</p>
-                <div className="bulle bulle--ia"><s /><s /><s /></div>
-                <span className="source">
-                  <ToolLogo name="BUILD" size={40} />
-                  Bloc 3, chapitre 2
-                </span>
+                <div className="ia__claude">
+                  <div className="ia__tete">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand-logos/claude.svg" alt="" width={16} height={16} />
+                    <span>Claude</span>
+                  </div>
+                  <p className="ia__moi">Comment je livre mon offre à plusieurs clients&nbsp;?</p>
+                  <p className="ia__outil"><ToolLogo name="BUILD" size={40} />Rechercher dans le savoir-faire BUILD</p>
+                  <p className="ia__rep">Écris d&apos;abord le process de ta livraison, sans IA. Puis automatise-le étape par étape, pour le refaire à l&apos;identique chez chaque client.</p>
+                  <span className="ia__src">Source&nbsp;: Bloc 1, Le service de logiciel</span>
+                </div>
               </div>
             </div>
             <div className="vig__txt">

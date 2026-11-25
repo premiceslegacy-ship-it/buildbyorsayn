@@ -16,7 +16,6 @@ const OUTILS = [
   { nom: "Make", x: 12, y: 84 },
 ] as const;
 
-const IA = [{ nom: "Claude Code" }, { nom: "ChatGPT" }, { nom: "Hermes Agent" }] as const;
 
 function Etapes({ items }: { items: readonly string[] }) {
   return (
@@ -28,7 +27,7 @@ function Etapes({ items }: { items: readonly string[] }) {
   );
 }
 
-/** Profil 1 : plein d'outils éparpillés qui convergent vers une seule offre, pour un seul type de client. */
+/** Profil 1 : ses outils convergent vers le moment qui compte, un client qui dit oui (exemple fictif). */
 function SchemaPrestataire() {
   return (
     <div className="pq__vis pq__vis--outils" aria-hidden="true">
@@ -40,7 +39,7 @@ function SchemaPrestataire() {
           </linearGradient>
         </defs>
         {OUTILS.map((o) => (
-          <path key={o.nom} d={`M${o.x} ${o.y} C ${o.x + 18} ${o.y}, 52 50, 66 50`} />
+          <path key={o.nom} d={`M${o.x} ${o.y} C ${o.x + 16} ${o.y}, 44 50, 54 50`} />
         ))}
       </svg>
       {OUTILS.map((o) => (
@@ -48,36 +47,52 @@ function SchemaPrestataire() {
           <ToolLogo name={o.nom} size={96} />
         </span>
       ))}
-      <div className="pq__pile"><i /><i /></div>
-      <div className="pq__offre ui">
-        <span className="ui__pill"><b />Ton offre</span>
-        <dl>
-          <div><dt>Client</dt><dd>Agences immo</dd></div>
-          <div><dt>Problème</dt><dd>Demandes perdues</dd></div>
-          <div><dt>Livré avec</dt><dd className="pq__mini"><ToolLogo name="Claude" size={40} /><ToolLogo name="n8n" size={40} /></dd></div>
-        </dl>
+      <div className="mail-bloc">
+        <span className="mail__ok"><DaIcon name="check" />Devis accepté</span>
+      <div className="mail">
+        <div className="mail__barre">
+          <ToolLogo name="Gmail" size={40} />
+          <span>Boîte de réception</span>
+          <em>09:12</em>
+        </div>
+        <div className="mail__de">
+          <span className="mail__av">AD</span>
+          <span><b>Agence Dumas Immobilier</b><small>Re&nbsp;: ta proposition</small></span>
+        </div>
+        <p className="mail__corps">C&apos;est validé pour les relances automatiques des demandes. Tu peux démarrer lundi&nbsp;?</p>
+        <div className="mail__rep"><span>Répondre</span><span>Super, lundi 9h&nbsp;!</span></div>
+      </div>
       </div>
     </div>
   );
 }
 
-/** Profil 2 : de ton métier à ton IA, comme un transfert. Le skill est le pont entre les deux. */
+/** Profil 2 : son métier écrit en skill, puis appliqué par l'IA dans Claude Code (exemple fictif). */
 function SchemaSpecialiste() {
   return (
     <div className="pq__vis pq__vis--metier" aria-hidden="true">
-      <div className="pq__flux">
-        <div className="pq__noeud ui">
-          <span className="pq__rond"><DaIcon name="user" /></span>
-          <span><small>De</small><b>Ton métier</b></span>
+      <div className="cc">
+        <div className="cc__barre">
+          <span className="cc__points"><i /><i /><i /></span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand-logos/claude-code.svg" alt="" width={14} height={14} />
+          <span>mon-metier · Claude Code</span>
         </div>
-        <div className="pq__pont"><span className="pq__rond pq__rond--em"><DaIcon name="skill" /></span><i>skill</i></div>
-        <div className="pq__noeud ui">
-          <span className="pq__logos">
-            {IA.map((o) => <ToolLogo key={o.nom} name={o.nom} size={64} />)}
-          </span>
-          <span><small>Vers</small><b>Ton IA</b></span>
+        <div className="cc__fichier">
+          <span className="cc__onglet"><DaIcon name="skill" />skills/brief-recrutement/SKILL.md</span>
+          <pre>
+            <b># Rédiger un brief de poste</b>{"\n"}
+            <u>Quand</u> : un client ouvre un recrutement{"\n"}
+            1. Partir des 3 missions réelles du poste{"\n"}
+            2. Lister ce qui n&apos;est pas négociable{"\n"}
+            3. Toujours une fourchette de salaire
+          </pre>
         </div>
-        <span className="ui__pill pq__ok"><DaIcon name="check" />Appliqué à chaque tâche</span>
+        <div className="cc__term">
+          <p><span className="cc__pr">&gt;</span> fais le brief du poste commercial chez Dumas</p>
+          <p><span className="cc__pt">⏺</span> Skill <b>brief-recrutement</b> chargé</p>
+          <p><span className="cc__ok">✓</span> Brief prêt : 3 missions, 4 critères, fourchette</p>
+        </div>
       </div>
     </div>
   );
