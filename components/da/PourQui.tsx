@@ -67,31 +67,32 @@ function SchemaPrestataire() {
   );
 }
 
-/** Profil 2 : son métier écrit en skill, puis appliqué par l'IA dans Claude Code (exemple fictif). */
+/** Profil 2 : son métier écrit en skill, appliqué par Claude dans une vraie conversation (exemple fictif). */
 function SchemaSpecialiste() {
   return (
     <div className="pq__vis pq__vis--metier" aria-hidden="true">
-      <div className="cc">
-        <div className="cc__barre">
-          <span className="cc__points"><i /><i /><i /></span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand-logos/claude-code.svg" alt="" width={14} height={14} />
-          <span>mon-metier · Claude Code</span>
+      <div className="cl">
+        <div className="cl__barre">
+          <span className="cl__titre">Brief commercial, Agence Dumas <DaIcon name="chevron" /></span>
+          <span className="cl__partage">Partager</span>
         </div>
-        <div className="cc__fichier">
-          <span className="cc__onglet"><DaIcon name="skill" />skills/brief-recrutement/SKILL.md</span>
-          <pre>
-            <b># Rédiger un brief de poste</b>{"\n"}
-            <u>Quand</u> : un client ouvre un recrutement{"\n"}
-            1. Partir des 3 missions réelles du poste{"\n"}
-            2. Lister ce qui n&apos;est pas négociable{"\n"}
-            3. Toujours une fourchette de salaire
-          </pre>
+        <div className="cl__fil">
+          <p className="cl__moi">Fais le brief du poste de commercial chez Dumas</p>
+          <p className="cl__skill"><DaIcon name="skill" />Lecture du skill <b>brief-recrutement</b></p>
+          <div className="cl__rep">
+            <b>Commercial terrain, Agence Dumas</b>
+            <ul>
+              <li>Missions : prospecter, suivre les mandats, signer</li>
+              <li>Non négociable : permis B, 2 ans d&apos;expérience</li>
+              <li>Fourchette : 32 à 38 k€ + variable</li>
+            </ul>
+          </div>
         </div>
-        <div className="cc__term">
-          <p><span className="cc__pr">&gt;</span> fais le brief du poste commercial chez Dumas</p>
-          <p><span className="cc__pt">⏺</span> Skill <b>brief-recrutement</b> chargé</p>
-          <p><span className="cc__ok">✓</span> Brief prêt : 3 missions, 4 critères, fourchette</p>
+        <div className="cl__saisie">
+          <span className="cl__plus">+</span>
+          <span className="cl__place">Répondre à Claude</span>
+          <span className="cl__modele">Sonnet 5.5</span>
+          <span className="cl__envoi"><DaIcon name="arrow" /></span>
         </div>
       </div>
     </div>

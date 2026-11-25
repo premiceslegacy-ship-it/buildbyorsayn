@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getBlocForCurrentUser, getBlocVideos } from "@/lib/blocData.server";
 import BlocClient from "./BlocClient";
+import { SuiteOffres } from "@/components/da/SuiteOffres";
+import { getCheckoutLinks } from "@/lib/checkoutLinks";
 
 export const dynamic = "force-dynamic";
 
@@ -27,5 +29,5 @@ export default async function BlocPage({ params, searchParams }: { params: Promi
   const videoResult = await getBlocVideos(result.bloc.id, result.tier);
   const videos = videoResult.state === "ready" ? videoResult.videos : [];
   const initialVideoPosition = query.video ? Number(query.video) : undefined;
-  return <BlocClient bloc={result.bloc} tier={result.tier} checkoutUserId={result.userId} identity={result.identity} videos={videos} initialVideoPosition={Number.isSafeInteger(initialVideoPosition) ? initialVideoPosition : undefined} />;
+  return <BlocClient bloc={result.bloc} tier={result.tier} checkoutUserId={result.userId} identity={result.identity} videos={videos} initialVideoPosition={Number.isSafeInteger(initialVideoPosition) ? initialVideoPosition : undefined} suite={<SuiteOffres tier={result.tier} links={getCheckoutLinks(result.userId)} />} />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { SafeThumbnail } from "@/components/media/SafeThumbnail";
 import Link from "next/link";
@@ -33,6 +33,8 @@ type BlocOverviewProps = {
   checkoutPrice: string;
   previousBloc?: BlocNeighbor;
   nextBloc?: BlocNeighbor;
+  /** Offres affichées à la fin d'un bloc ouvert, pour qui n'a pas encore tout BUILD. */
+  suite?: ReactNode;
 };
 
 function cleanBlocTitle(title: string) {
@@ -133,7 +135,7 @@ function EpisodeList({
   </section>;
 }
 
-export function BlocOverview({ blocId, title, displayNumber, sections, previewSections, totalSections, completedIds, videos, initialVideoPosition, initialSummaryOpen, initialEpisodeListExpanded, checkoutHref, checkoutLabel, checkoutPrice, previousBloc, nextBloc }: BlocOverviewProps) {
+export function BlocOverview({ blocId, title, displayNumber, sections, previewSections, totalSections, completedIds, videos, initialVideoPosition, initialSummaryOpen, initialEpisodeListExpanded, checkoutHref, checkoutLabel, checkoutPrice, previousBloc, nextBloc, suite }: BlocOverviewProps) {
   const root = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<LessonPlayerHandle>(null);
@@ -253,6 +255,8 @@ export function BlocOverview({ blocId, title, displayNumber, sections, previewSe
       </section>
 
       {hasLockedChapters ? <section className={styles.paywall} aria-label="Accès réservé"><div className={styles.paywallCopy}><h2>Ce bloc fait partie de {checkoutLabel}.</h2><p>{lockedDescription(previewSections, totalSections)}</p></div><div className={styles.paywallAction}><span className={styles.paywallPrice}>{checkoutPrice}</span><a className="btn btn--p" href={checkoutHref}>Voir l’offre</a></div></section> : null}
+
+      {unlocked && suite ? suite : null}
 
       {unlocked && (previousBloc || nextBloc) ? <nav className={styles.overviewNeighbors} aria-label="Blocs voisins">
         {previousBloc ? <Link href={`/blocs/${previousBloc.id}`} data-sfx="none" onClick={(event) => animateAction(event.currentTarget, "select")}><Image src={`/da/mini/b${previousBloc.displayNumber}.jpg`} alt="" width={320} height={180} /><span><small>Bloc précédent</small><strong>{cleanBlocTitle(previousBloc.title)}</strong><em>Bloc {previousBloc.displayNumber}</em></span></Link> : null}

@@ -172,7 +172,7 @@
 .da .pq { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 1100px; margin-inline: auto; }
 @media (min-width: 900px) { .da .pq { grid-template-columns: 1fr 1fr; } }
 .da .pq__carte { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-l); background: var(--carte); box-shadow: inset 0 0 0 1px var(--trait); overflow: hidden; }
-.da .pq__vis { position: relative; height: clamp(300px, 30vw, 360px); margin: 10px 10px 0; border-radius: 20px; overflow: hidden; isolation: isolate; background: radial-gradient(90% 80% at 50% 0%, rgba(241,245,242,.09), rgba(241,245,242,0) 72%), var(--carte-2); box-shadow: inset 0 0 0 1px rgba(241,245,242,.06); }
+.da .pq__vis { position: relative; height: clamp(300px, 30vw, 360px); margin: 10px 10px 0; border-radius: 20px; overflow: hidden; isolation: isolate; background: radial-gradient(70% 70% at 50% 45%, rgba(27,32,29,0) 30%, var(--carte-2) 100%), linear-gradient(rgba(241,245,242,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(241,245,242,.05) 1px, transparent 1px), linear-gradient(180deg, rgba(34,217,110,.09), transparent 70%), var(--carte-2); background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%; box-shadow: inset 0 0 0 1px rgba(241,245,242,.06); }
 .da .pq__vis::before { content: ""; position: absolute; left: 66%; top: 50%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(34,217,110,.2), rgba(34,217,110,0)); z-index: -1; }
 .da .pq__vis--metier::before { left: 50%; }
 .da .pq__vis > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -198,21 +198,26 @@
 .da .mail__ok { position: absolute; z-index: 3; right: 10px; top: 0; translate: 0 -60%; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 8px; border-radius: 999px; font: 700 12px/1 var(--font); color: var(--sur-em); background: var(--em); box-shadow: 0 10px 24px -8px rgba(34,217,110,.8); }
 .da .mail__ok .ic { width: 14px; height: 14px; stroke-width: 3; }
 
-/* profil 2 : le métier écrit en skill, appliqué dans Claude Code */
-.da .cc { position: absolute; inset: 22px 22px; display: grid; grid-template-rows: auto 1fr auto; border-radius: 14px; overflow: hidden; background: #1a1a19; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.08); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.da .cc__barre { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: #262624; border-bottom: 1px solid rgba(255,255,255,.06); font: 500 11.5px/1 var(--font); color: rgba(250,249,245,.7); }
-.da .cc__points { display: flex; gap: 6px; margin-right: 6px; }
-.da .cc__points i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .da .cc__points i:nth-child(2) { background: #febc2e; } .da .cc__points i:nth-child(3) { background: #28c840; }
-.da .cc__barre img { width: 14px; height: 14px; }
-.da .cc__fichier { padding: 10px 14px 0; min-height: 0; overflow: hidden; }
-.da .cc__onglet { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--font); color: #d97757; }
-.da .cc__onglet .ic { width: 12px; height: 12px; }
-.da .cc pre { margin: 10px 0 0; font: 400 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(250,249,245,.82); white-space: pre-wrap; }
-.da .cc pre b { color: #fff; font-weight: 700; } .da .cc pre u { text-decoration: none; color: #d97757; }
-.da .cc__term { padding: 10px 14px 12px; background: #141413; border-top: 1px solid rgba(255,255,255,.06); display: grid; gap: 5px; }
-.da .cc__term p { margin: 0; font: 400 11.5px/1.35 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(250,249,245,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.da .cc__term b { color: #fff; font-weight: 600; }
-.da .cc__pr { color: rgba(250,249,245,.5); } .da .cc__pt { color: #d97757; } .da .cc__ok { color: var(--em); }
+/* profil 2 : interface claude.ai (thème sombre) */
+.da .cl { position: absolute; inset: 18px; display: grid; grid-template-rows: auto 1fr auto; border-radius: 14px; overflow: hidden; background: #262624; box-shadow: 0 30px 60px -24px rgba(0,0,0,.9), inset 0 0 0 1px rgba(250,249,245,.08); font-family: var(--font); color: #faf9f5; }
+.da .cl__barre { display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 14px; }
+.da .cl__titre { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/1 var(--font); color: rgba(250,249,245,.86); }
+.da .cl__titre .ic { width: 12px; height: 12px; rotate: 90deg; opacity: .6; }
+.da .cl__partage { height: 24px; padding: 0 10px; border-radius: 8px; display: inline-flex; align-items: center; font: 500 11px/1 var(--font); color: rgba(250,249,245,.8); box-shadow: inset 0 0 0 1px rgba(250,249,245,.14); }
+.da .cl__fil { display: grid; align-content: start; gap: 10px; padding: 4px 16px 0; min-height: 0; overflow: hidden; }
+.da .cl__moi { justify-self: end; margin: 0; max-width: 84%; padding: 8px 12px; border-radius: 12px; background: #141413; font: 500 12px/1.35 var(--font); }
+.da .cl__skill { display: inline-flex; align-items: center; gap: 6px; margin: 0; font: 500 11px/1 var(--font); color: rgba(250,249,245,.6); }
+.da .cl__skill .ic { width: 12px; height: 12px; color: #d97757; }
+.da .cl__skill b { color: rgba(250,249,245,.86); font-weight: 600; }
+.da .cl__rep { font: 400 12.5px/1.5 Georgia, "Times New Roman", serif; color: #faf9f5; }
+.da .cl__rep b { display: block; margin-bottom: 4px; font-weight: 700; }
+.da .cl__rep ul { margin: 0; padding-left: 16px; list-style: disc; display: grid; gap: 2px; }
+.da .cl__saisie { display: flex; align-items: center; gap: 8px; margin: 8px 12px 12px; height: 40px; padding: 0 6px 0 10px; border-radius: 14px; background: #30302e; box-shadow: inset 0 0 0 1px rgba(250,249,245,.08); }
+.da .cl__plus { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font: 400 15px/1 var(--font); color: rgba(250,249,245,.7); box-shadow: inset 0 0 0 1px rgba(250,249,245,.14); }
+.da .cl__place { flex: 1; font: 400 12px/1 var(--font); color: rgba(250,249,245,.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.da .cl__modele { font: 500 11px/1 var(--font); color: rgba(250,249,245,.6); white-space: nowrap; }
+.da .cl__envoi { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #c96442; color: #fff; }
+.da .cl__envoi .ic { width: 14px; height: 14px; rotate: -90deg; stroke-width: 2.6; }
 
 /* texte de la carte */
 .da .pq__txt { display: grid; gap: 14px; justify-items: start; align-content: start; padding: 24px 28px 30px; }
@@ -229,14 +234,14 @@
 .da .pq__debut-txt b { font: 600 17px/1.25 var(--font-t); color: var(--encre); }
 .da .pq__debut-txt span { font: 400 15px/1.35 var(--font); color: var(--t2); }
 .da .pq__debut > .ic { width: 22px; height: 22px; color: var(--em); flex: none; }
-@media (max-width: 520px) { .da .pq__txt { padding: 20px 20px 24px; } .da .mail-bloc { left: 34%; width: 62%; } .da .mail__rep span:last-child { display: none; } .da .cc { inset: 14px; } .da .cc pre { font-size: 11px; } }
+@media (max-width: 520px) { .da .pq__txt { padding: 20px 20px 24px; } .da .mail-bloc { left: 34%; width: 62%; } .da .mail__rep span:last-child { display: none; } .da .cl { inset: 12px; } .da .cl__modele { display: none; } }
 @media (prefers-reduced-motion: reduce) { .da .pq__vis > svg path, .da .pq__logo { animation: none; } }
 
 /* ───────── vignettes : chaque carte montre un petit morceau d'interface, comme une vraie capture ───────── */
 .da .bento { display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .da .bento { grid-template-columns: repeat(12, 1fr); } .da .vig--7 { grid-column: span 7; } .da .vig--5 { grid-column: span 5; } .da .vig--4 { grid-column: span 4; } }
 .da .vig { display: grid; grid-template-rows: 1fr auto; border-radius: var(--r-l); background: var(--carte); box-shadow: inset 0 0 0 1px var(--trait); overflow: hidden; }
-.da .vig__vis { position: relative; min-height: clamp(260px, 30vw, 360px); display: grid; place-items: center; overflow: hidden; isolation: isolate; padding: 28px; margin: 10px 10px 0; border-radius: 20px; background: radial-gradient(90% 80% at 50% 0%, rgba(241,245,242,.09), rgba(241,245,242,0) 72%), var(--carte-2); box-shadow: inset 0 0 0 1px rgba(241,245,242,.06); }
+.da .vig__vis { position: relative; min-height: clamp(260px, 30vw, 360px); display: grid; place-items: center; overflow: hidden; isolation: isolate; padding: 28px; margin: 10px 10px 0; border-radius: 20px; background: radial-gradient(70% 70% at 50% 45%, rgba(27,32,29,0) 30%, var(--carte-2) 100%), linear-gradient(rgba(241,245,242,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(241,245,242,.05) 1px, transparent 1px), linear-gradient(180deg, rgba(34,217,110,.09), transparent 70%), var(--carte-2); background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%; box-shadow: inset 0 0 0 1px rgba(241,245,242,.06); }
 .da .vig__vis::before { content: ""; position: absolute; left: 50%; top: 62%; width: 80%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(34,217,110,.17), rgba(34,217,110,0)); z-index: -1; }
 .da .vig__txt { display: grid; gap: 6px; padding: 22px 28px 28px; align-content: start; }
 .da .vig__txt p { font: 400 16px/1.4 var(--font); color: var(--t2); text-wrap: pretty; }

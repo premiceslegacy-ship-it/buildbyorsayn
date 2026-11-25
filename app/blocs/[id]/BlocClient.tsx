@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { NavBar } from "@/components/NavBar";
 import { DaRoot } from "@/components/da/DaRoot";
 import { BlocOverview } from "@/components/reader/BlocOverview";
@@ -16,7 +16,7 @@ type BlocIdentity = {
   isAdmin: boolean;
 };
 
-export default function BlocClient({ bloc, tier, checkoutUserId, identity, videos, initialVideoPosition }: { bloc: DeliveredBloc; tier: string | null; checkoutUserId: string; identity: BlocIdentity; videos: BlocVideo[]; initialVideoPosition?: number }) {
+export default function BlocClient({ bloc, tier, checkoutUserId, identity, videos, initialVideoPosition, suite }: { bloc: DeliveredBloc; tier: string | null; checkoutUserId: string; identity: BlocIdentity; videos: BlocVideo[]; initialVideoPosition?: number; suite?: ReactNode }) {
   const { checkedItems, setLastVisitedBloc } = useProgress();
   const catalogBloc = BLOCS_DATA.find((item) => item.id === bloc.id);
   const catalogIndex = BLOCS_DATA.findIndex((item) => item.id === bloc.id);
@@ -45,6 +45,7 @@ export default function BlocClient({ bloc, tier, checkoutUserId, identity, video
       checkoutPrice={formatEuro(COFFRE_PRICE)}
       previousBloc={previousBloc ? { id: previousBloc.id, title: previousBloc.titre, displayNumber: previousBloc.displayNumber } : undefined}
       nextBloc={nextBloc ? { id: nextBloc.id, title: nextBloc.titre, displayNumber: nextBloc.displayNumber } : undefined}
+      suite={suite}
     />
   </DaRoot>;
 }
