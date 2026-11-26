@@ -104,7 +104,7 @@ export function PourQui() {
     <section className="sec" id="pour-qui" aria-labelledby="pour-qui-titre">
       <div className="wrap">
         <div className="sec__tete">
-          <h2 className="t-1" id="pour-qui-titre">Tu te reconnais&nbsp;? <span className="mot">Voilà ce que tu en fais.</span></h2>
+          <h2 className="t-1" id="pour-qui-titre">Tu ne pars pas <span className="mot">de zéro.</span></h2>
         </div>
 
         <div className="pq">

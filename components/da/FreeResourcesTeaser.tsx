@@ -17,7 +17,7 @@ export function FreeResourcesTeaser({ loggedIn }: { loggedIn: boolean }) {
     <section className="sec" id="ressources" aria-labelledby="ressources-titre">
       <div className="wrap">
         <div className="sec__tete">
-          <h2 className="t-1" id="ressources-titre">Pas encore prêt&nbsp;? <span className="mot">Commence gratuitement.</span></h2>
+          <h2 className="t-1 t-1--serre" id="ressources-titre">Pas encore prêt&nbsp;?<br /> <span className="mot">Commence gratuitement.</span></h2>
           <p className="t-lede">Des skills à télécharger avec un compte gratuit, et des vidéos complètes sur YouTube.</p>
         </div>
         <ul className="rt-cartes">

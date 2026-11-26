@@ -100,7 +100,7 @@ export default async function HomePage() {
 
         <section className="final">
           <div className="wrap">
-            <h2 className="t-1 t-center">Le bloc 1 est gratuit. <span className="mot">Regarde-le aujourd&apos;hui.</span></h2>
+            <h2 className="t-1 t-center t-1--serre">Le bloc 1 est gratuit.<br /> <span className="mot">Regarde-le aujourd&apos;hui.</span></h2>
             <p className="t-lede t-center">Tu verras vite si BUILD est fait pour toi. Et si c&apos;est le cas, les offres t&apos;attendent juste au-dessus.</p>
             <div className="hero__act">
               <Link className="btn btn--p" href={start.href}>{start.label}</Link>
