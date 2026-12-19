@@ -13,9 +13,16 @@ test('Product Film Factory opens the current catalogue and identities stay uniqu
   assert.match(productFilm.description, /motion design/i);
   assert.equal(SKILLS_CATALOG.at(0), productFilm);
 
-  assert.equal(SKILLS_CATALOG.length, 7);
-  assert.equal(new Set(SKILLS_CATALOG.map(s => s.slug)).size, 7);
-  assert.equal(new Set(SKILLS_CATALOG.map(s => s.fileName)).size, 7);
+  assert.equal(SKILLS_CATALOG.length, 8);
+  assert.equal(new Set(SKILLS_CATALOG.map(s => s.slug)).size, 8);
+  assert.equal(new Set(SKILLS_CATALOG.map(s => s.fileName)).size, 8);
+
+  const offer = getSkillBySlug('offer-systems');
+  assert.ok(offer, 'offer systems pack must exist');
+  assert.equal(offer.access, 'beginner');
+  assert.equal(offer.fileName, 'offer-systems.zip');
+  assert.equal(offer.category, 'produit');
+  assert.match(offer.description, /offre/i);
 
   const siteWeb = getSkillBySlug('oracle-site-web');
   assert.ok(siteWeb, 'ORACLE Site Web pack must exist');

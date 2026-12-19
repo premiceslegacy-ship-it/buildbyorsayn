@@ -21,6 +21,7 @@ const PRESENTATION: Record<string, { prompt: string; adapt: string }> = {
   "ux-ui-design": { prompt: "Utilise le skill UX/UI Design Premium. Analyse mes références, puis propose une direction adaptée à mon projet.", adapt: "Précise ton audience et les choix visuels que tu refuses." },
   "backend-orsayn": { prompt: "Utilise le skill Backend Orsayn. Audite la connexion, les droits d’accès et les clés secrètes de mon backend.", adapt: "Précise ta base de données et ton hébergeur." },
   "deep-research-vertical": { prompt: "Utilise le skill Deep Research Verticale. Analyse ma niche, ses problèmes, ses concurrents et une première offre à tester.", adapt: "Donne ta niche, ton pays et ce que tu sais déjà faire." },
+  "offer-systems": { prompt: "Utilise le skill Offres Irrésistibles. Construis mon offre à partir de ma cible, de ce que je vends, de mes preuves et de ma capacité, puis audite-la avant que je la montre.", adapt: "Donne ta cible, ton prix, tes preuves et ce que tu peux réellement livrer." },
 };
 
 function validPublication(value: unknown): value is Publication {

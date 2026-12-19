@@ -103,11 +103,28 @@ export const SKILLS_CATALOG_V3: SkillCatalogItem[] = [
   PRODUCT_FILM_FACTORY,
 ];
 
-// Catalogue v4 courant. Product Film Factory ouvre la bibliothèque et le pack
+// Catalogue v4 figé. Product Film Factory ouvre la bibliothèque et le pack
 // Motion Design avec HyperFrames, V1 n'est plus proposé dans BUILD.
-export const SKILLS_CATALOG: SkillCatalogItem[] = [
+export const SKILLS_CATALOG_V4: SkillCatalogItem[] = [
   PRODUCT_FILM_FACTORY,
   ...SKILLS_CATALOG_V2.filter((skill) => skill.slug !== "code-motion-production"),
+];
+
+const OFFER_SYSTEMS: SkillCatalogItem = {
+  slug: "offer-systems",
+  title: "Offres Irrésistibles",
+  description:
+    "Construis, price, audite et présente une offre que ta cible comprend et désire : équation de valeur, mécanisme, preuves, garanties, bonus, paliers de prix et audit. S'appuie sur la recherche marché et la psychologie de la décision.",
+  access: "beginner",
+  fileName: "offer-systems.zip",
+  category: "produit",
+};
+
+// Catalogue v5 courant. Offres Irrésistibles rejoint la bibliothèque après la
+// recherche marché et le cadrage produit.
+export const SKILLS_CATALOG: SkillCatalogItem[] = [
+  ...SKILLS_CATALOG_V4,
+  OFFER_SYSTEMS,
 ];
 
 export function getSkillBySlug(slug: string) {

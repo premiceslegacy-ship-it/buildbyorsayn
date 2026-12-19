@@ -301,7 +301,7 @@ async function buildSkillArtifact(fileName: string) {
 // Les zips embarquent la date de modification des fichiers : leur sha256 change
 // sans que le contenu change. La comparaison "ajouté / modifié" des Nouveautés
 // s'appuie donc sur un condensé du contenu, indépendant des dates.
-const CONTENT_DIGESTS_PATH = "catalogs/v4/content-digests.json";
+const CONTENT_DIGESTS_PATH = SKILLS_MANIFEST_PATH.replace("manifest.json", "content-digests.json");
 
 async function contentDigest(fileName: string, body: Buffer) {
   if (!fileName.endsWith(".zip")) return sha256(body);

@@ -19,7 +19,7 @@ import { skillCatalogSearchDetail } from "@/lib/knowledge/skillCatalogDescriptio
  * pour que le texte reste lisible et peu coûteux dans le contexte du client. Les règles de sécurité
  * sont placées en tête : un client qui tronquerait le texte perdrait d'abord les détails, jamais ces règles.
  */
-export const BUILD_ASSISTANT_INSTRUCTIONS_MAX_CHARS = 16_000;
+export const BUILD_ASSISTANT_INSTRUCTIONS_MAX_CHARS = 17_000;
 
 const SKILL_TIER_LABEL: Record<SkillAccess, string> = {
   free: "ouvert à tous",
