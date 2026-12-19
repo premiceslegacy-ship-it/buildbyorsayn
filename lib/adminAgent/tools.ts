@@ -3,7 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { blocIdFromDisplayLocation, displayLocationFromBlocId } from "@/lib/blocCatalog";
+import { blocIdFromDisplayLocation, displayLocationFromBlocId, videoLocationHref, videoLocationLabel } from "@/lib/blocCatalog";
 import { BLOCS_DATA } from "@/lib/mockData";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 import {
@@ -117,6 +117,7 @@ function asResult(value: Record<string, unknown>): AgentToolResult {
 
 async function assertBlocExists(blocId: string) {
   if (blocId === "protocole") return { id: "protocole", titre: "Le protocole zéro", sections: [] };
+  if (blocId === "hors-serie") return { id: "hors-serie", titre: "Hors-série : les fondations", sections: [] };
   const { BLOCS_DATA } = await import("@/lib/mockData");
   const bloc = BLOCS_DATA.find((candidate) => candidate.id === blocId);
   if (!bloc) throw new AgentToolError("Ce bloc n'existe pas.");
@@ -243,8 +244,8 @@ async function prepareNewsPayload(rawInput: z.infer<typeof prepareNewsInput>, re
     if (location === null) throw new AgentToolError("Le bloc de la vidéo est invalide.");
     title ??= data.title;
     sentence ??= firstSentence(data.summary, data.title);
-    blocLabel ??= location === "protocole" ? "Protocole" : `Bloc ${location}`;
-    internalUrl ??= location === "protocole" ? "/protocole" : `/blocs/${data.bloc_id}`;
+    blocLabel ??= videoLocationLabel(location);
+    internalUrl ??= videoLocationHref(data.bloc_id);
     if (!miniature) miniature = { name: "video-thumbnail", size: 0, type: "image/jpeg", bytesBase64: "" };
     if (!miniature.bytesBase64) {
       const bytes = await readVideoThumbnail(data);
@@ -284,6 +285,7 @@ export const ADMIN_AGENT_TOOLS = {
           chapitres: bloc.sections.map((section) => ({ id: section.id, titre: section.title })),
         })),
         { numero: "protocole" as const, titre: "Protocole zéro", chapitres: [{ id: "protocole-zero", titre: "Absorber, produire, distiller" }] },
+        { numero: "hors-serie" as const, titre: "Hors-série : les fondations", chapitres: [{ id: "hors-serie-fondations", titre: "Le mental avant la technique" }] },
       ];
       await auditTool(context, "liste_blocs", context.id, { count: blocs.length });
       return { blocs };

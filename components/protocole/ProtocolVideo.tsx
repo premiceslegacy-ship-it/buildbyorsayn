@@ -7,7 +7,7 @@ import { formatLessonDuration } from "@/components/lessons/LessonMeta";
 import type { BlocVideo } from "@/lib/blocData.server";
 import styles from "@/components/reader/reader.module.css";
 
-export function ProtocolVideo({ videos }: { videos: BlocVideo[] }) {
+export function ProtocolVideo({ videos, heading = "Le protocole zéro", testId = "protocol-private-videos" }: { videos: BlocVideo[]; heading?: string; testId?: string }) {
   const playerRef = useRef<LessonPlayerHandle>(null);
   const [selectedPosition, setSelectedPosition] = useState(videos[0]?.position ?? 0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -21,7 +21,7 @@ export function ProtocolVideo({ videos }: { videos: BlocVideo[] }) {
     window.history.replaceState({}, "", `${window.location.pathname}?mode=video&video=${position}`);
   };
 
-  return <div className={styles.videoLayout} data-testid="protocol-private-videos">
+  return <div className={styles.videoLayout} data-testid={testId}>
     <div className={styles.stageWrap}>
       <div className={styles.stage}>
         <LessonPlayer
@@ -36,7 +36,7 @@ export function ProtocolVideo({ videos }: { videos: BlocVideo[] }) {
       </div>
     </div>
     <header className={styles.videoIntro}>
-      <h1>Le protocole zéro</h1>
+      <h1>{heading}</h1>
       <p className={styles.videoMeta}>{videos.length} épisode{videos.length > 1 ? "s" : ""}, {formatLessonDuration(selected.durationSeconds)}</p>
       {selected.summary ? <p className={styles.videoSummary}>{selected.summary}</p> : null}
     </header>

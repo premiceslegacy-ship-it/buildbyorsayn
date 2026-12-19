@@ -13,7 +13,7 @@ import NewsView from "@/components/admin/NewsView";
 import { OverviewView } from "@/components/admin/OverviewView";
 import { YoutubeNewsPanel } from "@/components/admin/YoutubeNewsPanel";
 import { DaRoot } from "@/components/da/DaRoot";
-import { BLOCS_DATA, displayLocationFromBlocId } from "@/lib/blocCatalog";
+import { BLOCS_DATA, displayLocationFromBlocId, videoLocationLabel } from "@/lib/blocCatalog";
 import type { AdminVideoLessonRow } from "@/lib/mux/adminServer";
 import { withAdminThumbnailUrls } from "@/lib/mux/adminThumbnails.server";
 import { storedVideoThumbnailPath } from "@/lib/mux/thumbnail.server";
@@ -186,7 +186,7 @@ export default async function AdminPage() {
     .filter((video) => Boolean(video.published_at) && !video.replaced_at)
     .map((video) => {
       const location = displayLocationFromBlocId(video.bloc_id);
-      const locationLabel = location === "protocole" ? "Protocole" : location === null ? "Bloc" : `Bloc ${location}`;
+      const locationLabel = location === null ? "Bloc" : videoLocationLabel(location);
       const news = videoNewsByVideoId.get(video.id);
       const thumbnailPath = storedVideoThumbnailPath(video.thumbnail);
       const thumbnailVersion = thumbnailPath?.match(/\/([0-9a-f]{12})\.(?:jpg|png|webp)$/i)?.[1];
@@ -254,7 +254,7 @@ export default async function AdminPage() {
           ),
           videos: (
             <AdminVideoManager
-              blocs={[...BLOCS_DATA.map((bloc) => ({ id: bloc.id, displayNumber: bloc.displayNumber, title: bloc.titre })), { id: "protocole", displayNumber: "protocole" as const, title: "Protocole zéro" }]}
+              blocs={[...BLOCS_DATA.map((bloc) => ({ id: bloc.id, displayNumber: bloc.displayNumber, title: bloc.titre })), { id: "protocole", displayNumber: "protocole" as const, title: "Protocole zéro" }, { id: "hors-serie", displayNumber: "hors-serie" as const, title: "Hors-série : les fondations" }]}
               initialVideos={adminVideos}
               setupMissing={Boolean(videoError)}
             />

@@ -62,6 +62,7 @@ function guardsPathname(pathname: string): boolean {
         under("/admin") ||
         under("/beginner") ||
         pathname === "/protocole" ||
+        pathname === "/hors-serie" ||
         pathname === "/mcp/consent" ||
         pathname === "/build-sync/consent"
     );
@@ -156,7 +157,8 @@ export async function proxy(request: NextRequest) {
         pathname === "/beginner" ||
         pathname.startsWith("/beginner/") ||
         pathname === "/sources" ||
-        pathname === "/protocole";
+        pathname === "/protocole" ||
+        pathname === "/hors-serie";
 
     if (requiresFull || requiresBeginner) {
         const { data: profile, error: profileError } = await supabase

@@ -35,12 +35,33 @@ export function blocIdFromDisplayNumber(displayNumber: number): string | null {
 export function displayNumberFromBlocId(blocId: string): number | null {
   return BLOCS_DATA.find((bloc) => bloc.id === blocId)?.displayNumber ?? null;
 }
-export type VideoDisplayLocation = number | "protocole";
+/** Emplacements nommés, hors des sept blocs : le protocole et la section Fondations (hors-série). */
+export const NAMED_VIDEO_LOCATIONS = ["protocole", "hors-serie"] as const;
+export type NamedVideoLocation = (typeof NAMED_VIDEO_LOCATIONS)[number];
+export type VideoDisplayLocation = number | NamedVideoLocation;
+
+export function isNamedVideoLocation(value: unknown): value is NamedVideoLocation {
+  return typeof value === "string" && (NAMED_VIDEO_LOCATIONS as readonly string[]).includes(value);
+}
 
 export function blocIdFromDisplayLocation(location: VideoDisplayLocation): string | null {
-  return location === "protocole" ? "protocole" : blocIdFromDisplayNumber(location);
+  return isNamedVideoLocation(location) ? location : blocIdFromDisplayNumber(location);
 }
 
 export function displayLocationFromBlocId(blocId: string): VideoDisplayLocation | null {
-  return blocId === "protocole" ? "protocole" : displayNumberFromBlocId(blocId);
+  return isNamedVideoLocation(blocId) ? blocId : displayNumberFromBlocId(blocId);
+}
+
+/** Libellé court d'un emplacement, partagé par l'admin, l'agent, les nouveautés et la base de connaissances. */
+export function videoLocationLabel(location: VideoDisplayLocation): string {
+  if (location === "protocole") return "Protocole";
+  if (location === "hors-serie") return "Hors-série";
+  return `Bloc ${location}`;
+}
+
+/** Page où la vidéo d'un emplacement se regarde. */
+export function videoLocationHref(blocId: string): string {
+  if (blocId === "protocole") return "/protocole";
+  if (blocId === "hors-serie") return "/hors-serie";
+  return `/blocs/${encodeURIComponent(blocId)}`;
 }

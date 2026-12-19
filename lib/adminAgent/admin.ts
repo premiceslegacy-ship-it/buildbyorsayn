@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { DEFAULT_AGENT_TOKEN_DAYS, generateAgentToken, hashAgentToken } from "./security";
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { displayLocationFromBlocId } from "@/lib/blocCatalog";
+import { displayLocationFromBlocId, videoLocationLabel } from "@/lib/blocCatalog";
 import { getVerifiedAdmin, recordAdminAction } from "@/lib/mux/adminServer";
 import { withAdminThumbnailUrls } from "@/lib/mux/adminThumbnails.server";
 import { removeBuildNewsThumbnail } from "@/lib/buildNews/thumbnail.server";
@@ -230,7 +230,7 @@ async function enrichPendingRequests(admin: ReturnType<typeof createAdminSupabas
       videoPreview: video ? {
         id: video.id,
         title: video.title,
-        locationLabel: location === "protocole" ? "Protocole" : location === null ? "Emplacement inconnu" : `Bloc ${location}`,
+        locationLabel: location === null ? "Emplacement inconnu" : videoLocationLabel(location),
         position: video.position,
         durationSeconds: video.duration_seconds,
         thumbnailUrl: video.thumbnailUrl,

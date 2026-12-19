@@ -17,3 +17,9 @@ test("la position suivante traite le protocole comme un emplacement distinct", (
   assert.equal(nextVideoPosition(videos, "protocole"), 3);
   assert.equal(nextVideoPosition(videos, 7), 1);
 });
+
+test("la position suivante traite le hors-série comme un emplacement distinct", () => {
+  const videos = [{ bloc_id: "hors-serie", position: 1 }, { bloc_id: "protocole", position: 4 }];
+  assert.equal(nextVideoPosition(videos, "hors-serie"), 2);
+  assert.equal(nextVideoPosition(videos, "protocole"), 5);
+});

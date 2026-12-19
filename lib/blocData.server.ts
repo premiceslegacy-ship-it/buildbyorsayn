@@ -62,8 +62,8 @@ export async function getBlocVideos(blocId: string, tier: McpTier): Promise<Bloc
         : undefined;
       const storedPath = storedVideoThumbnailPath(row.thumbnail);
       const storedUrl = storedPath ? admin.storage.from("video-thumbnails").getPublicUrl(storedPath).data.publicUrl : null;
-      const fallbackThumbnail = blocId === "protocole"
-        ? "/da/mini/protocole.jpg"
+      const fallbackThumbnail = blocId === "protocole" || blocId === "hors-serie"
+        ? `/da/mini/${blocId}.jpg`
         : `/da/mini/b${displayNumberFromBlocId(blocId) ?? 0}.jpg`;
       const thumbnailUrl = storedUrl
         || (fallbackTime !== undefined && Number.isFinite(fallbackTime)

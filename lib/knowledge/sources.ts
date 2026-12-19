@@ -1,5 +1,5 @@
 import type { McpTier } from "@/lib/mcpAccess";
-import { displayLocationFromBlocId } from "@/lib/blocCatalog";
+import { displayLocationFromBlocId, videoLocationLabel } from "@/lib/blocCatalog";
 import { ANGLE_MORT, SECTIONS } from "@/app/beginner/sections.data";
 import { allFoundationIntroductions, allFoundationMarkdown } from "@/lib/fondations/content";
 import type { SkillAccess } from "@/lib/skillsCatalog";
@@ -163,8 +163,8 @@ export function collectVideoTranscriptDocuments(rows: PublishedVideoTranscriptRo
     const location = displayLocationFromBlocId(row.bloc_id);
     const expectedTier = tierForBloc(row.bloc_id);
     if (location === null) throw new Error("Video emplacement inconnu");
-    const locationLabel = location === "protocole" ? "Protocole" : `Bloc ${location}`;
-    const sourceLocation = location === "protocole" ? "protocole" : `bloc-${location}`;
+    const locationLabel = videoLocationLabel(location);
+    const sourceLocation = typeof location === "string" ? location : `bloc-${location}`;
     if (row.tier_required !== expectedTier) {
       throw new Error(`Video tier mismatch for ${locationLabel}`);
     }

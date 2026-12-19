@@ -19,11 +19,12 @@ import {
 } from "@/lib/mux/adminLessons";
 import { parseChapterLines, validateManualTranscript } from "@/lib/mux/videoContent";
 import { nextVideoPosition } from "@/lib/mux/videoPosition";
+import { isNamedVideoLocation, videoLocationLabel, type VideoDisplayLocation } from "@/lib/blocCatalog";
 import type { AdminVideoLessonRow } from "@/lib/mux/adminServer";
 import { titleFromFileName } from "@/lib/fileName";
 import { playAppSound } from "@/lib/ui/sound";
 
-type VideoLocation = number | "protocole";
+type VideoLocation = VideoDisplayLocation;
 type BlocOption = { id: string; displayNumber: VideoLocation; title: string };
 type AdminVideoRow = AdminVideoLessonRow & { thumbnail?: string | null; thumbnailUrl?: string | null };
 type ApiResult = { ok: boolean; error?: string; videoId?: string; uploadUrl?: string; previousAssetId?: string | null };
@@ -37,7 +38,11 @@ const STATUS_LABELS: Record<AdminVideoLessonRow["status"], string> = {
 };
 
 function locationLabel(location: VideoLocation) {
-  return location === "protocole" ? "Protocole" : `Bloc ${location}`;
+  return videoLocationLabel(location);
+}
+
+function locationFromValue(value: string): VideoLocation {
+  return isNamedVideoLocation(value) ? value : Number(value);
 }
 
 function locationTitle(bloc: BlocOption) {
@@ -419,7 +424,7 @@ export function AdminVideoManager({
   };
 
   const replaceVideo = (video: AdminVideoRow) => {
-    setLocation((video.bloc_id === "protocole" ? "protocole" : Number(video.bloc_id)) as VideoLocation);
+    setLocation(locationFromValue(video.bloc_id));
     setPositionMode(video.position);
     setTitle(video.title);
     setDetailId(null);
@@ -446,7 +451,7 @@ export function AdminVideoManager({
       {setupMissing ? <div className="vd-unavailable" role="alert"><FileVideo aria-hidden="true" /><div><strong>La table vidéo n'est pas disponible</strong><p>Aucun envoi ne peut démarrer tant que la connexion n'est pas prête.</p></div></div> : <section className="vd-upload" aria-labelledby="vd-upload-title">
         <div className="vd-section-intro"><h3 id="vd-upload-title">Ajouter une vidéo</h3><p>Un épisode à la fois. Le traitement et la relecture restent séparés de la publication.</p></div>
         <div className="vd-upload-fields">
-          <label>Où<select value={String(location)} onChange={(event) => { const value = event.target.value; setLocation(value === "protocole" ? "protocole" : Number(value)); }}>{blocs.map((bloc) => <option key={bloc.id} value={String(bloc.displayNumber)}>{locationLabel(bloc.displayNumber)}</option>)}</select></label>
+          <label>Où<select value={String(location)} onChange={(event) => { setLocation(locationFromValue(event.target.value)); }}>{blocs.map((bloc) => <option key={bloc.id} value={String(bloc.displayNumber)}>{locationLabel(bloc.displayNumber)}</option>)}</select></label>
           <label>Place dans l'emplacement<select value={positionMode === "auto" ? "auto" : String(positionMode)} onChange={(event) => setPositionMode(event.target.value === "auto" ? "auto" : Math.max(1, Number(event.target.value) || 1))}><option value="auto">Suivante automatiquement</option>{Array.from({ length: Math.max(3, nextPosition(location) + 1) }, (_, index) => <option key={index + 1} value={index + 1}>Épisode {index + 1}</option>)}</select></label>
           <label>Titre<input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={200} placeholder="Un titre simple" /></label>
         </div>
@@ -553,7 +558,7 @@ function VideoDetailPanel(props: DetailPanelProps) {
   return <>
     <div className="vd-detail-head">
       <div>
-        <p className="vd-detail-kicker">{locationLabel(video.bloc_id === "protocole" ? "protocole" : Number(video.bloc_id))}, épisode {video.position}</p>
+        <p className="vd-detail-kicker">{locationLabel(locationFromValue(video.bloc_id))}, épisode {video.position}</p>
         <h3 id="vd-detail-title">{video.title}</h3>
         <span className={`vd-status vd-status-${online ? "online" : video.status}`}><i aria-hidden="true" />{videoStatus(video)}</span>
       </div>

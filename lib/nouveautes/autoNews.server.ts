@@ -1,7 +1,7 @@
 import "server-only";
 
 import { revalidatePath } from "next/cache";
-import { displayLocationFromBlocId } from "@/lib/blocCatalog";
+import { displayLocationFromBlocId, videoLocationLabel } from "@/lib/blocCatalog";
 import { readVideoThumbnail, storeBuildNewsThumbnail } from "@/lib/buildNews/thumbnail.server";
 import { recordAdminAction } from "@/lib/mux/adminServer";
 import { createAdminSupabase } from "@/lib/supabase/admin";
@@ -10,7 +10,7 @@ import { publishVideoNews, type AutoNewsResult, type VideoNewsDeps } from "./aut
 function blocLabelFor(blocId: string): string | null {
   const location = displayLocationFromBlocId(blocId);
   if (location === null) return null;
-  return location === "protocole" ? "Protocole" : `Bloc ${location}`;
+  return videoLocationLabel(location);
 }
 
 const loadThumbnail: VideoNewsDeps["loadThumbnail"] = async (video) => {

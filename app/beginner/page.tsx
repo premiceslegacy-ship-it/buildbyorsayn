@@ -31,7 +31,7 @@ export default async function BeginnerPage() {
   });
   const completedIds = new Set(foundationRows.filter((row) => row.completed).map((row) => row.section_id));
   const currentId = foundationRows.find((row) => !row.completed)?.section_id;
-  const foundationCards = programmeForTier(identity.tier)[0].cards;
+  const foundationCards = (programmeForTier(identity.tier).find((section) => section.id === "commencer")?.cards ?? []);
   const firstGroup = SECTIONS.slice(0, 5);
   const secondGroup = SECTIONS.slice(5);
   const totalChapters = SECTIONS.length + 1;

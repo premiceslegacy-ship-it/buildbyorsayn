@@ -3,7 +3,7 @@ import { BLOCS_DATA } from "@/lib/blocCatalog";
 import { canReadBlocSection } from "@/lib/blocAccess";
 import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { PHASES } from "@/lib/protocoleContent";
-import { BLOC_THEMES, FONDATIONS_THEMES } from "@/lib/themes";
+import { BLOC_THEMES, FONDATIONS_THEMES, HORS_SERIE_THEME } from "@/lib/themes";
 
 export type ProgrammeCard = {
   id: string;
@@ -15,7 +15,10 @@ export type ProgrammeCard = {
   description?: string;
 };
 
-export type ProgrammeSection = { id: string; title: string; description: string; cards: ProgrammeCard[] };
+/** `feature` : la rangée n'a qu'une carte, montrée en grand (section à part, façon Apple TV). */
+export type ProgrammeSection = { id: string; title: string; description: string; cards: ProgrammeCard[]; feature?: boolean };
+
+export const HORS_SERIE_HREF = "/hors-serie";
 
 export function programmeForTier(rawTier: string | null): ProgrammeSection[] {
   const tier = normalizeProfileTier(rawTier);
@@ -44,7 +47,18 @@ export function programmeForTier(rawTier: string | null): ProgrammeSection[] {
     locked: !bloc.sections.some((section) => canReadBlocSection(tier, bloc.id, section.id)),
   }));
 
+  const horsSerie: ProgrammeCard = {
+    id: "hors-serie",
+    title: HORS_SERIE_THEME.video,
+    description: HORS_SERIE_THEME.description,
+    href: HORS_SERIE_HREF,
+    image: "/da/mini/hors-serie.jpg",
+    meta: HORS_SERIE_THEME.meta,
+    locked: !foundationsAllowed,
+  };
+
   return [
+    { id: "fondations", title: HORS_SERIE_THEME.titre, description: HORS_SERIE_THEME.sousTitre, cards: [horsSerie], feature: true },
     { id: "commencer", title: "Commencer ici", description: "Trois vidéos pour poser les bases, avant les sept blocs.", cards: foundations },
     { id: "blocs", title: "Les sept blocs", description: "Des vidéos par bloc, dans l'ordre. Chaque chapitre a son texte.", cards: blocs },
   ];

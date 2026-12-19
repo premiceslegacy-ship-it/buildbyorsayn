@@ -13,7 +13,7 @@ function required(value, message) {
   return value;
 }
 function videoLocation(raw) {
-  if (raw === "protocole") return "protocole";
+  if (raw === "protocole" || raw === "hors-serie") return raw;
   const value = Number(raw);
   if (Number.isInteger(value) && value >= 1 && value <= 7) return value;
   throw new Error("Emplacement vidéo invalide.");
@@ -30,7 +30,7 @@ async function main(argv) {
   const json = args.includes("--json");
   const command = args[0];
   if (command === "help" || args.includes("--help")) {
-    return print("video envoyer <fichier> --bloc <numéro affiché ou protocole> --position <n> --titre <titre>\nvideo miniature <videoId> <fichier.jpg|png|webp>\nvideo lister [--bloc <numéro affiché ou protocole>] [--statut <statut>] [--sans-resume]\nvideo transcription <videoId> [--offset <n>] [--limite <n>]\nvideo synchroniser <videoId>\nvideo sous-titres <videoId> --fichier <fichier.vtt|fichier.srt]\nnouveaute lister\nnouveaute preparer --video <id> [--titre \"…\"] [--phrase \"…\"] [--miniature fichier]", json);
+    return print("video envoyer <fichier> --bloc <numéro affiché, protocole ou hors-serie> --position <n> --titre <titre>\nvideo miniature <videoId> <fichier.jpg|png|webp>\nvideo lister [--bloc <numéro affiché, protocole ou hors-serie>] [--statut <statut>] [--sans-resume]\nvideo transcription <videoId> [--offset <n>] [--limite <n>]\nvideo synchroniser <videoId>\nvideo sous-titres <videoId> --fichier <fichier.vtt|fichier.srt]\nnouveaute lister\nnouveaute preparer --video <id> [--titre \"…\"] [--phrase \"…\"] [--miniature fichier]", json);
   }
   if (command === "login") {
     const origin = required(option(args, "--origin", process.env.BUILD_ADMIN_ORIGIN), "Ajoute --origin.");

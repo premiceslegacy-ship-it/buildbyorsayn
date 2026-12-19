@@ -13,16 +13,29 @@ import { navItemsFor } from "../components/NavBar";
 
 test("le programme projette les accès réels pour chaque palier", () => {
   const byTier = Object.fromEntries(["free", "preview", "beginner", "full"].map((tier) => [tier, programmeForTier(tier)]));
-  for (const tier of Object.keys(byTier)) assert.deepEqual(byTier[tier].map((section) => section.id), ["commencer", "blocs"]);
+  const cardsOf = (tier: string, id: string) => byTier[tier].find((section) => section.id === id)!.cards;
+  for (const tier of Object.keys(byTier)) assert.deepEqual(byTier[tier].map((section) => section.id), ["fondations", "commencer", "blocs"]);
   assert.ok(byTier.free.flatMap((section) => section.cards).every((card) => card.locked));
-  assert.equal(byTier.preview[1].cards[0].locked, false);
-  assert.ok(byTier.preview[1].cards.slice(1).every((card) => card.locked));
-  assert.ok(byTier.beginner[0].cards.every((card) => !card.locked));
-  assert.equal(byTier.beginner[1].cards[0].locked, false);
-  assert.ok(byTier.beginner[1].cards.slice(1).every((card) => card.locked));
+  assert.equal(cardsOf("preview", "blocs")[0].locked, false);
+  assert.ok(cardsOf("preview", "blocs").slice(1).every((card) => card.locked));
+  assert.ok(cardsOf("beginner", "commencer").every((card) => !card.locked));
+  assert.equal(cardsOf("beginner", "blocs")[0].locked, false);
+  assert.ok(cardsOf("beginner", "blocs").slice(1).every((card) => card.locked));
   assert.ok(byTier.full.flatMap((section) => section.cards).every((card) => !card.locked));
   assert.equal(completedBlocCount(["b1-s0", "b1-s1", "b1-s2", "b1-s3", "b1-s4b", "b1-s4"]), 1);
   assert.equal(completedBlocCount(["b1-s0", "b1-s1"]), 0);
+});
+
+test("la section Fondations est à part, en tête, ouverte à tous les membres (débutant comme avancé)", () => {
+  for (const tier of ["beginner", "full"]) {
+    const [first] = programmeForTier(tier);
+    assert.equal(first.id, "fondations");
+    assert.equal(first.feature, true);
+    assert.equal(first.cards.length, 1);
+    assert.equal(first.cards[0].href, "/hors-serie");
+    assert.equal(first.cards[0].locked, false);
+  }
+  for (const tier of ["free", "preview"]) assert.equal(programmeForTier(tier)[0].cards[0].locked, true);
 });
 
 test("la recherche ne renvoie que les vidéos, chapitres et skills du catalogue réel", () => {

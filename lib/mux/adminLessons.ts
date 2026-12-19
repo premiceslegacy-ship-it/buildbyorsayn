@@ -14,8 +14,8 @@ export const VIDEO_MIME_TYPES = [
 ] as const;
 
 const BLOC_NUMBER_SCHEMA = z.number().int().min(1).max(7);
-export const VIDEO_LOCATION_SCHEMA = z.union([BLOC_NUMBER_SCHEMA, z.literal("protocole")]);
-const BLOC_ID_PATTERN = /^(1|2|3|4|5|6|7|protocole)$/;
+export const VIDEO_LOCATION_SCHEMA = z.union([BLOC_NUMBER_SCHEMA, z.literal("protocole"), z.literal("hors-serie")]);
+const BLOC_ID_PATTERN = /^(1|2|3|4|5|6|7|protocole|hors-serie)$/;
 const MUX_PASSTHROUGH_PATTERN = /^build-video:([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
 
 export type VideoChapter = {
@@ -67,7 +67,7 @@ export function isBlocId(value: string): boolean {
 
 export function tierForBloc(blocId: string): McpTier {
   if (!isBlocId(blocId)) throw new Error("Identifiant de bloc invalide.");
-  return blocId === "1" || blocId === "protocole" ? "beginner" : "full";
+  return blocId === "1" || blocId === "protocole" || blocId === "hors-serie" ? "beginner" : "full";
 }
 
 export function parseTranscriptSegmentsJson(value: unknown): TranscriptSegment[] {

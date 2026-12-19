@@ -31,6 +31,21 @@ function ProgrammeCardView({ card, progress, showProgress }: { card: ProgrammeSe
   );
 }
 
+function FeatureRow({ section }: { section: ProgrammeSection }) {
+  const card = section.cards[0];
+  if (!card) return null;
+  const href = card.locked ? "/checkout" : card.href;
+  return (
+    <section className="row" id={section.id}>
+      <div className="row__h"><div className="row__ht"><h2 className="t-h2">{section.title}</h2><p className="row__d">{section.description}</p></div></div>
+      <div className="feat">
+        <Link className="feat__img" href={href} aria-label={card.title} data-sfx={card.locked ? "error" : undefined}><Image src={card.image} alt="" width={1280} height={720} sizes="(max-width: 1068px) 100vw, 60vw" unoptimized={isRemoteImage(card.image)} /></Link>
+        <div className="feat__b"><h3 className="feat__t">{card.title}</h3>{card.description ? <p className="feat__d">{card.description}</p> : null}<div className="feat__act"><Link className="btn btn--g" href={href}>{card.locked ? "Voir l’accès" : "Regarder"}</Link><span className="t-meta">{card.meta}</span></div></div>
+      </div>
+    </section>
+  );
+}
+
 function Row({ section, progressByCard }: { section: ProgrammeSection; progressByCard?: ProgressByCard }) {
   const list = useRef<HTMLUListElement>(null);
   const move = (direction: number) => {
@@ -59,5 +74,5 @@ function Row({ section, progressByCard }: { section: ProgrammeSection; progressB
 }
 
 export function ProgrammeRows({ sections, progressByCard }: { sections: ProgrammeSection[]; progressByCard?: ProgressByCard }) {
-  return <>{sections.map((section) => <Row key={section.id} section={section} progressByCard={progressByCard} />)}</>;
+  return <>{sections.map((section) => section.feature ? <FeatureRow key={section.id} section={section} /> : <Row key={section.id} section={section} progressByCard={progressByCard} />)}</>;
 }

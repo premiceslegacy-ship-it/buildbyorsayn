@@ -1,11 +1,11 @@
-import { displayLocationFromBlocId } from "../lib/blocCatalog";
+import { displayLocationFromBlocId, videoLocationLabel } from "../lib/blocCatalog";
 import { createAdminSupabase } from "../lib/supabase/admin";
 import { autoNewsSourceKey, videoNewsText } from "../lib/nouveautes/autoNews";
 
 function blocLabelFor(blocId: string): string | null {
   const location = displayLocationFromBlocId(blocId);
   if (location === null) return null;
-  return location === "protocole" ? "Protocole" : `Bloc ${location}`;
+  return videoLocationLabel(location);
 }
 
 function readVideoId(): string {
@@ -35,7 +35,7 @@ const { error: updateError } = await admin.from("build_news").update({
   title: text.title,
   sentence: text.sentence,
   bloc_label: blocLabelFor(video.bloc_id),
-  internal_url: video.bloc_id === "protocole" ? "/protocole" : `/blocs/${encodeURIComponent(video.bloc_id)}?video=${video.position}`,
+  internal_url: video.bloc_id === "protocole" ? "/protocole" : video.bloc_id === "hors-serie" ? "/hors-serie" : `/blocs/${encodeURIComponent(video.bloc_id)}?video=${video.position}`,
 }).eq("id", news.id);
 if (updateError) throw new Error("La nouveauté n'a pas pu être reconstruite.");
 console.log(`Nouveauté reconstruite : ${news.id}`);

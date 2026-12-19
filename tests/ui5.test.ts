@@ -33,7 +33,7 @@ test("bienvenue ne propose que de vraies destinations autorisées", () => {
 test("fin confirme seulement les paliers payants lus côté serveur", () => {
   for (const tier of [null, "free", "preview"] as const) assert.equal(purchaseState({ tier, authenticated: true, unverified: false, entries: [] }).kind, "pending");
   assert.equal(purchaseState({ tier: "full", authenticated: true, unverified: true, entries: [] }).kind, "error");
-  const beginnerEntries = programmeForTier("beginner")[0].cards.map((card) => ({
+  const beginnerEntries = programmeForTier("beginner").find((section) => section.id === "commencer")!.cards.map((card) => ({
     id: card.id,
     label: card.id === "fondations-1" ? "Fondations 1" : card.id === "fondations-2" ? "Fondations 2" : "LA DISTILLATION",
     title: card.title,

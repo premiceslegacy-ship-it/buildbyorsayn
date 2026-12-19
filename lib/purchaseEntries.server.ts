@@ -7,7 +7,7 @@ import type { PurchaseEntry } from "@/components/ui5/purchaseModel";
 
 export function purchaseEntriesForTier(tier: McpTier | null): PurchaseEntry[] {
   if (tier === "beginner") {
-    return programmeForTier(tier)[0].cards.filter((card) => !card.locked).map((card) => ({
+    return (programmeForTier(tier).find((section) => section.id === "commencer")?.cards ?? []).filter((card) => !card.locked).map((card) => ({
       id: card.id,
       label: card.id === "fondations-1" ? "Fondations 1" : card.id === "fondations-2" ? "Fondations 2" : "LA DISTILLATION",
       title: card.title,

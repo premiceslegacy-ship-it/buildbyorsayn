@@ -105,6 +105,7 @@ export function videoNewsText(input: Pick<VideoNewsInput, "title" | "summary" | 
 
 export function videoNewsUrl(blocId: string, position: number): string {
   if (blocId === "protocole") return "/protocole";
+  if (blocId === "hors-serie") return "/hors-serie";
   return `/blocs/${encodeURIComponent(blocId)}?video=${position}`;
 }
 

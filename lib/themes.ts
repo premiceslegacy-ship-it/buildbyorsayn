@@ -18,3 +18,12 @@ export const FONDATIONS_THEMES = {
   "fondations-2": { theme: "Le projet", sousTitre: "De l'idée à l'URL" },
   protocole: { theme: "Le cycle", sousTitre: "Absorber, produire, distiller" },
 } as const;
+
+/** Section à part, hors des sept blocs : le mental avant la technique, utile à tous les niveaux. */
+export const HORS_SERIE_THEME = {
+  titre: "Les fondations",
+  sousTitre: "Le mental avant la technique",
+  description: "21 principes à poser avant les outils. Tu y reviens quand tu veux, quel que soit ton niveau.",
+  video: "Se lancer avec l'IA : les 21 principes mentaux à poser avant la technique",
+  meta: "21 principes, 1 vidéo",
+} as const;
