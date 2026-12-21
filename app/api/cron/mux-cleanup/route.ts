@@ -13,7 +13,8 @@ export async function GET(request: Request): Promise<Response> {
   try {
     const { cleanupPendingMuxAssets } = await import("@/lib/mux/assetCleanup.server");
     const cleanup = await cleanupPendingMuxAssets(request.signal);
-    return Response.json({ ok: true, cleanup }, { headers: NO_STORE });
+    if (cleanup.degraded) console.error("mux.cleanup.cron.degraded", cleanup);
+    return Response.json({ ok: !cleanup.degraded, degraded: cleanup.degraded, cleanup }, { headers: NO_STORE });
   } catch (error) {
     console.error("mux.cleanup.cron.failed", error instanceof Error ? error.message : error);
     return Response.json({ ok: false }, { status: 500, headers: NO_STORE });

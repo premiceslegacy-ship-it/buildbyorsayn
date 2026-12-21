@@ -40,10 +40,19 @@ export function postgresFetch(db: PGlite): typeof globalThis.fetch {
           filters.push(`${identifier(column)} in (${value.slice(1, -1).split(",").map((item) => bind(item.replace(/^"|"$/g, ""))).join(",")})`);
         } else throw new Error(`Unsupported test predicate: ${operation}`);
       }
+      const orderClauses = url.searchParams.getAll("order").flatMap((entry) => entry.split(",")).map((clause) => {
+        const [column, direction] = clause.split(".");
+        if (!column || (direction !== "asc" && direction !== "desc")) throw new Error(`Unsupported test order: ${clause}`);
+        return `${identifier(column)} ${direction}`;
+      });
+      const rawLimit = url.searchParams.get("limit");
+      if (rawLimit !== null && !/^\d+$/.test(rawLimit)) throw new Error(`Unsupported test limit: ${rawLimit}`);
       const where = filters.length ? ` where ${filters.join(" and ")}` : "";
+      const order = orderClauses.length ? ` order by ${orderClauses.join(", ")}` : "";
+      const limit = rawLimit === null ? "" : ` limit ${Number(rawLimit)}`;
       statement = update
         ? `update public.${identifier(endpoint)} set ${update}${where} returning *`
-        : `select * from public.${identifier(endpoint)}${where}`;
+        : `select * from public.${identifier(endpoint)}${where}${order}${limit}`;
     }
     try {
       const result = await db.transaction(async (tx) => {

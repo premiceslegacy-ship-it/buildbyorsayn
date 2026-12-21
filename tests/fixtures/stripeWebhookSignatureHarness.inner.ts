@@ -98,6 +98,7 @@ function chargeEventBody(
   paymentIntent: string,
   overrides: Record<string, unknown> = {},
 ): string {
+  const isDispute = eventType.startsWith("charge.dispute");
   return JSON.stringify({
     id: `evt_${eventType}_${paymentIntent}`,
     object: "event",
@@ -105,8 +106,8 @@ function chargeEventBody(
     created: Math.floor(Date.now() / 1000),
     data: {
       object: {
-        id: `ch_${paymentIntent}`,
-        object: eventType.startsWith("charge.dispute") ? "dispute" : "charge",
+        id: `${isDispute ? "dp" : "ch"}_${paymentIntent}`,
+        object: isDispute ? "dispute" : "charge",
         payment_intent: paymentIntent,
         refunded: true,
         amount: 1000,
@@ -143,18 +144,24 @@ test("les remboursements et litiges révoquent par PaymentIntent et tolèrent le
     ["charge.dispute.created", "disputed"],
     ["charge.dispute.closed", "disputed"],
   ] as const) {
-    const body = chargeEventBody(eventType, `pi_${eventType}`);
+    const paymentIntent = `pi_${eventType}`;
+    const body = chargeEventBody(eventType, paymentIntent);
     assert.equal((await POST(signed(body)).then((response) => response.status)), 200);
-    assert.deepEqual(rpcCalls.at(-1), {
-      fn: eventType === "charge.dispute.closed" ? "resolve_stripe_dispute" : "revoke_stripe_purchase",
-      args: eventType === "charge.dispute.closed"
-        ? { p_payment_intent_id: `pi_${eventType}`, p_lost: true }
+    const expected = eventType === "charge.dispute.closed"
+      ? {
+        fn: "resolve_stripe_dispute_event",
+        args: { p_dispute_id: `dp_${paymentIntent}`, p_payment_intent_id: paymentIntent, p_lost: true },
+      }
+      : eventType === "charge.dispute.created"
+        ? {
+          fn: "record_stripe_dispute_opened",
+          args: { p_dispute_id: `dp_${paymentIntent}`, p_payment_intent_id: paymentIntent },
+        }
         : {
-          p_payment_intent_id: `pi_${eventType}`,
-          p_status: expectedStatus,
-          p_reason: eventType,
-        },
-    });
+          fn: "revoke_stripe_purchase",
+          args: { p_payment_intent_id: paymentIntent, p_status: expectedStatus, p_reason: eventType },
+        };
+    assert.deepEqual(rpcCalls.at(-1), expected);
   }
 });
 

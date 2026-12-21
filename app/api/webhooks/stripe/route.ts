@@ -182,6 +182,36 @@ async function revokeStripePurchase(
     return null;
 }
 
+async function recordStripeDisputeOpened(
+    supabase: SupabaseClient,
+    disputeId: string,
+    paymentIntent: string,
+): Promise<string | null> {
+    const { data, error } = await supabase.rpc("record_stripe_dispute_opened", {
+        p_dispute_id: disputeId,
+        p_payment_intent_id: paymentIntent,
+    });
+    if (error) return error.message;
+    if (data === "not_found") return "Stripe purchase ledger entry not found";
+    return null;
+}
+
+async function resolveStripeDisputeEvent(
+    supabase: SupabaseClient,
+    disputeId: string,
+    paymentIntent: string,
+    lost: boolean,
+): Promise<string | null> {
+    const { data, error } = await supabase.rpc("resolve_stripe_dispute_event", {
+        p_dispute_id: disputeId,
+        p_payment_intent_id: paymentIntent,
+        p_lost: lost,
+    });
+    if (error) return error.message;
+    if (data === "not_found") return "Stripe purchase ledger entry not found";
+    return null;
+}
+
 async function recordTerminalCheckout(
     supabase: SupabaseClient,
     session: Stripe.Checkout.Session,
@@ -245,18 +275,22 @@ export async function POST(req: NextRequest) {
             process.env.SUPABASE_SERVICE_ROLE_KEY!,
         );
         let ledgerError: string | null;
-        if (event.type === "charge.dispute.closed") {
+        if (event.type === "charge.dispute.created") {
             const dispute = chargeOrDispute as Stripe.Dispute;
-            const { data, error } = await supabase.rpc("resolve_stripe_dispute", {
-                p_payment_intent_id: paymentIntent,
-                p_lost: dispute.status === "lost",
-            });
-            ledgerError = error?.message ?? (data === "not_found" ? "Stripe purchase ledger entry not found" : null);
+            ledgerError = await recordStripeDisputeOpened(supabase, dispute.id, paymentIntent);
+        } else if (event.type === "charge.dispute.closed") {
+            const dispute = chargeOrDispute as Stripe.Dispute;
+            ledgerError = await resolveStripeDisputeEvent(
+                supabase,
+                dispute.id,
+                paymentIntent,
+                dispute.status === "lost",
+            );
         } else {
             ledgerError = await revokeStripePurchase(
                 supabase,
                 paymentIntent,
-                event.type === "charge.refunded" ? "refunded" : "disputed",
+                "refunded",
                 event.type,
             );
         }

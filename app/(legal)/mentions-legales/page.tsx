@@ -67,10 +67,10 @@ export default function MentionsLegalesPage() {
       title: "Crédits photos",
       children: (
         <>
-          <p>Les portraits de la page d&apos;accueil accompagnent des citations publiques. Ils viennent de Wikimedia Commons et sont réutilisés selon leur licence, recadrés et réduits :</p>
+          <p>Les portraits de la page d&apos;accueil accompagnent des citations publiques. Ils viennent de Wikimedia Commons et sont réutilisés selon leur licence, recadrés et réduits :</p>
           <ul className="tiret">
             <li>Elon Musk : photo de Gage Skidmore (2025), licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</li>
-            <li>Mark Zuckerberg : photo de la Maison-Blanche (2026), domaine public.</li>
+            <li>Mark Zuckerberg : photo de la Maison-Blanche (2026), domaine public.</li>
             <li>Sam Altman : photo du cabinet du Premier ministre du Japon (2025), licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</li>
             <li>Dario Amodei : photo de TechCrunch (2023), licence <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>.</li>
           </ul>

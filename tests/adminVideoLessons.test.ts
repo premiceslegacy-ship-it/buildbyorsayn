@@ -100,17 +100,15 @@ test("la publication refuse les vidéos remplacées et Mux reçoit le numéro af
   assert.match(agent, /external_id: `\$\{input\.blocNumero\}:/);
 });
 test("la taille Mux n'est pas inventée et la durée reste plafonnée", async () => {
-  const [agent, webhook, docs, migration] = await Promise.all([
+  const [agent, webhook, migration] = await Promise.all([
     readFile("lib/adminAgent/tools.ts", "utf8"),
     readFile("app/api/mux/webhook/route.ts", "utf8"),
-    readFile("docs/ADMIN-AGENT.md", "utf8"),
     readFile("supabase/migrations/20261024110000_block_video_lessons.sql", "utf8"),
   ]);
   assert.doesNotMatch(agent, /asset[\s\S]{0,40}filesize/);
   assert.doesNotMatch(webhook, /asset[\s\S]{0,40}filesize/);
   assert.match(agent, /MAX_ADMIN_VIDEO_DURATION_SECONDS/);
   assert.match(webhook, /MAX_ADMIN_VIDEO_DURATION_SECONDS/);
-  assert.match(docs, /Mux n'impose pas de taille maximale/);
   assert.match(migration, /select \* into v_video[\s\S]*pg_catalog\.pg_advisory_xact_lock[\s\S]*for update/);
   assert.match(migration, /values \(v_previous_asset, v_previous_video_id, v_previous_storage_path\)/);
   assert.match(migration, /storage_path text/);

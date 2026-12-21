@@ -1,6 +1,6 @@
 # Ressources gratuites (page `/ressources`)
 
-Deux skills offerts contre un compte gratuit : **SLOP** (écrire sans que ça sonne IA) et **SKILL** (vidéo avec un personnage IA qui parle). La page sert aussi de passerelle vers Fondations et LE COFFRE.
+Deux skills offerts contre un compte gratuit : **SLOP** (écrire sans que ça sonne IA) et **SKILL** (vidéo avec un personnage IA qui parle). La page sert aussi de passerelle vers Fondations et LE COFFRE. État du 21 décembre 2026 : SLOP v1.1.0 (adaptation au contexte et à la langue, relation avant la vente) et SKILL v1.2.0 (HeyGen Avatar entraîné avec une vidéo, abonnement HeyGen en voie principale, clip muet + lip-sync en alternative).
 
 ## Ce que fait la page
 - Visiteur sans compte : voit les deux ressources et un seul appel à l'action, « Créer mon compte gratuit ». Le compte ramène sur la page avec la ressource visée (`?r=slop`) et la source (`?s=instagram|tiktok|youtube|linkedin`).

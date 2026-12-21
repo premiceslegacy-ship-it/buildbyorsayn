@@ -23,9 +23,11 @@ export async function POST(request: Request) {
   const admin = createAdminSupabase({ signal: request.signal });
   const result = await claimVerifiedStripePurchases(admin, { userId: user.id, email });
   if (result.decision === "denied") {
+    console.error("stripe.claim.denied", { userId: user.id });
     return NextResponse.json({ error: "temporarily_unavailable" }, { status: 429 });
   }
   if (result.decision !== "allowed") {
+    console.error("stripe.claim.unavailable", { userId: user.id, decision: result.decision });
     return NextResponse.json({ error: "temporarily_unavailable" }, { status: 503 });
   }
   return NextResponse.json(

@@ -3,8 +3,6 @@ import { createServerClient } from "@supabase/ssr";
 import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { buildContentSecurityPolicy, createCspNonce } from "@/lib/csp";
 import { secureSessionCookie } from "@/lib/supabase/cookieSecurity";
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { claimVerifiedStripePurchases } from "@/lib/stripeClaim";
 // Security headers applied to every middleware response
 const SECURITY_HEADERS: Record<string, string> = {
     "X-Frame-Options": "DENY",
@@ -132,17 +130,8 @@ export async function proxy(request: NextRequest) {
         return createRedirectWithCookies(redirectUrl, supabaseResponse, SECURITY_HEADERS);
     }
 
-    if (user.email_confirmed_at && user.email) {
-        try {
-            const admin = createAdminSupabase({ signal: request.signal });
-            await claimVerifiedStripePurchases(admin, {
-                userId: user.id,
-                email: user.email,
-            });
-        } catch {
-            // Claim remains available through the explicit endpoint and the Auth callback.
-        }
-    }
+    // Purchase reconciliation runs on the Auth callback, the post-purchase page
+    // and the explicit claim endpoint, never on every ordinary navigation.
 
     // Routes réservées aux membres full (497€)
     const requiresFull =

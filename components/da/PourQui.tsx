@@ -82,9 +82,9 @@ function SchemaSpecialiste() {
           <div className="cl__rep">
             <b>Commercial terrain, Agence Dumas</b>
             <ul>
-              <li>Missions : prospecter, suivre les mandats, signer</li>
-              <li>Non négociable : permis B, 2 ans d&apos;expérience</li>
-              <li>Fourchette : 32 à 38 k€ + variable</li>
+              <li>Missions : prospecter, suivre les mandats, signer</li>
+              <li>Non négociable : permis B, 2 ans d&apos;expérience</li>
+              <li>Fourchette : 32 à 38 k€ + variable</li>
             </ul>
           </div>
         </div>

@@ -6,8 +6,10 @@ import test from "node:test";
 test("la porte de release contrôle le contenu privé après le build", () => {
   const manifest = JSON.parse(readFileSync("package.json", "utf8")) as { scripts: Record<string, string> };
   assert.equal(manifest.scripts["content:private-check"], "tsx scripts/check-private-content.ts");
+  const ci = manifest.scripts["verify:ci"];
   const release = manifest.scripts["verify:release"];
-  assert.ok(release.indexOf("npm run test:mcp-e2e") < release.indexOf("npm run content:private-check"));
+  assert.ok(ci.indexOf("npm run build") < ci.indexOf("npm run content:private-check"));
+  assert.match(release, /npm run verify:ci/);
 });
 
 test("la porte de release ne référence que des sous-commandes déclarées", () => {

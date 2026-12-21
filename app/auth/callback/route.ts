@@ -44,10 +44,14 @@ export async function GET(request: NextRequest) {
         const email = user?.email_confirmed_at ? normalizeCustomerEmail(user.email) : null;
         if (user?.id && email) {
           const admin = createAdminSupabase({ signal: request.signal });
-          await claimVerifiedStripePurchases(admin, { userId: user.id, email });
+          const claim = await claimVerifiedStripePurchases(admin, { userId: user.id, email });
+          if (claim.decision !== "allowed") {
+            console.error("[auth/callback] Stripe claim unavailable", claim.decision);
+          }
         }
-      } catch {
+      } catch (error) {
         // Claim is best effort here; the authenticated session remains valid.
+        console.error("[auth/callback] Stripe claim failed", error instanceof Error ? error.message : error);
       }
       return NextResponse.redirect(`${origin}${next}`);
     }

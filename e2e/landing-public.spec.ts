@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const SECTION_IDS = ["pourquoi", "contenu", "prix", "faq"] as const;
+const SECTION_IDS = ["pour-qui", "contenu", "prix", "faq"] as const;
 const LEGAL_ROUTES = ["/cgv", "/mentions-legales", "/confidentialite", "/cookies"] as const;
 
 // Aucune variable d'environnement requise : la page est publique et visiteur déconnecté.

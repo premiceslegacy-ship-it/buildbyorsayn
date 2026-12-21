@@ -58,6 +58,7 @@ export const FREE_RESOURCES: readonly FreeResource[] = [
       "Un profil de ta voix, posée ou expressive, pour que le texte reste le tien",
       "Un détecteur d'indices à lancer sur n'importe quel texte",
       "Dix familles de signes d'un texte d'IA, chacune avec sa réécriture",
+      "Un guide d'adaptation au canal, au contexte et à la langue, du post au mémoire",
       "Trois exemples avant et après, avec les scores",
       "Un mode pour les textes dits à voix haute\u00a0: durée, pauses, expressions qui sonnent parlé",
     ],
@@ -79,16 +80,17 @@ export const FREE_RESOURCES: readonly FreeResource[] = [
     word: "SKILL",
     title: "Ton clone IA qui parle à la caméra",
     promise:
-      "Ton avatar IA s'assoit dans un fauteuil de podcast et dit ton script avec ta voix. Le skill guide Claude de la voix clonée au lip-sync, étape par étape, jusqu'à ta première prise sans avoir allumé une caméra.",
+      "Ton avatar IA s'assoit dans un fauteuil de podcast et dit ton script avec ta voix. La voie recommandée\u00a0: HeyGen Avatar, entraîné avec une courte vidéo puis piloté avec l'abonnement HeyGen. Le skill guide Claude de la voix clonée au plan qui parle, étape par étape, jusqu'à ta première prise sans avoir allumé une caméra.",
     angle:
       "Si tu sais le faire pour toi, tu peux le proposer à un coach, une marque ou un artisan qui n'a pas le temps de filmer.",
     includes: [
-      "Le workflow complet en sept étapes, de la voix clonée au montage",
+      "Le workflow complet, de la voix clonée au plan qui parle",
+      "La voie HeyGen Avatar entraîné avec une vidéo, avec l'abonnement plutôt que l'API à l'unité",
+      "La voie alternative clip muet et lip-sync pour contrôler plusieurs angles",
       "Trois modèles de prompts, du personnage au clip muet",
-      "Un script pour couper la voix aux silences, un autre pour le lip-sync",
-      "Les erreurs qui trahissent un avatar IA (clignements, gestes figés) et comment les éviter",
+      "Les erreurs qui trahissent un avatar IA (lèvres, mains, clignements) et comment les éviter",
     ],
-    meta: "Pour Claude. Les modèles d'image et de vidéo se paient chez leurs fournisseurs",
+    meta: "Pour Claude. HeyGen Avatar ou un autre fournisseur pour la vidéo\u00a0; les modèles se paient chez eux",
     fileName: "video-personnage-ia.zip",
     next: {
       text: "Le workflow complet de motion design de BUILD va plus loin\u00a0: script, voix, musique, sons et rendu vérifié.",

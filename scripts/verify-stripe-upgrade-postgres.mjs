@@ -124,6 +124,7 @@ try {
   `);
   sql(readFileSync("supabase/migrations/20261022130000_stripe_upgrade_idempotency.sql", "utf8"));
   sql(readFileSync("supabase/migrations/20261024101000_stripe_purchase_ledger.sql", "utf8"));
+  sql(readFileSync("supabase/migrations/20261221120000_stripe_dispute_state.sql", "utf8"));
   assert.equal(sql("select relrowsecurity::int from pg_class where oid='public.stripe_legacy_entitlements'::regclass;"), "1");
   assert.equal(sql("select has_table_privilege('anon','public.stripe_legacy_entitlements','select')::int || ':' || has_table_privilege('authenticated','public.stripe_legacy_entitlements','select')::int || ':' || has_table_privilege('service_role','public.stripe_legacy_entitlements','select')::int;"), "0:0:1");
 
