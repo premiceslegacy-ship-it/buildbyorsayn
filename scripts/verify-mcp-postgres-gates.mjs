@@ -187,14 +187,18 @@ assert.equal(sql("select count(*) from public.mcp_refresh_tokens where family_id
 assert.equal(sql("select count(*) from public.mcp_access_tokens where family_id='22222222-2222-4222-8222-222222222222' and revoked_at is null"), "0");
 assert.equal(sql(`select status from public.rotate_mcp_refresh_token('${H.refresh1}','${clientId}','${resource}','${sha256("after-replay-access")}','${sha256("after-replay-refresh")}')`), "reuse_detected");
 
+const capRequests = Array.from({ length: 6 }, (_, index) => sha256(`cap-request-${index}`));
 const authorizationCapResults = await Promise.all(
-  Array.from({ length: 6 }, (_, index) => sqlAsync(
-    `select public.create_mcp_authorization_request('${sha256(`cap-request-${index}`)}','${clientId}','${redirectUri}','${challenge(verifier)}','S256','mcp','${resource}','state','${userId}')`
+  capRequests.map((hash) => sqlAsync(
+    `select public.create_mcp_authorization_request('${hash}','${clientId}','${redirectUri}','${challenge(verifier)}','S256','mcp','${resource}','state','${userId}')`
   )),
 );
 assert.equal(authorizationCapResults.filter((status) => status === "created").length, 5);
 assert.equal(authorizationCapResults.filter((status) => status === "rate_limited").length, 1);
-sql(`update public.mcp_authorization_requests set expires_at=now()-interval '1 second' where request_hash='${sha256("cap-request-0")}'`);
+// Promise.all preserves input order, but any of the six requests may be refused.
+const grantedHash = capRequests[authorizationCapResults.indexOf("created")];
+assert.equal(sql(`update public.mcp_authorization_requests set expires_at=now()-interval '1 second'
+  where request_hash='${grantedHash}' returning request_hash`), grantedHash);
 assert.equal(
   sql(`select public.create_mcp_authorization_request('${sha256("cap-request-after-expiry")}','${clientId}','${redirectUri}','${challenge(verifier)}','S256','mcp','${resource}','state','${userId}')`),
   "created",
