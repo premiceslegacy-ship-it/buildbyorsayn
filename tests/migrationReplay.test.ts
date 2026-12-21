@@ -65,6 +65,18 @@ test("toutes les migrations se rejouent sur une base vierge", async () => {
         and relname in ('profiles', 'progress', 'lesson_progress', 'stripe_purchase_ledger')
     `);
     assert.equal((tables.rows[0] as { count?: number } | undefined)?.count, 4);
+    // Applying a late baseline to an already provisioned database must leave
+    // its actual registration behavior intact.
+    await db.exec(`
+      create or replace function public.handle_new_user() returns trigger
+      language plpgsql as $$ begin
+        insert into public.profiles (id, tier) values (new.id, 'preview');
+        return new;
+      end $$;
+    `);
+    await db.exec(readFileSync("supabase/migrations/20260101000000_baseline.sql", "utf8"));
+    await db.exec("insert into auth.users(id) values ('11111111-1111-4111-8111-111111111111')");
+    assert.deepEqual((await db.query("select tier from public.profiles")).rows, [{ tier: "preview" }]);
   } finally {
     await db.close();
   }

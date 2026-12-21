@@ -6,7 +6,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { AccountIcon } from "@/components/account/AccountIcon";
 import { PasswordInput } from "@/components/PasswordInput";
 import { DaRoot } from "@/components/da/DaRoot";
-import { createClient } from "@/lib/supabase/client";
+import { claimPurchasesAfterLogin, createClient } from "@/lib/supabase/client";
 import { authErrorMessage, needsPasswordRecovery } from "@/lib/auth/errorMessage";
 import { initializePasswordSession } from "@/lib/auth/passwordSession";
 import { playAppSound } from "@/lib/ui/sound";
@@ -61,6 +61,7 @@ export default function UpdatePasswordPage() {
         if (needsPasswordRecovery(updateError)) setSessionState("error");
         return fail(authErrorMessage(updateError, "password"));
       }
+      await claimPurchasesAfterLogin();
       setDone(true);
       void playAppSound("confirm");
     } catch (failure) {

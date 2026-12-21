@@ -24,7 +24,6 @@ import { buildPurchaseConfirmationEmail, buildUpgradeRefusalEmail, buildWelcomeE
 import { COFFRE_LABEL, FONDATIONS_LABEL } from "@/lib/pricing";
 import { readBoundedBody } from "@/lib/mcp/http";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 const MAX_STRIPE_WEBHOOK_BODY_BYTES = 512 * 1024;
 
 async function sendWelcomeEmail(email: string, actionLink: string, checkoutSessionId: string) {
@@ -95,6 +94,7 @@ function canSendWelcomeEmail() {
 }
 
 async function refundRejectedCheckout(
+    stripe: Stripe,
     session: Stripe.Checkout.Session,
     reason: "missing_customer_identity" | "missing_terms_consent" | "unknown_price",
     metadata: Record<string, string> = {},
@@ -182,6 +182,10 @@ async function revokeStripePurchase(
     return null;
 }
 
+function disputeReleased(status: Stripe.Dispute.Status) {
+    return status === "won" || status === "warning_closed" || status === "prevented";
+}
+
 async function recordStripeDisputeOpened(
     supabase: SupabaseClient,
     disputeId: string,
@@ -232,6 +236,13 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Missing stripe-signature header" }, { status: 400 });
     }
 
+    const key = process.env.STRIPE_SECRET_KEY;
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!key || !webhookSecret) {
+        return NextResponse.json({ error: "Webhook unavailable" }, { status: 500 });
+    }
+    const stripe = new Stripe(key);
+
     const boundedBody = await readBoundedBody(req, MAX_STRIPE_WEBHOOK_BODY_BYTES);
     if (boundedBody.ok === false) {
         const status = boundedBody.reason === "too_large" ? 413 : boundedBody.reason === "timeout" ? 408 : 400;
@@ -244,7 +255,7 @@ export async function POST(req: NextRequest) {
         event = stripe.webhooks.constructEvent(
             body,
             signature,
-            process.env.STRIPE_WEBHOOK_SECRET!
+            webhookSecret
         );
     } catch {
         console.error("Webhook verification failed");
@@ -275,17 +286,42 @@ export async function POST(req: NextRequest) {
             process.env.SUPABASE_SERVICE_ROLE_KEY!,
         );
         let ledgerError: string | null;
-        if (event.type === "charge.dispute.created") {
-            const dispute = chargeOrDispute as Stripe.Dispute;
-            ledgerError = await recordStripeDisputeOpened(supabase, dispute.id, paymentIntent);
-        } else if (event.type === "charge.dispute.closed") {
-            const dispute = chargeOrDispute as Stripe.Dispute;
-            ledgerError = await resolveStripeDisputeEvent(
-                supabase,
-                dispute.id,
-                paymentIntent,
-                dispute.status === "lost",
-            );
+        if (event.type === "charge.dispute.created" || event.type === "charge.dispute.closed") {
+            let dispute = event.data.object;
+            // A replay can predate our per-dispute history. Check Stripe before
+            // freezing access for a dispute that may already have been won.
+            if (event.type === "charge.dispute.created") {
+                try {
+                    dispute = await stripe.disputes.retrieve(dispute.id);
+                } catch {
+                    return NextResponse.json({ error: "Processing failed" }, { status: 503 });
+                }
+                if (stripePaymentIntent(dispute.payment_intent) !== paymentIntent) {
+                    return NextResponse.json({ error: "Processing failed" }, { status: 500 });
+                }
+            }
+            // Older ledgers stored only the payment status, not individual
+            // dispute IDs. Import outstanding holds before releasing this one.
+            if (disputeReleased(dispute.status)) {
+                try {
+                    for await (const other of stripe.disputes.list({ payment_intent: paymentIntent, limit: 100 })) {
+                        if (other.id === dispute.id || disputeReleased(other.status)) continue;
+                        const error = other.status === "lost"
+                            ? await resolveStripeDisputeEvent(supabase, other.id, paymentIntent, true)
+                            : await recordStripeDisputeOpened(supabase, other.id, paymentIntent);
+                        if (error) return NextResponse.json({ error: "Processing failed" }, { status: 500 });
+                    }
+                } catch {
+                    return NextResponse.json({ error: "Processing failed" }, { status: 503 });
+                }
+            }
+            if (disputeReleased(dispute.status) || dispute.status === "lost") {
+                ledgerError = await resolveStripeDisputeEvent(supabase, dispute.id, paymentIntent, dispute.status === "lost");
+            } else if (event.type === "charge.dispute.created") {
+                ledgerError = await recordStripeDisputeOpened(supabase, dispute.id, paymentIntent);
+            } else {
+                return NextResponse.json({ error: "Unexpected dispute state" }, { status: 500 });
+            }
         } else {
             ledgerError = await revokeStripePurchase(
                 supabase,
@@ -335,7 +371,7 @@ export async function POST(req: NextRequest) {
         );
         if (!tier) {
             console.error("[Webhook] Paid checkout uses an unknown Stripe price; refunding");
-            const refund = await refundRejectedCheckout(session, "unknown_price", {
+            const refund = await refundRejectedCheckout(stripe, session, "unknown_price", {
                 observed_price_id: priceId ?? "missing",
             });
             if (refund.outcome !== "refunded") {
@@ -348,7 +384,7 @@ export async function POST(req: NextRequest) {
 
         if (!hasAcceptedStripeTerms(session)) {
             console.error("[Webhook] Paid checkout is missing required terms consent; refunding");
-            const refund = await refundRejectedCheckout(session, "missing_terms_consent");
+            const refund = await refundRejectedCheckout(stripe, session, "missing_terms_consent");
             if (refund.outcome !== "refunded") {
                 return NextResponse.json({ error: "Processing failed" }, { status: 500 });
             }
@@ -444,7 +480,7 @@ export async function POST(req: NextRequest) {
 
         if (!customerEmail) {
             console.error("[Webhook] Initial checkout has no resolvable customer identity; refunding");
-            const refund = await refundRejectedCheckout(session, "missing_customer_identity", {
+            const refund = await refundRejectedCheckout(stripe, session, "missing_customer_identity", {
                 observed_client_reference: isUuid(referenceId) ? "valid_uuid_without_email" : "missing_or_invalid",
             });
             if (refund.outcome !== "refunded") {

@@ -14,10 +14,16 @@ let rpcResult = "granted";
 let touchedProfiles = 0;
 let existingPurchase: { status: string; user_id: string | null } | null = null;
 let priceForSession: Record<string, string> = {};
+let disputeStatus = "needs_response";
+let otherDisputes: { id: string; status: string }[] = [];
 
 class StubbedStripe extends RealStripe {
   constructor(key: string) {
     super(key);
+    this.disputes.retrieve = (async (id: string) => ({
+      id, payment_intent: id.slice(3), status: disputeStatus,
+    })) as never;
+    this.disputes.list = (async function* () { yield* otherDisputes; }) as never;
     this.checkout.sessions.listLineItems = (async (id: string) => ({
       data: priceForSession[id] ? [{ price: { id: priceForSession[id] } }] : [],
     })) as never;
@@ -135,7 +141,42 @@ function reset() {
   rpcResult = "granted";
   existingPurchase = null;
   priceForSession = {};
+  disputeStatus = "needs_response";
+  otherDisputes = [];
 }
+
+test("configuration absente : erreur réessayable sans effet de bord", async () => {
+  reset();
+  delete process.env.STRIPE_SECRET_KEY;
+  try {
+    assert.equal((await POST(signed(eventBody("cs_no_key")))).status, 500);
+    assert.equal(rpcCalls.length, 0);
+  } finally {
+    process.env.STRIPE_SECRET_KEY = "sk_test_local";
+  }
+});
+
+test("rejeu d'une ouverture historique déjà gagnée chez Stripe", async () => {
+  reset();
+  disputeStatus = "won";
+  const body = chargeEventBody("charge.dispute.created", "pi_old");
+  assert.equal((await POST(signed(body))).status, 200);
+  assert.deepEqual(rpcCalls, [{
+    fn: "resolve_stripe_dispute_event",
+    args: { p_dispute_id: "dp_pi_old", p_payment_intent_id: "pi_old", p_lost: false },
+  }]);
+});
+
+test("une victoire ne lève pas un autre litige perdu avant la migration", async () => {
+  reset();
+  otherDisputes = [{ id: "dp_previous", status: "lost" }];
+  const body = chargeEventBody("charge.dispute.closed", "pi_legacy", { status: "won" });
+  assert.equal((await POST(signed(body))).status, 200);
+  assert.deepEqual(rpcCalls.map(call => call.args), [
+    { p_dispute_id: "dp_previous", p_payment_intent_id: "pi_legacy", p_lost: true },
+    { p_dispute_id: "dp_pi_legacy", p_payment_intent_id: "pi_legacy", p_lost: false },
+  ]);
+});
 
 test("les remboursements et litiges révoquent par PaymentIntent et tolèrent le rejeu", async () => {
   reset();

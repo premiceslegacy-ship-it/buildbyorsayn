@@ -5,6 +5,10 @@ import { localPostgres } from "./fixtures/postgresTransport";
 
 const db = await localPostgres();
 await db.exec(await readFile("supabase/migrations/20261024101000_stripe_purchase_ledger.sql", "utf8"));
+const legacyUser = "66666666-6666-4666-8666-666666666666";
+await db.query("insert into auth.users(id) values ($1)", [legacyUser]);
+await recordPurchase(legacyUser, "cs_legacy", "pi_legacy");
+await db.query("select public.revoke_stripe_purchase('pi_legacy', 'disputed', 'charge.dispute.created')");
 await db.exec(await readFile("supabase/migrations/20261221120000_stripe_dispute_state.sql", "utf8"));
 await db.exec("alter table auth.users add column if not exists email text, add column if not exists email_confirmed_at timestamptz;");
 
@@ -44,6 +48,13 @@ async function ledgerStatus(userId: string, paymentIntent: string) {
   );
   return { status: ledger[0]?.status, tier: profile[0]?.tier };
 }
+
+test("la reprise d'un ancien litige perdu empêche de réactiver l'achat sur une autre victoire", async () => {
+  assert.deepEqual(await ledgerStatus(legacyUser, "pi_legacy"), { status: "disputed", tier: null });
+  await db.query("select public.resolve_stripe_dispute_event('dp_previous','pi_legacy',true)");
+  await db.query("select public.resolve_stripe_dispute_event('dp_pi_legacy','pi_legacy',false)");
+  assert.deepEqual(await ledgerStatus(legacyUser, "pi_legacy"), { status: "disputed", tier: null });
+});
 
 test("un litige gagné reste actif quand charge.dispute.created est rejoué", async () => {
   const paymentIntent = "pi_dispute_won";

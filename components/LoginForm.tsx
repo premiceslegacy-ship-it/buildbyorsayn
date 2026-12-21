@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { AccountIcon } from "@/components/account/AccountIcon";
-import { createClient } from "@/lib/supabase/client";
+import { claimPurchasesAfterLogin, createClient } from "@/lib/supabase/client";
 import { sanitizeInternalRedirect } from "@/lib/safeRedirect";
 import { playAppSound } from "@/lib/ui/sound";
 import { PasswordInput } from "@/components/PasswordInput";
@@ -73,8 +73,12 @@ export function LoginForm({ initialMode = "login", redirectTo = "/dashboard" }: 
           return reportError({ ...EMPTY_ERRORS, auth });
         }
       }
+      const destination = sanitizeInternalRedirect(redirectTo);
+      if (new URL(destination, window.location.origin).pathname !== "/fin") {
+        await claimPurchasesAfterLogin();
+      }
       void playAppSound("confirm");
-      window.location.href = sanitizeInternalRedirect(redirectTo);
+      window.location.href = destination;
     } catch {
       setIsLoading(false);
       reportError({ ...EMPTY_ERRORS, auth: "Erreur réseau. Vérifie ta connexion et réessaie." });

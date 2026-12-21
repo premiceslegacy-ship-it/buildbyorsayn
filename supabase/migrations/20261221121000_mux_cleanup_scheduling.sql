@@ -6,6 +6,7 @@ alter table public.video_asset_cleanup
 update public.video_asset_cleanup
 set next_attempt_at = case
   when status = 'processing' then updated_at + interval '10 minutes'
+  when status = 'failed' and attempts >= 8 then updated_at + interval '24 hours'
   when status = 'failed' then updated_at + least(
     interval '1 hour',
     interval '1 minute' * power(2, least(attempts, 6))

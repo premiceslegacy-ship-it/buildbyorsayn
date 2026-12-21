@@ -123,6 +123,17 @@ test("un échec Mux est signalé dégradé et replanifié au lieu d'un faux succ
   assert.deepEqual(rows, [{ status: "failed", deferred: true }]);
 });
 
+test("une file existante conserve le délai de quarantaine dès la migration", async () => {
+  await db.exec(`
+    alter table public.video_asset_cleanup drop column next_attempt_at;
+    update public.video_asset_cleanup set status='failed', attempts=8, updated_at=now()-interval '2 hours';
+  `);
+  await db.exec(await readFile("supabase/migrations/20261221121000_mux_cleanup_scheduling.sql", "utf8"));
+  assert.equal((await cleanupPendingMuxAssets()).scanned, 0);
+  assert.equal(deletes, 0);
+  assert.deepEqual((await db.query("select next_attempt_at = updated_at + interval '24 hours' as quarantined from public.video_asset_cleanup")).rows, [{ quarantined: true }]);
+});
+
 test("la réservation du scanner vérifie encore l'échéance atomiquement", async () => {
   await db.query(
     "update public.video_asset_cleanup set status='failed', attempts=8, next_attempt_at=now()+interval '24 hours'",
