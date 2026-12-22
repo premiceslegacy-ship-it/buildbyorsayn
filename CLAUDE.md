@@ -17,7 +17,7 @@ Published catalogue v3 contains exactly eight mappings:
 
 - `oracle-by-orsayn/SKILL.md` + `oracle-by-orsayn/references/` -> `docs/oracle-by-orsayn/SKILL.md` + `docs/oracle-by-orsayn/references/`;
 - `oracle-site-web.md` -> `docs/oracle-site-web.md`;
-- `ux-ui-design-2/` -> `docs/ux-ui-design/`;
+- `premium-orsayn-design/` -> `docs/premium-orsayn-design/` (catalogue v6, replaces `ux-ui-design`);
 - `backend-orsayn/` -> `docs/backend-orsayn/`;
 - `deep-research-vertical/` -> `docs/deep-research-vertical/`;
 - `apple-design-skills/` -> `docs/apple-design-skills/`;

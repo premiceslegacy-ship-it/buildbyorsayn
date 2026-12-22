@@ -5,7 +5,7 @@ import { COFFRE_LABEL, COFFRE_PRICE, FONDATIONS_LABEL, FONDATIONS_PRICE, formatE
 import { getOfferFacts } from "@/lib/pricingView";
 import { SKILLS_CATALOG } from "@/lib/skillsCatalog";
 
-const THUMBS = new Set(["product-film-factory", "oracle-by-orsayn", "oracle-site-web", "apple-design-skills", "ux-ui-design", "backend-orsayn", "deep-research-vertical"]);
+const THUMBS = new Set(["product-film-factory", "oracle-by-orsayn", "oracle-site-web", "apple-design-skills", "premium-orsayn-design", "backend-orsayn", "deep-research-vertical"]);
 
 function Thumbs({ slugs }: { slugs: string[] }) {
   const shown = slugs.slice(0, 5);

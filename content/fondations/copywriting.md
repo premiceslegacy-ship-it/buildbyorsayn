@@ -134,6 +134,35 @@ Pourquoi : le second message vérifie la scène avant de présenter une offre. 
 
 Un texte ne répare pas une offre floue : il rend plus claire une chose que tu comprends déjà.
 
+## Les trois raisons pour lesquelles un lecteur part
+
+Un lecteur te donne deux secondes. Il part pour trois raisons seulement :
+
+1. **Il s'ennuie.** Tu ne lui as pas dit ce qu'il gagne, ou tu as ouvert sur ta marque. Montre la scène, le désir, le chiffre, la question qui le concerne. Une seule idée forte, comprise tout de suite : c'est ta Big Idea.
+2. **Il ne te croit pas.** « Trop beau pour être vrai. » Montre une preuve (capture, chiffre daté, démonstration, témoignage), ou une source extérieure, ou dis franchement pourquoi tu vends. Un « pourquoi » crédible vaut mieux qu'une posture désintéressée.
+3. **Il est perdu.** Il ne sait pas ce que tu lui proposes, à quel prix, sous quelle forme. Une offre claire, une seule idée directrice, un seul prochain geste.
+
+Avant d'envoyer, demande-toi : *si le lecteur part maintenant, c'est à cause de laquelle ?* Corrige celle-là.
+
+## Ton vrai concurrent, c'est l'attention
+
+Tu ne te bats pas seulement contre des concurrents. Tu te bats contre tout ce qui prend l'attention dans le fil : une vidéo drôle, un scroll, les algorithmes. L'attention est limitée et s'use dans la journée.
+
+Alors : **d'abord l'attention et le désir, ensuite la logique et la preuve.** Une bonne idée que personne ne lit ne sert à rien. Un message simple à comprendre tout de suite gagne contre un message parfait mais long.
+
+Vendre du rêve est permis quand tu peux le rendre réel. Montre la vie qui change, le lieu, le geste, la version de la personne que ton client veut devenir. Ensuite montre le chemin, le mécanisme et la preuve. Un rêve sans chemin est une arnaque ; un chemin sans rêve est un mode d'emploi.
+
+## Parle comme un humain, pas comme un document
+
+- **Une idée par phrase.** Phrases courtes. Mots simples. Si un mot fait quatorze syllabes, il est suspect.
+- **Du concret.** Pas « les plaisirs du palais » : du beurre, de l'ail, des frites. Pas « une solution innovante » : ce que la personne peut faire demain matin.
+- **Dis le prix, les conditions et ce que la personne reçoit.** Le silence fait fuir.
+- **Une seule action.** Pas trois boutons, pas deux questions.
+- **Les e-mails et les DM sont courts.** Plus c'est long, moins on te répond. Un e-mail courant tient en 60 à 120 mots. Un DM tient en deux phrases, 15 à 35 mots.
+- **Relis à voix haute.** Si tu t'essouffles, coupe. Si tu t'ennuies, réécris. Si tu peux enlever la première phrase, enlève-la.
+
+Les tics de langage du moment (une phrase cash, une question directe, une pointe d'humour, une scène à deux rôles, un chiffre sourcé) sont utiles s'ils servent le propos. Les mots corporate et les tournures d'IA (« solution innovante », « dans un monde où », « il ne s'agit pas de X mais de Y », « en somme ») tuent un texte plus vite qu'un mauvais visuel.
+
 ## Prends Mehdi, réparateur de vélos à Grenoble
 
 :::exemple Mehdi remplace les slogans par des scènes

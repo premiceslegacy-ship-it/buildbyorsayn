@@ -84,9 +84,9 @@ const BLOCS_DATA_SOURCE = [
         content: coffreChapterMarkdown("b6-s3"),
         skillFiles: [
           {
-            slug: "ux-ui-design",
-            title: "UX/UI Design Premium",
-            description: "Dossier complet du sous-skill visuel : SKILL.md, références, quality gates, agent YAML et assets de direction artistique.",
+            slug: "premium-orsayn-design",
+            title: "Premium Orsayn Design",
+            description: "Dossier complet du sous-skill visuel : méthode, anatomie, typographie, écriture, modèles de documents, audit et contrôles.",
           },
           {
             slug: "backend-orsayn",

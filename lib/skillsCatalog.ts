@@ -53,7 +53,7 @@ export const SKILLS_CATALOG_V2: SkillCatalogItem[] = [
     slug: "apple-design-skills",
     title: "Apple Design Skills",
     description:
-      "Un bundle de 15 skills pour concevoir des interfaces premium inspirées de la discipline Apple : fondations, branding, composants, matériaux, mouvement, quality gates.",
+      "Un bundle de 6 skills pour concevoir des interfaces au niveau d'usage d'Apple : squelette de page mesuré, composants codés, typographie, couleurs, mouvement et contrôles.",
     access: "full",
     fileName: "apple-design-skills.zip",
     category: "design",
@@ -120,13 +120,34 @@ const OFFER_SYSTEMS: SkillCatalogItem = {
   category: "produit",
 };
 
-// Catalogue v5 courant. Offres Irrésistibles rejoint la bibliothèque après la
+// Catalogue v5 figé. Offres Irrésistibles rejoint la bibliothèque après la
 // recherche marché et le cadrage produit.
-export const SKILLS_CATALOG: SkillCatalogItem[] = [
+export const SKILLS_CATALOG_V5: SkillCatalogItem[] = [
   ...SKILLS_CATALOG_V4,
   OFFER_SYSTEMS,
 ];
 
+const PREMIUM_ORSAYN_DESIGN: SkillCatalogItem = {
+  slug: "premium-orsayn-design",
+  title: "Premium Orsayn Design",
+  description:
+    "La méthode de design pour tes apps, tes pages et tes documents : l'usage d'Apple, ta marque par-dessus. Anatomie, espacements, boutons, typographie, textes, mobile, audit, devis et contrôles avant livraison.",
+  access: "beginner",
+  fileName: "premium-orsayn-design.zip",
+  category: "design",
+};
+
+// Catalogue v6 courant. Premium Orsayn Design remplace UX/UI Design Premium, à la même place.
+export const SKILLS_CATALOG: SkillCatalogItem[] = SKILLS_CATALOG_V5.map((skill) =>
+  skill.slug === "ux-ui-design" ? PREMIUM_ORSAYN_DESIGN : skill
+);
+
+// Les anciens liens et les assistants déjà connectés gardent l'ancien identifiant.
+const RENAMED_SKILLS: Record<string, string> = {
+  "ux-ui-design": "premium-orsayn-design",
+};
+
 export function getSkillBySlug(slug: string) {
-  return SKILLS_CATALOG.find((skill) => skill.slug === slug);
+  const current = RENAMED_SKILLS[slug] ?? slug;
+  return SKILLS_CATALOG.find((skill) => skill.slug === current);
 }

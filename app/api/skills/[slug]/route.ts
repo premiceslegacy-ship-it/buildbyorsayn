@@ -253,7 +253,7 @@ export async function GET(
     "product-film-factory": "product-film-factory",
     "apple-design-skills": "apple-design-skills",
     "oracle-by-orsayn": "oracle-by-orsayn",
-    "ux-ui-design": "ux-ui-design",
+    "premium-orsayn-design": "premium-orsayn-design",
     "backend-orsayn": "backend-orsayn",
     "deep-research-vertical": "deep-research-vertical",
   };

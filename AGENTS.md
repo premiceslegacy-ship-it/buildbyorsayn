@@ -27,7 +27,7 @@ When the user says they updated, modified, replaced, added, or published a skill
 2. Mirror it into `docs/` while preserving directory structure and excluding `.DS_Store`:
    - `oracle-by-orsayn/SKILL.md` + `oracle-by-orsayn/references/` → `docs/oracle-by-orsayn/SKILL.md` + `docs/oracle-by-orsayn/references/`
    - `oracle-site-web.md` → `docs/oracle-site-web.md`
-   - `ux-ui-design-2/` → `docs/ux-ui-design/`
+   - `premium-orsayn-design/` → `docs/premium-orsayn-design/` (catalogue v6, remplace `ux-ui-design`)
    - `backend-orsayn/` → `docs/backend-orsayn/`
    - `deep-research-vertical/` → `docs/deep-research-vertical/`
    - `apple-design-skills/` → `docs/apple-design-skills/`
@@ -69,7 +69,7 @@ Important rules:
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

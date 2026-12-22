@@ -754,7 +754,7 @@ async function main(): Promise<void> {
       assertMcpSuccess(availableContent.payload, 5)
     );
     assert.match(availableContentText, new RegExp(`Palier actuel : ${E2E_TIER}`));
-    const foundationSlugs = ["oracle-site-web", "ux-ui-design", "deep-research-vertical"];
+    const foundationSlugs = ["oracle-site-web", "premium-orsayn-design", "deep-research-vertical"];
     const coffreSlugs = ["oracle-by-orsayn", "backend-orsayn", "apple-design-skills"];
     const visibleSlugs = E2E_TIER === "full"
       ? [...foundationSlugs, ...coffreSlugs]

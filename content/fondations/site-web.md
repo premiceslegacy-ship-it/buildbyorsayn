@@ -114,7 +114,7 @@ Puis demande une seule petite partie : le premier écran de ta page la plus imp
 
 Pour que l'IA suive ta méthode d'une session à l'autre, donne-lui un skill : une fiche de procédure qu'elle relit avant de travailler, comme la fiche recette collée sur le frigo. Un seul skill peut suffire pour une landing page simple. Un projet plus large en combine plusieurs : recherche, design, backend, SEO.
 
-Dans BUILD, `deep-research-vertical` t'aide à comprendre le terrain de ton client. `oracle-site-web` enchaîne ensuite le cadrage, les textes, le code, le SEO et la livraison. Ajoute `ux-ui-design` si le visuel demande plus de travail, et `backend-orsayn` si le site gère des comptes, des paiements ou des données.
+Dans BUILD, `deep-research-vertical` t'aide à comprendre le terrain de ton client. `oracle-site-web` enchaîne ensuite le cadrage, les textes, le code, le SEO et la livraison. Ajoute `premium-orsayn-design` si le visuel demande plus de travail, et `backend-orsayn` si le site gère des comptes, des paiements ou des données.
 
 Le Protocole Zéro, c'est la méthode de BUILD qui apprend ce qui manque au projet depuis des sources solides, puis garde la méthode qui a marché sur le vrai site.
 
