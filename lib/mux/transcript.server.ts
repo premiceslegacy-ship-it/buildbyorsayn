@@ -50,6 +50,18 @@ export async function signMuxPlaybackTokens(playbackId: string): Promise<MuxPlay
   return { playback, thumbnail, storyboard };
 }
 
+/** Jetons d'un extrait qui commence au début : la fin fait partie de la signature, le navigateur ne peut pas la repousser. */
+export async function signMuxClipTokens(playbackId: string, endSeconds: number): Promise<Pick<MuxPlaybackTokens, "playback" | "storyboard">> {
+  const clip = { asset_end_time: String(endSeconds) };
+  const signed = await createMuxClient().jwt.signPlaybackId(playbackId, {
+    expiration: "30m",
+    type: [["video", clip], ["storyboard", clip]],
+  });
+  const { ["playback-token"]: playback, ["storyboard-token"]: storyboard } = signed;
+  if (!playback || !storyboard) throw new Error("Les jetons Mux sont indisponibles.");
+  return { playback, storyboard };
+}
+
 /**
  * URL d'image Mux signée pour une seconde précise. Avec une politique « signed », Mux ignore `time` et `width`
  * dans l'URL : ils doivent être dans les revendications du jeton (sinon toutes les images sont la même).

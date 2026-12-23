@@ -5,8 +5,7 @@ import { DaRoot } from "@/components/da/DaRoot";
 import { DaNav } from "@/components/da/DaNav";
 import { DaFooter } from "@/components/da/DaFooter";
 import { CitationsIA } from "@/components/da/CitationsIA";
-import { SonTitre } from "@/components/da/SonTitre";
-import { MotAnime } from "@/components/da/MotAnime";
+import { PremierEcran } from "@/components/da/PremierEcran";
 import { PourQui } from "@/components/da/PourQui";
 import { LandingBento } from "@/components/da/LandingBento";
 import { PricingSection } from "@/components/da/PricingSection";
@@ -17,8 +16,8 @@ import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { getCheckoutLinks } from "@/lib/checkoutLinks";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
-const PAGE_TITLE = "L'IA va changer le monde. Fais-en un vrai levier business. | BUILD";
-const PAGE_DESCRIPTION = "Tout change chaque semaine. Apprends à en faire un service que des entreprises paient, à partir de ce que tu sais faire.";
+const PAGE_TITLE = "Fais payer ce que tu sais déjà faire. | BUILD";
+const PAGE_DESCRIPTION = "Tu as un métier, ou des outils et pas de client. BUILD t'apprend à en faire un service avec l'IA, que des entreprises achètent.";
 const SITE_URL = getSiteOrigin();
 
 // Une `openGraph` définie ici remplace celle du layout en entier : on remet donc le site, l'image et la langue.
@@ -59,36 +58,17 @@ export default async function HomePage() {
 
   const links = getCheckoutLinks(user?.id);
   const loggedIn = Boolean(user);
-  const start = loggedIn
-    ? { href: "/dashboard", label: "Ouvrir mon espace" }
-    : { href: "/login?mode=signup", label: "Regarder le bloc 1 gratuitement" };
 
   return (
     <DaRoot>
       <DaNav loggedIn={loggedIn} />
 
       <main>
-        <section className="hero">
-          <div className="wrap hero__txt">
-            <h1 className="t-aff t-center hero__titre">
-              <span>L&apos;IA va changer le <MotAnime mot="monde" largeur={3.1} objet={1.65} src="/da/titre/planete.png" feutre />.</span>{" "}
-              <span><span className="mot">Fais-en un vrai levier</span> <MotAnime mot="business" largeur={4.05} src="/da/titre/sac.png" decale degrade />.</span>
-            </h1>
-            <p className="t-lede t-center hero__sous">
-              Tout change chaque semaine. Apprends à en faire un service que des entreprises paient, à partir de ce que tu sais&nbsp;faire.
-            </p>
-            <div className="hero__act">
-              <Link className="btn btn--p" href={start.href}>{start.label}</Link>
-              <a className="btn btn--g" href="#prix">Voir les offres</a>
-              <SonTitre />
-            </div>
-            {loggedIn ? null : <p className="hero__rassure">Sans carte bancaire. Tu regardes, puis tu décides.</p>}
-          </div>
-
-          <CitationsIA />
-        </section>
+        <PremierEcran loggedIn={loggedIn} />
 
         <PourQui />
+
+        <CitationsIA />
 
         <LandingBento />
 
@@ -100,10 +80,10 @@ export default async function HomePage() {
 
         <section className="final">
           <div className="wrap">
-            <h2 className="t-1 t-center t-1--serre">Le bloc 1 est gratuit.<br /> <span className="mot">Regarde-le aujourd&apos;hui.</span></h2>
-            <p className="t-lede t-center">Tu verras vite si BUILD est fait pour toi. Et si c&apos;est le cas, les offres t&apos;attendent juste au-dessus.</p>
+            <h2 className="t-1 t-center t-1--serre">Regarde le premier chapitre. <span className="mot">Décide après.</span></h2>
+            <p className="t-lede t-center">45 secondes, sans compte ni carte.</p>
             <div className="hero__act">
-              <Link className="btn btn--p" href={start.href}>{start.label}</Link>
+              {loggedIn ? <Link className="btn btn--p" href="/dashboard">Ouvrir mon espace</Link> : <a className="btn btn--p" href="#premier-ecran">Remonter à la vidéo</a>}
               <a className="btn btn--g" href="#prix">Voir les offres</a>
             </div>
           </div>

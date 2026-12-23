@@ -27,7 +27,7 @@ export function DaNav({ loggedIn, homeBase = "" }: { loggedIn: boolean; homeBase
       {loggedIn ? (
         <Link className="btn btn--p btn--s" href="/dashboard">Mon espace</Link>
       ) : (
-        <Link className="btn btn--p btn--s" href="/login?mode=signup">Essayer gratuitement</Link>
+        <Link className="btn btn--p btn--s" href="/login?mode=signup">Créer un compte</Link>
       )}
     </LiquidGlassHeader>
   );
