@@ -8,6 +8,7 @@ import {
 import {
   SKILL_CATEGORY_LABELS,
   SKILLS_CATALOG,
+  isAssistantReadable,
   type SkillAccess,
   type SkillCatalogItem,
 } from "@/lib/skillsCatalog";
@@ -38,8 +39,8 @@ function plain(value: string): string {
 
 function describeSkill(skill: SkillCatalogItem, index: number): string {
   const searchDetail = skillCatalogSearchDetail(skill);
-  const delivery = skill.fileName.endsWith(".md")
-    ? "Son texte complet peut aussi être lu avec l'outil get_skill."
+  const delivery = isAssistantReadable(skill)
+    ? "Son point d'entrée peut aussi être lu avec l'outil get_skill."
     : "Il est livré sous forme d'archive : l'outil get_skill ne le sert pas.";
   return [
     `${index + 1}) ${plain(skill.title)} (identifiant ${skill.slug}, domaine ${plain(SKILL_CATEGORY_LABELS[skill.category])}), débloqué par ${SKILL_TIER_LABEL[skill.access]}.`,

@@ -27,6 +27,6 @@ test('Product Film Factory opens the current catalogue and identities stay uniqu
   const siteWeb = getSkillBySlug('oracle-site-web');
   assert.ok(siteWeb, 'ORACLE Site Web pack must exist');
   assert.equal(siteWeb.title, 'ORACLE Site Web + Pack Copy & LP');
-  assert.equal(siteWeb.fileName, 'oracle-site-web.md');
+  assert.equal(siteWeb.fileName, 'oracle-site-web.zip');
   assert.equal(siteWeb.access, 'beginner');
 });

@@ -26,7 +26,7 @@ When the user says they updated, modified, replaced, added, or published a skill
 1. Read and validate the changed source bundle completely.
 2. Mirror it into `docs/` while preserving directory structure and excluding `.DS_Store`:
    - `oracle-by-orsayn/SKILL.md` + `oracle-by-orsayn/references/` → `docs/oracle-by-orsayn/SKILL.md` + `docs/oracle-by-orsayn/references/`
-   - `oracle-site-web.md` → `docs/oracle-site-web.md`
+   - `oracle-site-web/` → `docs/oracle-site-web/` (catalogue v7, dossier complet)
    - `premium-orsayn-design/` → `docs/premium-orsayn-design/` (catalogue v6, remplace `ux-ui-design`)
    - `backend-orsayn/` → `docs/backend-orsayn/`
    - `deep-research-vertical/` → `docs/deep-research-vertical/`

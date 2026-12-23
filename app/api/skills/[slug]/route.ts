@@ -10,47 +10,6 @@ import { reservePrivateDownload } from "@/lib/privateDownloadRateLimit";
 
 export const dynamic = "force-dynamic";
 
-const FILE_SKILLS: Record<string, string> = {
-  "oracle-site-web": "oracle-site-web.md",
-};
-
-function normalizeNotionMarkdown(raw: string) {
-  return raw
-    .split("\n")
-    .map((line) => {
-      const trimmedRight = line.replace(/\s+$/g, "");
-
-      if (trimmedRight === "```` ``` ````") {
-        return "```";
-      }
-
-      if (trimmedRight.startsWith("``") && trimmedRight.endsWith("``")) {
-        return trimmedRight.slice(2, -2);
-      }
-
-      if (trimmedRight.startsWith("`") && trimmedRight.endsWith("`")) {
-        return trimmedRight.slice(1, -1);
-      }
-
-      return trimmedRight;
-    })
-    .join("\n");
-}
-
-async function getSkillContent(slug: string) {
-  const fileName = FILE_SKILLS[slug];
-
-  if (fileName) {
-    const raw = await readFile(
-      path.join(process.cwd(), "docs", fileName),
-      "utf8"
-    );
-    return normalizeNotionMarkdown(raw);
-  }
-
-  return null;
-}
-
 async function listFiles(rootDir: string, currentDir = "") {
   const dir = path.join(rootDir, currentDir);
   const entries = await readdir(dir, { withFileTypes: true });
@@ -256,6 +215,8 @@ export async function GET(
     "premium-orsayn-design": "premium-orsayn-design",
     "backend-orsayn": "backend-orsayn",
     "deep-research-vertical": "deep-research-vertical",
+    "oracle-site-web": "oracle-site-web",
+    "offer-systems": "offer-systems",
   };
 
   if (skill.slug in ZIP_DIR_SKILLS) {
@@ -275,18 +236,5 @@ export async function GET(
     });
   }
 
-  const content = await getSkillContent(skill.slug);
-
-  if (!content) {
-    return NextResponse.json({ error: "Fichier indisponible." }, { status: 404 });
-  }
-
-  return new NextResponse(content, {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${skill.fileName}"`,
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
+  return NextResponse.json({ error: "Fichier indisponible." }, { status: 404 });
 }

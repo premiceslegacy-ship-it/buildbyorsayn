@@ -89,3 +89,24 @@ export async function getStoredSkillContent(
     contentType: "application/zip",
   };
 }
+
+/**
+ * Texte lisible par l'assistant : le fichier markdown, ou le SKILL.md placé à la racine de l'archive.
+ * Nos archives sont écrites sans compression par scripts/sync-skills-to-supabase.ts et déjà vérifiées par SHA-256.
+ */
+export function readSkillEntryText(body: string | Uint8Array): string | null {
+  if (typeof body === "string") return body;
+  const zip = Buffer.from(body.buffer, body.byteOffset, body.byteLength);
+  let offset = 0;
+  while (offset + 30 <= zip.length && zip.readUInt32LE(offset) === 0x04034b50) {
+    const size = zip.readUInt32LE(offset + 18);
+    const nameEnd = offset + 30 + zip.readUInt16LE(offset + 26);
+    const start = nameEnd + zip.readUInt16LE(offset + 28);
+    if (zip.readUInt16LE(offset + 8) !== 0 || start + size > zip.length) return null;
+    if (/^[^/]+\/SKILL\.md$/.test(zip.toString("utf8", offset + 30, nameEnd))) {
+      return zip.toString("utf8", start, start + size);
+    }
+    offset = start + size;
+  }
+  return null;
+}

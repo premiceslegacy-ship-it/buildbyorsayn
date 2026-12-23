@@ -18,6 +18,8 @@ export type SkillCatalogItem = {
   access: SkillAccess;
   fileName: string;
   category: SkillCategory;
+  /** Archive dont l'assistant peut lire le SKILL.md avec get_skill. */
+  assistantReadsEntry?: true;
 };
 
 // Catalogue v2 figé. Il reste la source de compatibilité des lecteurs déjà déployés.
@@ -137,15 +139,26 @@ const PREMIUM_ORSAYN_DESIGN: SkillCatalogItem = {
   category: "design",
 };
 
-// Catalogue v6 courant. Premium Orsayn Design remplace UX/UI Design Premium, à la même place.
-export const SKILLS_CATALOG: SkillCatalogItem[] = SKILLS_CATALOG_V5.map((skill) =>
+// Catalogue v6 figé. Premium Orsayn Design remplace UX/UI Design Premium, à la même place.
+export const SKILLS_CATALOG_V6: SkillCatalogItem[] = SKILLS_CATALOG_V5.map((skill) =>
   skill.slug === "ux-ui-design" ? PREMIUM_ORSAYN_DESIGN : skill
+);
+
+// Catalogue v7 courant. ORACLE Site Web passe du fichier unique au dossier complet, avec ses références.
+export const SKILLS_CATALOG: SkillCatalogItem[] = SKILLS_CATALOG_V6.map((skill) =>
+  skill.slug === "oracle-site-web"
+    ? { ...skill, fileName: "oracle-site-web.zip", assistantReadsEntry: true }
+    : skill
 );
 
 // Les anciens liens et les assistants déjà connectés gardent l'ancien identifiant.
 const RENAMED_SKILLS: Record<string, string> = {
   "ux-ui-design": "premium-orsayn-design",
 };
+
+export function isAssistantReadable(skill: SkillCatalogItem) {
+  return skill.fileName.endsWith(".md") || skill.assistantReadsEntry === true;
+}
 
 export function getSkillBySlug(slug: string) {
   const current = RENAMED_SKILLS[slug] ?? slug;

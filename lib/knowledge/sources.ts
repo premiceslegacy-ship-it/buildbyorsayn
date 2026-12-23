@@ -125,18 +125,19 @@ export async function collectSkillsCatalogDocuments(): Promise<KnowledgeDocument
 /**
  * Full skill markdown bodies, read from Supabase Storage (verified against
  * the signed manifest) rather than from docs/ - docs/ is gitignored and
- * absent on a fresh checkout or CI. Only .md skills are ingested; .zip
- * bundles are binary and not useful to embed.
+ * absent on a fresh checkout or CI. Only skills the assistant may read are
+ * ingested: a markdown file, or the root SKILL.md of an archive.
  */
 export async function collectSkillsContentDocuments(): Promise<KnowledgeDocument[]> {
-  const { SKILLS_CATALOG } = await import("@/lib/skillsCatalog");
-  const { getStoredSkillContent } = await import("@/lib/skills/storage");
+  const { SKILLS_CATALOG, isAssistantReadable } = await import("@/lib/skillsCatalog");
+  const { getStoredSkillContent, readSkillEntryText } = await import("@/lib/skills/storage");
   const documents: KnowledgeDocument[] = [];
 
   for (const skill of SKILLS_CATALOG) {
-    if (!skill.fileName.endsWith(".md")) continue;
+    if (!isAssistantReadable(skill)) continue;
     const stored = await getStoredSkillContent(skill);
-    if (!stored || typeof stored.body !== "string") {
+    const content = stored ? readSkillEntryText(stored.body) : null;
+    if (!content) {
       throw new Error(`Published Markdown skill unavailable: ${skill.slug}`);
     }
 
@@ -144,7 +145,7 @@ export async function collectSkillsContentDocuments(): Promise<KnowledgeDocument
       source: "skills-content",
       sourceId: skill.slug,
       title: skill.title,
-      content: stored.body,
+      content,
       tier: skillAccessToTier(skill.access),
     });
   }

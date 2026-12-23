@@ -4,7 +4,7 @@ import { getStoredSkillContent } from "../lib/skills/storage";
 import { SKILLS_CATALOG } from "../lib/skillsCatalog";
 
 test("skill storage combines caller cancellation with its internal timeout", async () => {
-  const skill = SKILLS_CATALOG.find((item) => item.fileName.endsWith(".md"));
+  const skill = SKILLS_CATALOG[0];
   assert.ok(skill);
 
   const originalFetch = globalThis.fetch;

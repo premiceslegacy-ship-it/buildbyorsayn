@@ -10,7 +10,7 @@ Read and follow `AGENTS.md`, `CLAUDE.md` and `SKILLS-PUBLICATION.md`; all public
 Source of truth is `$ORSAYN_AI_ROOT/skills/`; ignored `docs/` is a publishing mirror, never an authoring source. Published catalogue v2 mappings:
 
 - `oracle-by-orsayn/SKILL.md` + `oracle-by-orsayn/references/` -> `docs/oracle-by-orsayn/SKILL.md` + `docs/oracle-by-orsayn/references/` (ZIP);
-- `oracle-site-web.md` -> `docs/oracle-site-web.md`;
+- `oracle-site-web/` -> `docs/oracle-site-web/` (catalogue v7, full folder);
 - `premium-orsayn-design/` -> `docs/premium-orsayn-design/` (catalogue v6, replaces `ux-ui-design`);
 - `backend-orsayn/` -> `docs/backend-orsayn/`;
 - `deep-research-vertical/` -> `docs/deep-research-vertical/`;

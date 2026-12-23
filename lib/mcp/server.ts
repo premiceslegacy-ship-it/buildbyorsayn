@@ -10,8 +10,8 @@ import {
   UPGRADE_PRICE,
   formatEuro,
 } from "@/lib/pricing";
-import { getSkillBySlug, SKILLS_CATALOG } from "@/lib/skillsCatalog";
-import { getStoredSkillContent } from "@/lib/skills/storage";
+import { getSkillBySlug, isAssistantReadable, SKILLS_CATALOG } from "@/lib/skillsCatalog";
+import { getStoredSkillContent, readSkillEntryText } from "@/lib/skills/storage";
 import { videoChapterSchema } from "@/lib/mux/adminLessons";
 import { createMcpSupabaseAdmin } from "@/lib/mcp/supabaseAdmin";
 import { getMcpIssuer, getMcpResourceUrl } from "@/lib/mcp/config";
@@ -359,7 +359,7 @@ export function createBuildMcpServer(
     {
       title: "Récupérer un skill BUILD",
       description:
-        "Lit le texte d'un skill précis après avoir vérifié avec list_available_content qu'il est accessible et pertinent. Seuls les skills publiés en markdown sont servis ici. Les archives s'installent avec BUILD Sync et ne doivent jamais être reconstruites. Utilise le slug exact renvoyé par list_available_content, puis adapte la méthode au projet au lieu de la recopier.",
+        "Lit le texte d'un skill précis après avoir vérifié avec list_available_content qu'il est accessible et pertinent. Seuls les skills marqués markdown sont servis ici : pour une archive lisible, tu reçois son point d'entrée, et ses fiches détaillées s'installent avec BUILD Sync. Les archives s'installent avec BUILD Sync et ne doivent jamais être reconstruites. Utilise le slug exact renvoyé par list_available_content, puis adapte la méthode au projet au lieu de la recopier.",
       inputSchema: GET_SKILL_INPUT_SHAPE,
       annotations: READ_ONLY_TOOL_ANNOTATIONS,
     },
@@ -381,7 +381,7 @@ export function createBuildMcpServer(
         };
       }
 
-      if (!skill.fileName.endsWith(".md")) {
+      if (!isAssistantReadable(skill)) {
         return {
           content: [{
             type: "text" as const,
@@ -400,10 +400,11 @@ export function createBuildMcpServer(
         signal: runtime.signal,
         timeoutMs: Math.min(10_000, remainingMs),
       });
-      if (!stored || typeof stored.body !== "string") {
+      const text = stored ? readSkillEntryText(stored.body) : null;
+      if (!text) {
         return toolError("Ce skill est momentanément indisponible.");
       }
-      return { content: [{ type: "text" as const, text: stored.body }] };
+      return { content: [{ type: "text" as const, text }] };
     }
   );
 
@@ -445,12 +446,12 @@ export function createBuildMcpServer(
             full: { label: COFFRE_LABEL, price: COFFRE_PRICE },
             upgrade: { price: UPGRADE_PRICE, eligibleTier: "beginner" },
           },
-          skills: availableSkills.map(({ slug, title, description, access, fileName }) => ({
-            slug,
-            title,
-            description,
-            access,
-            delivery: fileName.endsWith(".md") ? "markdown" : "archive",
+          skills: availableSkills.map((skill) => ({
+            slug: skill.slug,
+            title: skill.title,
+            description: skill.description,
+            access: skill.access,
+            delivery: isAssistantReadable(skill) ? "markdown" : "archive",
           })),
           lockedSkillsCount,
         },

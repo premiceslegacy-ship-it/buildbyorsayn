@@ -1,4 +1,4 @@
-import type { SkillAccess, SkillCatalogItem } from "@/lib/skillsCatalog";
+import { isAssistantReadable, type SkillAccess, type SkillCatalogItem } from "@/lib/skillsCatalog";
 
 const SKILL_ACCESS_LABEL: Record<SkillAccess, string> = {
   free: "gratuit",
@@ -20,8 +20,8 @@ export function skillCatalogKnowledgeContent(skill: SkillCatalogItem): string {
     skill.description,
     skillCatalogSearchDetail(skill),
     `Palier d'accès : ${SKILL_ACCESS_LABEL[skill.access]}.`,
-    skill.fileName.endsWith(".md")
-      ? "Livraison : texte lisible avec get_skill."
+    isAssistantReadable(skill)
+      ? "Livraison : point d'entrée lisible avec get_skill, dossier complet avec BUILD Sync."
       : "Livraison : archive installée avec BUILD Sync.",
   ].filter(Boolean).join("\n\n");
 }
