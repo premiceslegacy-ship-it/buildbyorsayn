@@ -8,6 +8,7 @@ import { sanitizeInternalRedirect } from "@/lib/safeRedirect";
 import { playAppSound } from "@/lib/ui/sound";
 import { PasswordInput } from "@/components/PasswordInput";
 import { authErrorMessage } from "@/lib/auth/errorMessage";
+import { firstArrival } from "@/lib/signupArrival";
 
 type Mode = "login" | "signup";
 type Errors = { email: string; password: string; auth: string };
@@ -52,7 +53,7 @@ export function LoginForm({ initialMode = "login", redirectTo = "/dashboard" }: 
 
     try {
       if (isSignup) {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { arrivee: firstArrival() } } });
         if (error) {
           const auth = authErrorMessage(error, "signup");
           setIsLoading(false);

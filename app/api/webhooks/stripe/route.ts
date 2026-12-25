@@ -23,6 +23,7 @@ import { getEmailContext } from "@/lib/email/context";
 import { buildPurchaseConfirmationEmail, buildUpgradeRefusalEmail, buildWelcomeEmail } from "@/lib/email/templates";
 import { COFFRE_LABEL, FONDATIONS_LABEL } from "@/lib/pricing";
 import { readBoundedBody } from "@/lib/mcp/http";
+import { decodeArrival } from "@/lib/signupArrival";
 
 const MAX_STRIPE_WEBHOOK_BODY_BYTES = 512 * 1024;
 
@@ -347,6 +348,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ received: true }, { status: 200 });
         }
         const referenceId = session.client_reference_id?.trim() || null;
+        const arrivee = decodeArrival(referenceId);
         const customerEmail = normalizeCustomerEmail(session.customer_details?.email);
         const supabase = createClient(
             process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -525,7 +527,7 @@ export async function POST(req: NextRequest) {
         }
         if (referenceId) {
             if (!isUuid(referenceId)) {
-                console.warn("[Webhook] Ignoring an unbound client reference");
+                if (!arrivee) console.warn("[Webhook] Ignoring an unbound client reference");
             } else {
                 const { data: referencedProfile, error: referenceError } = await supabase
                     .from("profiles")
@@ -582,7 +584,7 @@ export async function POST(req: NextRequest) {
                         customerEmail,
                         {
                             redirectTo,
-                            data: { invited_from: "stripe_checkout" },
+                            data: { invited_from: "stripe_checkout", ...(arrivee && { arrivee }) },
                         }
                     );
                     if (inviteError || !invited?.user?.id) {
@@ -596,7 +598,7 @@ export async function POST(req: NextRequest) {
                         email: customerEmail,
                         options: {
                             redirectTo,
-                            data: { invited_from: "stripe_checkout" },
+                            data: { invited_from: "stripe_checkout", ...(arrivee && { arrivee }) },
                         },
                     });
 
@@ -612,7 +614,7 @@ export async function POST(req: NextRequest) {
                             customerEmail,
                             {
                                 redirectTo,
-                                data: { invited_from: "stripe_checkout_fallback" },
+                                data: { invited_from: "stripe_checkout_fallback", ...(arrivee && { arrivee }) },
                             }
                         );
                         if (inviteError || !fallbackInvited?.user?.id) {

@@ -51,7 +51,7 @@ export default function ConfidentialitePage() {
 
           <Traitement
             titre="Ton compte"
-            donnees={`Ton adresse e-mail, ton mot de passe (conservé sous une forme qui ne peut pas être relue), ton prénom ou ton nom si tu les donnes, ton niveau d'accès (gratuit, ${fondations} ou ${coffre}), la date de ta dernière connexion.`}
+            donnees={`Ton adresse e-mail, ton mot de passe (conservé sous une forme qui ne peut pas être relue), ton prénom ou ton nom si tu les donnes, ton niveau d'accès (gratuit, ${fondations} ou ${coffre}), la date de ta dernière connexion. À la création du compte, une seule fois : le site ou le réseau d'où tu arrives, l'étiquette du lien, la page et la date.`}
             pourquoi="Créer ton compte, te connecter, ouvrir et garder tes accès."
             base="L'exécution du contrat que tu passes avec nous quand tu crées un compte ou que tu achètes."
             duree={<>Un compte gratuit, sans achat, peut être supprimé après {FREE_ACCOUNT_INACTIVITY_DAYS} jours sans connexion. Un compte avec achat est gardé tant que ton accès existe, ou jusqu&apos;à ta demande de suppression.</>}
