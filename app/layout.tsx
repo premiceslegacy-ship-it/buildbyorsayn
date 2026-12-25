@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
+import { SignupArrivalRelay } from "@/components/SignupArrivalRelay";
 import { getSiteOrigin } from "@/lib/siteOrigin";
 
 // preload:false : les pages publiques (accueil, offres, légales) utilisent General Sans et Geist (da.css) ; Inter n'y est plus préchargé. Il se charge quand une page l'utilise.
@@ -55,6 +56,7 @@ export default async function RootLayout({
     <html lang="fr" className="dark" data-scroll-behavior="smooth">
       <body className={`${inter.className} min-h-screen w-full antialiased`}>
         <AuthProvider>
+          <SignupArrivalRelay />
           {children}
         </AuthProvider>
       </body>
