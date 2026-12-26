@@ -28,12 +28,11 @@ export function Rings({ core, rings, accentIndex, ...frame }: RingsProps) {
             "--kit-ring-size": `${100 - reverseIndex * ringStep}%`,
           } as React.CSSProperties}
           key={ring.label}
-        ><span>{ring.label}</span></div>;
+        ><span>{index + 1}</span></div>;
       })}
       <strong className={styles.ringCore}>{core}</strong>
     </div>
     <div className={styles.ringsList}>
-      <strong>{core}</strong>
       <ol>{rings.map((ring, index) => <li className={index === accentIndex ? styles.isAccent : undefined} key={ring.label}><span>{index + 1}</span><div><strong>{ring.label}</strong><p>{ring.detail}</p></div></li>)}</ol>
     </div>
     </div>

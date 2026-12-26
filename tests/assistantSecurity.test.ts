@@ -49,7 +49,7 @@ test("encrypted provider credentials are owner-bound, versioned and reject tampe
     assert.deepEqual(await readMemberCredential(cookie, "member-a"), credential);
     assert.equal(await readMemberCredential(cookie, "member-b"), null);
     const [version, iv, ciphertext] = cookie.split(".");
-    const tampered = `${version}.${iv}.${ciphertext.slice(0, -1)}${ciphertext.endsWith("a") ? "b" : "a"}`;
+    const tampered = `${version}.${iv}.${ciphertext.startsWith("a") ? "b" : "a"}${ciphertext.slice(1)}`;
     assert.equal(await readMemberCredential(tampered, "member-a"), null);
   } finally {
     restoreEnv("ASSISTANT_CREDENTIAL_ENCRYPTION_KEY", previous);

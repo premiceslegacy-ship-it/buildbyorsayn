@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Hand } from "lucide-react";
+import { ArrowRight, Check, Hand, Files } from "lucide-react";
 import { KitFrame, type KitKey } from "./KitFrame";
 import { ToolMark } from "./ToolMark";
 import type { KitBaseProps } from "./types";
@@ -18,7 +18,6 @@ export type WorkflowProps = KitBaseProps & {
   accentIndex: number;
 };
 
-/** Un relais : chaque carte dit qui agit, avec quel outil, et ce qu'elle reçoit de la carte d'avant. */
 export function Workflow({ actors, steps, accentIndex, ...frame }: WorkflowProps) {
   const keys: KitKey[] = [];
   if (steps.some((step) => step.transfer)) keys.push({ swatch: "arrow", label: "Ce qui passe d'une carte à la suivante" });
@@ -28,16 +27,16 @@ export function Workflow({ actors, steps, accentIndex, ...frame }: WorkflowProps
 
   return <KitFrame {...frame} kind="workflow" keys={keys}>
     <ol className={styles.track} data-count={steps.length} data-variant="relay">
-      {steps.map((step, index) => <li className={index === accentIndex ? styles.isAccent : undefined} key={`${step.label}-${index}`}>
-        <span className={styles.trackDot}>{index + 1}</span>
+      {steps.map((step, index) => <li className={index === accentIndex ? styles.isAccent : undefined} data-human={step.humanValidation || undefined} key={`${step.label}-${index}`}>
+        <div className={styles.station}>
+          {step.humanValidation ? <span className={styles.humanCheck} aria-label="Validation humaine"><Hand /><Check /></span>
+            : step.tool ? <ToolMark name={step.tool} size={44} /> : <Files aria-hidden="true" />}
+          {step.humanValidation && step.tool ? <ToolMark name={step.tool} size={28} /> : null}
+        </div>
         <div className={styles.trackCard}>
-          {showActors || step.tool ? <div className={styles.trackWho}>
-            {step.tool ? <ToolMark name={step.tool} size={32} /> : null}
-            {showActors ? <span>{actors[step.actor]}</span> : null}
-          </div> : null}
-          {step.transfer ? <span className={styles.trackTransfer}><ArrowRight aria-hidden="true" />{step.transfer}</span> : null}
+          {showActors ? <span className={styles.trackWho}>{actors[step.actor]}</span> : null}
           <strong>{step.label}</strong>
-          {step.humanValidation ? <span className={styles.humanCheck} aria-label="Validation humaine"><Hand /><Check /></span> : null}
+          {step.transfer ? <span className={styles.trackTransfer}><ArrowRight aria-hidden="true" />{step.transfer}</span> : null}
         </div>
       </li>)}
     </ol>
