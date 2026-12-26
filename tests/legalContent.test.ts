@@ -126,7 +126,21 @@ test("la page Cookies dit vrai : aucun cookie posé en dehors des fichiers de se
     .concat(walk("components", (p) => /\.(ts|tsx)$/.test(p)), walk("lib", (p) => /\.(ts|tsx)$/.test(p)), ["proxy.ts"])
     .filter((file) => /document\.cookie|cookies\.set\(|cookieStore\.set\(/.test(read(file)))
     .sort();
-  assert.deepEqual(cookieWriters, ["app/api/signout/route.ts", "app/auth/callback/route.ts", "lib/supabase/server.ts", "proxy.ts"]);
+  assert.deepEqual(cookieWriters, [
+    "app/api/assistant/chat/route.ts",
+    "app/api/assistant/disconnect/route.ts",
+    "app/api/assistant/key/route.ts",
+    "app/api/assistant/oauth/callback/route.ts",
+    "app/api/assistant/oauth/start/route.ts",
+    "app/api/assistant/status/route.ts",
+    "app/api/signout/route.ts",
+    "app/auth/callback/route.ts",
+    "lib/supabase/server.ts",
+    "proxy.ts",
+  ]);
+  const cookiePolicy = read("app/(legal)/cookies/page.tsx");
+  assert.match(cookiePolicy, /build_assistant_key/u);
+  assert.match(cookiePolicy, /build_assistant_oauth/u);
 
   const packageJson = JSON.parse(read("package.json")) as { dependencies: Record<string, string> };
   const analytics = Object.keys(packageJson.dependencies).filter((name) => /analytics|posthog|plausible|gtag|segment|sentry|hotjar|pixel|amplitude|mixpanel/i.test(name));

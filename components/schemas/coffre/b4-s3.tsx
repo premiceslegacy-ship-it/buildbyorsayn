@@ -21,28 +21,9 @@ export function SecondCerveauTroisEtagesDiagram() {
   />;
 }
 
-export function SystemeMetierVsSecondCerveauDiagram() {
-  return <ToolMap
-    title="Retrouver ne fait pas foi"
-    description="Exemple : le paiement d'une facture vit dans Stripe, la méthode de relance vit dans Obsidian."
-    legend="Le second cerveau pointe vers la source, il ne recopie jamais le statut du jour."
-    ariaLabel="Deux rôles. Ce qui fait foi : Stripe garde le paiement reçu ou non, Supabase garde les données clients à jour. Ce qui aide à retrouver : Obsidian garde la méthode de relance avec sa date de revue, GitHub garde l'historique daté des skills."
-    accent={EM}
-    accentGroup={0}
-    groups={[
-      { role: "Fait foi aujourd'hui", tools: [
-        { name: "Stripe", description: "Le paiement reçu ou non" },
-        { name: "Supabase", description: "Les données clients à jour" },
-      ] },
-      { role: "Aide à retrouver", tools: [
-        { name: "Obsidian", description: "La méthode de relance, datée" },
-        { name: "GitHub", description: "L'historique des skills" },
-      ] },
-    ]}
-  />;
-}
 
-export function TerrainAvantBibliothequeDiagram() {
+
+export function TerrainPuisNotesDiagram() {
   return <Steps
     title="Le terrain d'abord"
     description="La méthode s'écrit après un vrai travail vendu, livré et observé, jamais avant."
@@ -78,39 +59,10 @@ export function BoucleSkillVivantDiagram() {
   />;
 }
 
-export function DecisionRangeeAnnoteeMockup() {
-  return <FileCard
-    title="Une décision complète"
-    description="Exemple : un monteur vidéo range la règle née de deux projets où la musique couvrait la voix."
-    legend="Avec son contexte et sa date, la règle peut être revue au lieu de vieillir en silence."
-    ariaLabel="Une note Obsidian intitulée Musique sous la voix. Elle donne la situation, la source de deux projets, la décision de baisser la musique sous la voix, la raison, un cas contraire pour un clip sans voix off, le prochain contrôle avant livraison et une date de revue."
-    accent={EM}
-    filename="decisions/musique-sous-la-voix.md"
-    tool="Obsidian"
-    lines={[
-      { text: "# Musique sous la voix", tone: "heading" },
-      { text: "Situation : la musique couvre la voix" },
-      { text: "Source : deux projets, passages chargés" },
-      { text: "Décision : baisser la musique sous la voix" },
-      { text: "Pourquoi : corrigé deux fois à la main" },
-      { text: "Cas contraire : un clip sans voix off" },
-      { text: "Prochain contrôle : écoute avant livraison" },
-      { text: "Revue : 23 janvier 2027", tone: "muted" },
-    ]}
-    annotations={[
-      { line: 2, label: "Le contexte" },
-      { line: 3, label: "D'où vient la règle" },
-      { line: 6, label: "Ce qui la rendrait fausse" },
-      { line: 7, label: "Le contrôle suivant" },
-      { line: 8, label: "Quand la revoir" },
-    ]}
-  />;
-}
+
 
 export const b4_s3_VISUALS = [
   { name: "SecondCerveauTroisEtages", kind: "schema", chapter: "b4-s3", component: SecondCerveauTroisEtagesDiagram },
-  { name: "SystemeMetierVsSecondCerveau", kind: "schema", chapter: "b4-s3", component: SystemeMetierVsSecondCerveauDiagram },
-  { name: "TerrainAvantBibliotheque", kind: "schema", chapter: "b4-s3", component: TerrainAvantBibliothequeDiagram },
+  { name: "TerrainPuisNotes", kind: "schema", chapter: "b4-s3", component: TerrainPuisNotesDiagram },
   { name: "BoucleSkillVivant", kind: "schema", chapter: "b4-s3", component: BoucleSkillVivantDiagram },
-  { name: "DecisionRangeeAnnotee", kind: "maquette", chapter: "b4-s3", component: DecisionRangeeAnnoteeMockup },
 ] as const satisfies readonly HandcraftedVisual[];

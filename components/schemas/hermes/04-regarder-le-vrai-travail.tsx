@@ -2,22 +2,7 @@ import { Fork, Steps } from "../kit";
 
 const EM = "#22d96e";
 
-export function DiagnosticDiagram() {
-  return <Steps
-    title="Trouve la cause avant l'outil"
-    description="Tu rejoues un dossier récent pour voir où il s'arrête, puis tu choisis l'aide la plus petite."
-    legend="L'outil vient après la cause, sinon il cache le problème."
-    ariaLabel="Quatre étapes : ouvrir le dernier dossier, remettre les messages et fichiers dans l'ordre, trouver le premier arrêt, puis choisir la plus petite aide. La dernière étape est mise en avant."
-    accent={EM}
-    items={[
-      { label: "Dernier dossier", detail: "Messages, formulaire, devis" },
-      { label: "Dans l'ordre", detail: "Qui a attendu, et quoi" },
-      { label: "Premier arrêt", detail: "Là où le travail bloque" },
-      { label: "Plus petite aide", detail: "Un champ, une règle, un agent" },
-    ]}
-    accentIndex={3}
-  />;
-}
+
 
 export function FilmDuDernierDevisDiagram() {
   return <Steps

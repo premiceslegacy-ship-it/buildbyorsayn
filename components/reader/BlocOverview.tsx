@@ -12,6 +12,7 @@ import type { BlocSection } from "@/lib/blocCatalog";
 import { animateAppElement, installAppMotionTokens, motionAllowed } from "@/lib/ui/motion";
 import { playAppSound } from "@/lib/ui/sound";
 import { chapterSummary, nextEpisode } from "./readerModel";
+import { TradePicker } from "@/components/dashboard/TradePicker";
 import styles from "./reader.module.css";
 
 type BlocNeighbor = { id: string; title: string; displayNumber: number };
@@ -147,6 +148,8 @@ export function BlocOverview({ blocId, title, displayNumber, sections, previewSe
   const unlocked = sections.length > 0;
   const hasLockedChapters = sections.length < totalSections;
   const visibleSections = unlocked ? sections : previewSections;
+  const guides = blocId === "6" ? sections.filter(({ id }) => id.startsWith("b6-v")) : [];
+  const method = guides.length ? visibleSections.filter(({ id }) => !id.startsWith("b6-v")) : visibleSections;
   const selectedInitial = videos.find((video) => video.position === initialVideoPosition) ?? videos[0];
   const [selectedPosition, setSelectedPosition] = useState(selectedInitial?.position ?? 0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -241,9 +244,9 @@ export function BlocOverview({ blocId, title, displayNumber, sections, previewSe
       /> : null}
 
       <section className={styles.overviewChapters} aria-labelledby="bloc-chapters-title">
-        <div className={styles.chapterHeading}><h2 id="bloc-chapters-title">À lire</h2><span>{totalSections} chapitre{totalSections > 1 ? "s" : ""}</span></div>
+        <div className={styles.chapterHeading}><h2 id="bloc-chapters-title">{guides.length ? "La méthode commune" : "À lire"}</h2><span>{method.length} chapitre{method.length > 1 ? "s" : ""}</span></div>
         <ol className={styles.chapterList}>
-          {visibleSections.map((section, index) => {
+          {method.map((section, index) => {
             const delivered = sections[index];
             const done = delivered ? completedIds.includes(delivered.id) : false;
             const currentChapter = unlocked && index === resumeIndex;
@@ -252,6 +255,7 @@ export function BlocOverview({ blocId, title, displayNumber, sections, previewSe
             return <li key={section.id} data-overview-row>{unlocked && delivered ? <Link className={styles.chapterRow} href={`/blocs/${blocId}/lire?chapter=${encodeURIComponent(delivered.id)}`} aria-current={currentChapter ? "page" : undefined} data-sfx="none" onClick={(event) => animateAction(event.currentTarget, "open")}>{row}</Link> : <div className={styles.chapterRow}>{row}</div>}</li>;
           })}
         </ol>
+        {guides.length ? <TradePicker guides={guides} /> : null}
       </section>
 
       {hasLockedChapters ? <section className={styles.paywall} aria-label="Accès réservé"><div className={styles.paywallCopy}><h2>Ce bloc fait partie de {checkoutLabel}.</h2><p>{lockedDescription(previewSections, totalSections)}</p></div><div className={styles.paywallAction}><span className={styles.paywallPrice}>{checkoutPrice}</span><a className="btn btn--p" href={checkoutHref}>Voir l’offre</a></div></section> : null}

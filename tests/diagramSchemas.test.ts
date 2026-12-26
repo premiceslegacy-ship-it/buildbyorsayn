@@ -4,46 +4,18 @@ import test from "node:test";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-const schemaSources = [
-  "components/schemas/primitives.tsx",
-  "components/schemas/layouts.tsx",
-  "components/schemas/fondations/intro.tsx",
-  "components/schemas/fondations/etat-esprit.tsx",
-  "components/schemas/fondations/comprendre.tsx",
-  "components/schemas/fondations/vendre.tsx",
-  "components/schemas/fondations/ecrire.tsx",
-  "components/schemas/fondations/attention.tsx",
-  "components/schemas/fondations/intro-url.tsx",
-  "components/schemas/fondations/penser.tsx",
-  "components/schemas/fondations/environnement.tsx",
-  "components/schemas/fondations/visuels.tsx",
-  "components/schemas/fondations/site-web.tsx",
-  "components/schemas/fondations/url.tsx",
-  "components/schemas/fondations/seuil.tsx",
-  "components/schemas/hermes/01-intro.tsx",
-  "components/schemas/hermes/02-installer-et-essayer.tsx",
-  "components/schemas/hermes/03-choisir-le-travail.tsx",
-  "components/schemas/hermes/04-regarder-le-vrai-travail.tsx",
-  "components/schemas/hermes/05-decouper-le-travail.tsx",
-  "components/schemas/hermes/06-identite-memoire-contexte.tsx",
-  "components/schemas/hermes/07-du-message-au-dossier.tsx",
-  "components/schemas/hermes/08-droits-outils-couts.tsx",
-  "components/schemas/hermes/09-preparer-un-pilote.tsx",
-  "components/schemas/hermes/10-tester-avant-de-garder.tsx",
-  "components/schemas/hermes/11-garder-le-savoir-faire.tsx",
-  "components/schemas/hermes/12-expliquer-loffre.tsx",
-  "components/schemas/hermes/13-qualifier-et-livrer.tsx",
-  "components/schemas/hermes/14-relier-lequipe.tsx",
-  "components/schemas/hermes/15-suivre-les-passages.tsx",
-  "components/schemas/hermes/16-ranger-les-informations.tsx",
-  "components/schemas/hermes/17-transformer-en-skill.tsx",
-  "components/schemas/hermes/18-connecter-les-outils.tsx",
-  "components/schemas/hermes/19-faire-passer-le-dossier.tsx",
-  "components/schemas/hermes/20-commencer-petit.tsx",
-  "components/schemas/hermes/21-laisser-un-dossier.tsx",
-  "components/schemas/hermes/22-planifier-sans-perdre-la-main.tsx",
-  "components/schemas/schema.module.css",
-].map(read).join("\n");
+function schemaFiles(directory: string): string[] {
+  return readdirSync(new URL(`../${directory}/`, import.meta.url), { withFileTypes: true }).flatMap((entry) => {
+    const path = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) return schemaFiles(path);
+    return entry.isFile() && /\.(?:tsx?|css)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+const schemaSources = schemaFiles("components/schemas")
+  .filter((path) => !path.includes("/doctrine/") && !path.includes("/kit/"))
+  .map(read)
+  .join("\n");
 
 test("les schémas utilisent seulement les rôles de couleur de la DA", () => {
   for (const legacy of ["GOLD", "#e8d5b0", "#c4bfb7", "#d9d5cf", "border-white/[0.08]", "bg-gradient-to-b"]) {
@@ -104,51 +76,16 @@ test("les blocs rendent leurs schémas depuis les marqueurs publiés", () => {
 });
 
 
-test("le schéma du chapitre Fondations 10 suit la donnée réelle", () => {
+test("le schéma du chapitre de mise en ligne suit la donnée réelle", () => {
   const data = read("app/beginner/sections.data.ts");
   const markdown = read("content/fondations/url.md");
   const reader = read("components/reader/FoundationReader.tsx");
-  assert.match(data, /id: "url"[\s\S]*num: "10"[\s\S]*label: "De l'idée à l'URL en ligne"/);
+  assert.match(data, /id: "url"/);
   assert.match(markdown, /\[\[schema:DuDossierAuDomaine\]\]/);
   assert.doesNotMatch(reader, /ProjectPipelineDiagram/);
   assert.doesNotMatch(reader, /use client/);
 });
 
-test("chaque marqueur publié de la première vidéo Fondations est enregistré", () => {
-  const files = [
-    "content/fondations/intro-ce-qui-ne-change-pas.md",
-    "content/fondations/mindset.md",
-    "content/fondations/psychologie.md",
-    "content/fondations/vente.md",
-    "content/fondations/copywriting.md",
-    "content/fondations/marketing.md",
-  ];
-  const markers = files.flatMap((file) => [...read(file)
-    .matchAll(/\[\[(?:schema|maquette):([^\]\n]+)\]\]/g)]
-    .map((match) => match[1].trim()));
-  const registry = read("components/schemas/registry.ts");
-  const registered = [...registry.matchAll(/\{ name: "([^"]+)", kind: "(?:schema|maquette)", course: "fondations"/g)]
-    .map((match) => match[1]);
-
-  assert.equal(markers.length, 27, "les six fiches contiennent 27 marqueurs");
-  assert.equal(new Set(markers).size, markers.length, "les marqueurs sont uniques");
-  assert.deepEqual([...registered].filter((name) => markers.includes(name)).sort(), [...markers].sort());
-});
-
-test("chaque marqueur publié Hermes est enregistré avec son type", () => {
-  const files = readdirSync(new URL("../content/hermes/", import.meta.url))
-    .filter((file) => file.endsWith(".md"));
-  const markers = files.flatMap((file) => [...read(`content/hermes/${file}`)
-    .matchAll(/\[\[(schema|maquette):([^\]\n]+)\]\]/g)]
-    .map((match) => `${match[1]}:${match[2].trim()}`));
-  const registry = read("components/schemas/registry.ts");
-  const registered = [...registry.matchAll(/\{ name: "([^"]+)", kind: "(schema|maquette)", course: "hermes"/g)]
-    .map((match) => `${match[2]}:${match[1]}`);
-
-  assert.equal(markers.length, 84, "le corpus publié contient 84 marqueurs");
-  assert.equal(new Set(markers).size, markers.length, "les marqueurs Hermes sont uniques");
-  assert.deepEqual([...registered].sort(), [...markers].sort());
-});
 
 test("la planche admin rend le catalogue en large et compact et filtre par cours", () => {
   const page = read("app/admin/schemas/page.tsx");

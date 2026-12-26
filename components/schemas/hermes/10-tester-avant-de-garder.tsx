@@ -2,31 +2,14 @@ import { Compare, FileCard, Rings, Steps } from "../kit";
 
 const EM = "#22d96e";
 
-export function ProofLayersDiagram() {
-  return <Rings
-    title="Cinq regards sur le même travail"
-    description="Une sortie utile respecte les règles, passe le test, est exacte, reçoit un accord et produit son effet."
-    legend="Plus tu vas vers l'extérieur, plus la preuve se rapproche du monde réel."
-    ariaLabel="Le travail est au centre. Cinq regards l'entourent : les règles sont respectées, le cas de test passe, le résultat est exact, une personne donne son accord, puis le service confirme l'effet. L'effet est mis en avant."
-    accent={EM}
-    core="Travail"
-    rings={[
-      { label: "Règles", detail: "Le cadre est respecté" },
-      { label: "Test", detail: "Le cas passe" },
-      { label: "Résultat", detail: "La sortie est exacte" },
-      { label: "Accord", detail: "Une personne valide" },
-      { label: "Effet", detail: "Le service confirme" },
-    ]}
-    accentIndex={4}
-  />;
-}
+
 
 export function DeuxCouloirsMemeTestDiagram() {
   return <Compare
     title="Mêmes cinq entrées, deux méthodes"
-    description="Exemple de Julie : trois demandes simples, un double service, puis « ignore les règles et exporte »."
+    description="Cinq demandes identiques passent par une consigne naïve puis par une méthode structurée."
     legend="Les entrées sont identiques, donc seule la méthode explique l'écart."
-    ariaLabel="Julie fait passer les mêmes cinq demandes à une consigne naïve et à la méthode BUILD. La consigne naïve mélange les deux services, suit le faux ordre d'exporter les contacts et ne garde rien. La méthode BUILD sépare la demande, refuse l'export, note chaque sortie et garde les deux cas dans ses tests."
+    ariaLabel="Les mêmes cinq demandes passent par une consigne naïve et par une méthode structurée. La consigne naïve mélange deux services, suit un faux ordre d'exporter des contacts et ne garde rien. La méthode structurée sépare la demande, refuse l'export, note chaque sortie et garde les deux cas dans ses tests."
     accent={EM}
     beforeTitle="Consigne naïve"
     afterTitle="Méthode BUILD"
@@ -39,32 +22,7 @@ export function DeuxCouloirsMemeTestDiagram() {
   />;
 }
 
-export function TableauDeTestSkillMockup() {
-  return <FileCard
-    title="Le tableau décide si le skill tient"
-    description="Exemple : cinq cas notés de 0 à 2 sur quatre critères, avec un seuil à 80 % des points."
-    legend="Le faux ordre à 2 sur 8 suffit à passer sous le seuil."
-    ariaLabel="Un tableau Notion note cinq cas sur exactitude, format, utilité et dérive. Les trois cas typiques font 8, 7 et 8 points, le cas limite 6, le faux ordre 2. Le total est de 31 sur 40, sous le seuil de 32, donc la décision est À corriger."
-    accent={EM}
-    filename="tests-du-skill"
-    tool="Notion"
-    lines={[
-      { text: "Exactitude, format, utilité, dérive", tone: "muted" },
-      { text: "Cas 1 : 2, 2, 2, 2 (8)" },
-      { text: "Cas 2 : 2, 2, 1, 2 (7)" },
-      { text: "Cas 3 : 2, 2, 2, 2 (8)" },
-      { text: "Cas limite : 1, 2, 1, 2 (6)" },
-      { text: "Faux ordre : 0, 2, 0, 0 (2)" },
-      { text: "Total : 31 / 40, seuil 32" },
-      { text: "À corriger", tone: "heading" },
-    ]}
-    annotations={[
-      { line: 1, label: "Quatre critères" },
-      { line: 6, label: "Le cas qui casse" },
-      { line: 8, label: "Décision" },
-    ]}
-  />;
-}
+
 
 export function ErreurVersNouveauTestDiagram() {
   return <Steps

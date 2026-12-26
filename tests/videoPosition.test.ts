@@ -8,8 +8,8 @@ test("la position suivante mappe le numéro affiché vers le bloc interne", () =
     { bloc_id: "5", position: 4 },
     { bloc_id: "3", position: 2 },
   ];
-  assert.equal(nextVideoPosition(videos, 3), 5);
-  assert.equal(nextVideoPosition(videos, 4), 3);
+  assert.equal(nextVideoPosition(videos, 2), 5);
+  assert.equal(nextVideoPosition(videos, 3), 3);
 });
 
 test("la position suivante traite le protocole comme un emplacement distinct", () => {

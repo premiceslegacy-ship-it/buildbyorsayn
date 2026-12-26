@@ -64,6 +64,62 @@
       "deliverables": []
     },
     {
+      "sectionId": "b2-s4",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b3-s1",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b3-s2",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b3-s3",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b4-s1",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b4-s1b",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b4-s2",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b4-s3",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
       "sectionId": "b5-s1",
       "muxAssetId": null,
       "playbackId": null,
@@ -86,27 +142,6 @@
     },
     {
       "sectionId": "b5-s4",
-      "muxAssetId": null,
-      "playbackId": null,
-      "durationSeconds": null,
-      "deliverables": []
-    },
-    {
-      "sectionId": "b3-s1",
-      "muxAssetId": null,
-      "playbackId": null,
-      "durationSeconds": null,
-      "deliverables": []
-    },
-    {
-      "sectionId": "b3-s2",
-      "muxAssetId": null,
-      "playbackId": null,
-      "durationSeconds": null,
-      "deliverables": []
-    },
-    {
-      "sectionId": "b3-s3",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,
@@ -148,28 +183,70 @@
       "deliverables": []
     },
     {
-      "sectionId": "b4-s1",
+      "sectionId": "b6-v1",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,
       "deliverables": []
     },
     {
-      "sectionId": "b4-s1b",
+      "sectionId": "b6-v2",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,
       "deliverables": []
     },
     {
-      "sectionId": "b4-s2",
+      "sectionId": "b6-v3",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,
       "deliverables": []
     },
     {
-      "sectionId": "b4-s3",
+      "sectionId": "b6-v4",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v5",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v6",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v7",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v8",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v9",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b6-v10",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,
@@ -198,6 +275,34 @@
     },
     {
       "sectionId": "b7-s4",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b7-s5",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b7-s6",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b7-s7",
+      "muxAssetId": null,
+      "playbackId": null,
+      "durationSeconds": null,
+      "deliverables": []
+    },
+    {
+      "sectionId": "b7-s8",
       "muxAssetId": null,
       "playbackId": null,
       "durationSeconds": null,

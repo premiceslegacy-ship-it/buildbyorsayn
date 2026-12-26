@@ -1,129 +1,48 @@
 ---
 id: b4-s1b
-titre: Le framework de décomposition des métiers
+titre: Démonte un métier comme avant l'IA
 ordre: 2
+resultat: La carte d'un métier, et la première pièce que tu peux confier
+duree: 1 h
 ---
 
-## « Faire un site » cache une table entière de métiers
+Avant l'IA, une agence avait des bureaux. Quelqu'un cherchait, quelqu'un écrivait, quelqu'un dessinait, quelqu'un codait, quelqu'un vérifiait. Chacun recevait quelque chose de l'autre et râlait quand ça arrivait mal fait.
 
-Tu as ton skill. Tu écris : « Fais-moi le site du client. » Derrière cette phrase, quelqu'un écrit les mots, quelqu'un organise le parcours, quelqu'un protège les données. Même si une seule personne fait tout, ces décisions restent différentes.
+Aujourd'hui on tape « fais-moi un site » et on espère que tout le bureau est dans la phrase.
 
-Sépare-les avant de les confier à une IA.
-
-## Tu vas transformer un grand résultat en tâches vérifiables
-
-Tu pars du résultat accepté. Tu descends vers les domaines (grands métiers), les compétences (ce qu'un métier sait décider), les tâches (ce qu'on peut confier), puis tu ajoutes les contrôles qui réunissent le tout.
-
-À la fin, tu auras une carte complète et une fiche de compétence clarifiée.
-
-## Pars du résultat, puis ouvre les couches
-
-« Un beau site » ne dit pas ce qui doit fonctionner. « Recevoir une demande de devis complète sans exposer de donnée » donne déjà une direction.
+Le travail est toujours là, lui. Les mêmes choix doivent être faits par quelqu'un. Si tu ne les nommes pas, ils sont faits au hasard. Alors avant d'écrire le moindre skill, je refais l'organigramme. Pas pour embaucher. Pour savoir ce qu'il y a à savoir.
 
 [[schema:ResultatVersCompetences]]
 
-Tu peux alors séparer le copy (les mots), le design, l'UX (l'ordre dans lequel la personne avance), le code, et la sécurité. Pour un autre projet, tu ajouterais la recherche ou la qualité.
+## Pars de la fin et recule
 
-Ces compétences ne demandent pas quatre personnes. Une même personne peut en porter plusieurs. Le découpage nomme les décisions, pas les effectifs.
+Écris le résultat accepté : « le client reçoit des demandes de devis complètes ». Puis demande : qu'est-ce qu'il a fallu décider pour en arriver là ?
 
-==Tu découpes le jugement nécessaire. Tu ne fabriques pas une équipe pour remplir le dessin.==
+- Quels mots mettre, et pour qui. C'est l'**écriture**.
+- Dans quel ordre poser les questions. C'est le **parcours**.
+- À quoi ça ressemble. C'est le **design**.
+- Où partent les réponses. C'est la **technique**.
+- Qui peut les lire. C'est la **sécurité**.
 
-## Un seul formulaire réunit quatre métiers
+Tu continues jusqu'à tomber sur des morceaux qu'une seule personne pourrait faire dans l'après-midi, et rendre. Là, tu t'arrêtes. Descendre jusqu'au clic ne sert à rien.
 
-Ouvre mentalement la page « Demande de devis » d'un site. Le formulaire semble simple. Pourtant, le titre « Décris ton besoin » et les libellés des champs viennent du copy (le métier qui écrit les textes). L'ordre des champs vient de l'UX. L'envoi vient du code. La protection des coordonnées vient de la sécurité.
+## Ensuite, va chercher ce que savent les meilleurs
 
-[[maquette:FormulaireQuatreMetiers]]
-
-Sur cet écran, les quatre métiers se rencontrent, comme dans tout résultat final.
-
-Le contrôle commun vérifie qu'une demande valide arrive une seule fois, qu'une demande incorrecte est refusée, et que les secrets (les clés d'accès) restent hors du navigateur.
-
-Pense à un restaurant. La salle, la cuisine et la caisse ont des métiers différents. Le client juge pourtant un seul repas.
-
-:::retiens
-Le contrôle commun vérifie la rencontre des compétences, pas seulement chaque morceau pris à part.
-:::
-
-## Donne une fiche courte à chaque compétence
-
-Chaque fiche tient dans un fichier et répond à six questions. Que reçoit-elle ? Que remet-elle ? Quelle source fait foi ? Quelle décision prend-elle ? Quelle erreur évite-t-elle ? Comment vérifie-t-on ?
-
-[[maquette:FicheCompetenceAnnotee]]
-
-Ajoute le propriétaire de la décision : la personne qui peut confirmer ou refuser le résultat.
-
-Compare deux fiches. « Design » reste trop large. « Organiser le formulaire mobile pour obtenir une demande complète » peut être remis, puis vérifié par un test sur téléphone.
-
-## Arrête de découper quand la tâche peut voyager
-
-Inutile de descendre jusqu'au clic. Arrête-toi quand une personne peut recevoir la tâche sans deviner son but.
-
-[[schema:QuandArreterDeDecouper]]
-
-La tâche a alors une entrée, une sortie, des sources, un responsable et un contrôle. Elle nomme aussi les dépendances, c'est-à-dire ce qui doit être prêt avant elle.
-
-Si l'entrée reste « tout le contexte », continue de découper. Si la sortie reste « quelque chose de propre », continue encore.
-
-==Une bonne tâche tient seule sans perdre le résultat qu'elle sert.==
-
-## Écris une règle seulement quand elle résiste aux cas
-
-Pour savoir comment bien faire un métier, commence par tes projets : tes erreurs, les résultats que tu peux montrer. Complète avec plusieurs sources sérieuses.
+Pour chaque morceau, je ramasse de la matière. D'abord mes propres projets, ce qui a marché et ce qui s'est mal passé. Ensuite la documentation officielle, les gens du métier qui montrent leur travail, des livres, des cours. Je veux plusieurs sources qui ne se copient pas entre elles.
 
 [[schema:PratiqueSourcesRegle]]
 
-Note la date, le contexte et les désaccords. Une même chose vue trois fois propose une règle. Un cas contraire permet de la tester.
+Et je leur pose toujours les mêmes questions. Qu'est-ce que tu regardes en premier ? À quoi tu vois que c'est raté ? Quand est-ce que tu fais l'inverse ? La dernière est la meilleure, parce qu'un débutant applique la règle et un pro sait quand la lâcher.
 
-Tu ne copies pas l'autorité d'une source. Tu extrais une idée, tu la confrontes à ton travail et tu l'écris avec tes mots.
+Quand deux sources ne sont pas d'accord, garde les deux et note dans quel cas chacune a raison. C'est souvent là que ton skill devient meilleur que ce qu'on trouve partout.
 
-## Prends Sofia, pâtissière à Angers
-
-:::exemple Sofia découpe la commande de gâteau
-En mars, Sofia veut « prendre les commandes en ligne ». Cette phrase mélange la fiche du gâteau, la date, les allergies, l'acompte et le planning du laboratoire.
-
-Elle écrit d'abord le résultat : une commande complète que l'équipe confirme sans rappeler trois fois.
-
-Le formulaire recueille les informations. Une règle de délai refuse certaines dates. Le paiement confirme l'acompte. Le carnet de commandes vérifie la place disponible.
-
-Sofia peut maintenant améliorer un maillon sans demander à l'IA de réinventer toute sa boutique.
+:::fais Démonte un métier
+1. Écris le résultat final accepté, en une phrase.
+2. Remonte : liste chaque décision qu'il a fallu prendre.
+3. Regroupe-les par métier, comme les bureaux d'une agence.
+4. Choisis le morceau que tu fais le mieux, ou celui qui rate le plus souvent.
+5. Trouve cinq sources dessus, dont une personne qui le fait pour de vrai.
+6. Écris-en les règles, avec une exception par règle. Si tu ne trouves aucune exception, tu n'as pas encore assez cherché.
 :::
 
-## À toi de jouer
-
-Compte quarante-cinq minutes aujourd'hui.
-
-1. Écris, en une phrase, le résultat complet que tu veux obtenir.
-2. Liste les domaines qui y prennent une décision.
-3. Descends jusqu'aux tâches qu'on peut confier à quelqu'un.
-4. Réécris la fiche la plus vague avec les six questions.
-
-À la fin, tu as une carte du métier et une tâche vraiment testable.
-
-## Version pour ton IA
-
-```text
-Décompose ce résultat en travail vérifiable.
-
-Pars du résultat accepté.
-Descends ensuite vers :
-1. les domaines ;
-2. les compétences ;
-3. les tâches ;
-4. les contrôles communs.
-
-Pour chaque élément, donne :
-- ce qu'il reçoit ;
-- ce qu'il remet ;
-- la source qui fait foi ;
-- la décision prise ;
-- le risque principal ;
-- le propriétaire ;
-- la vérification finale.
-
-Ne crée pas un agent par compétence.
-Signale les chevauchements et les données sensibles.
-```
-
-## La suite
-
-Tes compétences sont séparées, chacune avec sa fiche. Le prochain chapitre les range en dossiers et fait passer un fichier précis d'une compétence à la suivante.
+Refais ça pour trois morceaux du même métier, et tu as trois skills. Il faut maintenant qu'ils se parlent.

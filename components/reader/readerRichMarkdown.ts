@@ -1,4 +1,4 @@
-export type ReaderDirectiveKind = "avant-apres" | "exemple" | "retiens";
+export type ReaderDirectiveKind = "avant-apres" | "exemple" | "retiens" | "fais" | "skill";
 
 export type ReaderDirective = {
   kind: ReaderDirectiveKind;
@@ -23,7 +23,7 @@ export type BeforeAfterPair = {
   why: string;
 };
 
-const DIRECTIVE_OPEN = /^:::(retiens|avant-apres|exemple)(?:\s+(.+?))?\s*$/i;
+const DIRECTIVE_OPEN = /^:::(retiens|avant-apres|exemple|fais|skill)(?:\s+(.+?))?\s*$/i;
 
 export function parseDirectiveOpening(line: string): { kind: ReaderDirectiveKind; title?: string } | null {
   const match = line.trim().match(DIRECTIVE_OPEN);
@@ -57,6 +57,21 @@ export function parseReaderDirective(lines: readonly string[], startIndex: numbe
 
   return null;
 }
+export function parseFaisSteps(content: string): string[] {
+  const steps: string[] = [];
+  for (const line of content.replace(/\r\n?/g, "\n").split("\n")) {
+    const item = line.match(/^\s*\d+[.)]\s+(.+?)\s*$/);
+    if (item) {
+      steps.push(item[1]);
+      continue;
+    }
+    if (steps.length > 0 && /^\s{2,}\S/.test(line)) {
+      steps[steps.length - 1] += ` ${line.trim()}`;
+    }
+  }
+  return steps;
+}
+
 
 function normalizedContext(value: string): string {
   return value

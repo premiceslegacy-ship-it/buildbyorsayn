@@ -1,4 +1,6 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { SECTIONS } from "@/app/beginner/sections.data";
 import { createClient } from "@/lib/supabase/server";
 import { getBlocVideos } from "@/lib/blocData.server";
 import { NavBar } from "@/components/NavBar";
@@ -46,6 +48,8 @@ export default async function ProtocolePage({ searchParams }: { searchParams: Pr
     <NavBar
       activeLink="protocole"
       tier={userTier}
+      userId={user.id}
+      assistant={false}
       isAdmin={user.app_metadata?.role === "admin"}
       displayName={displayName}
       displayEmail={email}
@@ -57,11 +61,13 @@ export default async function ProtocolePage({ searchParams }: { searchParams: Pr
       backLabel="Protocole"
       backHref="/programme"
       initialMode={parseReaderMode(query.mode)}
+      tier={userTier}
+      userId={user.id}
       sections={[{
         id: "protocole-zero",
         number: "01",
         title: "Absorber, produire, distiller",
-        summary: "Tu vas apprendre une tâche assez précise pour être testée. Tu vas la mettre devant une vraie personne.",
+        afterContent: <Link href={`/beginner/${SECTIONS[0].id}?mode=text`} className="btn btn--p btn--xl">Continuer avec les Fondations</Link>,
         markdown,
         video: protocolVideoResult.state === "ready"
           ? <ProtocolVideo videos={protocolVideos} />

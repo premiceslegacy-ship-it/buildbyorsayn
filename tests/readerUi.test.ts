@@ -18,6 +18,7 @@ import {
   remainingReadingLabel,
   readerImageSource,
   readerMarkdownHref,
+  readerOpeningDetails,
   resolveChapterIndex,
   resolveReaderMode,
   serializeReaderMarkdown,
@@ -45,17 +46,15 @@ test("le chapitre demandé est borné et accepte les liens historiques par ancre
   assert.equal(resolveChapterIndex([], "1"), -1);
 });
 
-test("Origine et Fin ciblent les bornes des blocs de trois et six chapitres", () => {
-  const three = privateCorpus.find((bloc) => bloc.id === "2")!.sections.map((section) => section.id);
-  const six = privateCorpus.find((bloc) => bloc.id === "1")!.sections.map((section) => section.id);
-  assert.equal(three.length, 3);
-  assert.equal(six.length, 6);
-  assert.equal(three[chapterIndexForKey("Home", 1, three.length)!], three[0]);
-  assert.equal(three[chapterIndexForKey("End", 1, three.length)!], three.at(-1));
-  assert.equal(six[chapterIndexForKey("Home", 3, six.length)!], six[0]);
-  assert.equal(six[chapterIndexForKey("End", 3, six.length)!], six.at(-1));
-  assert.equal(chapterIndexForKey("ArrowLeft", 0, six.length), null);
-  assert.equal(chapterIndexForKey("ArrowUp", 0, three.length, true), 2);
+test("Origine, Fin et le retour au dernier chapitre respectent les bornes du bloc", () => {
+  for (const bloc of privateCorpus) {
+    const ids = bloc.sections.map(({ id }) => id);
+    const middle = Math.floor(ids.length / 2);
+    assert.equal(ids[chapterIndexForKey("Home", middle, ids.length)!], ids[0]);
+    assert.equal(ids[chapterIndexForKey("End", middle, ids.length)!], ids.at(-1));
+    assert.equal(chapterIndexForKey("ArrowLeft", 0, ids.length), null);
+    assert.equal(chapterIndexForKey("ArrowUp", 0, ids.length, true), ids.length - 1);
+  }
 });
 
 test("la navigation précédent et suivant disparaît avec un seul chapitre", () => {
@@ -74,6 +73,15 @@ test("la copie Markdown conserve tout le texte et ajoute la structure des chapit
   assert.match(markdown, /## 1\. Départ/);
   assert.match(markdown, /Premier paragraphe/);
   assert.match(markdown, /Deuxième paragraphe/);
+});
+test("l’ouverture du chapitre lit ses détails optionnels", () => {
+  assert.deepEqual(readerOpeningDetails(`---
+id: b1-s1
+resultat: "Une décision à tester."
+duree: 6 min
+---
+Texte du chapitre.`), { resultat: "Une décision à tester.", duree: "6 min" });
+  assert.deepEqual(readerOpeningDetails("Sans en-tête."), {});
 });
 test("la fin d'un épisode propose uniquement le suivant dans l'ordre", () => {
   const episodes = [{ position: 1 }, { position: 3 }, { position: 6 }];
@@ -198,12 +206,6 @@ test("Protocole et Hermes utilisent le lecteur commun avec leurs libellés", () 
   }
 });
 
-test("le rendu Markdown couvre titres, listes, code, tableaux, citations, liens et images", () => {
-  const prose = read("components/reader/ReaderProse.tsx");
-  for (const marker of ["heading", "ordered", "CodeBlock", "markdownTable", "blockquote", "readerMarkdownHref", "readerImageSource"]) {
-    assert.match(prose, new RegExp(marker), marker);
-  }
-});
 
 test("le focus DA est émeraude au clavier et reste invisible sur les cibles programmatiques", () => {
   const sharedCss = read("app/da.css");

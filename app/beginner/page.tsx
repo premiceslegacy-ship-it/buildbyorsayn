@@ -7,7 +7,7 @@ import { requirePageAccess } from "@/lib/auth/paidPageAccess.server";
 import { parseTextPositionKey } from "@/lib/lessons/textPosition";
 import { programmeForTier } from "@/lib/programme";
 import { createClient } from "@/lib/supabase/server";
-import { ANGLE_MORT, SECTIONS } from "./sections.data";
+import { ANGLE_MORT, SECTIONS, SOCLE_COUNT } from "./sections.data";
 import styles from "./beginner.module.css";
 
 export const dynamic = "force-dynamic";
@@ -32,8 +32,8 @@ export default async function BeginnerPage() {
   const completedIds = new Set(foundationRows.filter((row) => row.completed).map((row) => row.section_id));
   const currentId = foundationRows.find((row) => !row.completed)?.section_id;
   const foundationCards = (programmeForTier(identity.tier).find((section) => section.id === "commencer")?.cards ?? []);
-  const firstGroup = SECTIONS.slice(0, 5);
-  const secondGroup = SECTIONS.slice(5);
+  const firstGroup = SECTIONS.slice(0, SOCLE_COUNT);
+  const secondGroup = SECTIONS.slice(SOCLE_COUNT);
   const totalChapters = SECTIONS.length + 1;
   const chapterState = (id: string) => completedIds.has(id) ? "done" as const : currentId === id ? "current" as const : "todo" as const;
 

@@ -30,10 +30,9 @@ export function Funnel({ stages, leakIndex, leakLabel, tool, ...frame }: FunnelP
   >
     <div className={styles.funnel}>
       {stages.map((stage, index) => {
-        const width = 46 + (stage.value / maximum) * 54;
+        const width = 65 + (stage.value / maximum) * 35;
         const rowStyle = {
           "--kit-funnel-width": `${width}%`,
-          "--kit-funnel-compact-width": `${72 + width * .28}%`,
         } as React.CSSProperties;
         return <Fragment key={`${stage.label}-${stage.value}`}>
           <div className={styles.funnelRow} style={rowStyle}>

@@ -3,24 +3,7 @@ import type { HandcraftedVisual } from "./types";
 
 const EM = "#22d96e";
 
-export function CodeTropTotDiagram() {
-  return <Curves
-    title="Plus tard, plus cher"
-    description="Exemple illustratif : ce que coûte une même question oubliée, selon le moment où tu la découvres."
-    legend="Une inconnue écrite se résout, une inconnue cachée finit dans le produit."
-    ariaLabel="Deux courbes illustratives sur quatre moments, du brief à la mise en ligne. Quand l'inconnue est cachée, le coût de correction grimpe à chaque étape. Quand elle est écrite dans le brief, il reste presque plat."
-    accent={EM}
-    labels={["Brief", "Maquette", "Code", "En ligne"]}
-    series={[
-      { name: "Inconnue cachée", values: [1, 2, 4, 7] },
-      { name: "Inconnue écrite", values: [1, 1.2, 1.3, 1.4], accent: true },
-    ]}
-    annotations={[
-      { series: 0, point: 2, label: "Formulaire à refaire" },
-      { series: 1, point: 1, label: "Réglée dans le brief" },
-    ]}
-  />;
-}
+
 
 export function BriefQuatreReponsesDiagram() {
   return <Steps
@@ -39,25 +22,7 @@ export function BriefQuatreReponsesDiagram() {
   />;
 }
 
-export function RouteDuSiteDiagram() {
-  return <Workflow
-    title="La route complète du site"
-    description="Six étapes dans l'ordre : chacune livre à la suivante une décision écrite."
-    legend="Le code arrive à l'avant-dernière étape, quand les choix chers sont faits."
-    ariaLabel="La route d'un site en six étapes : cadrer le besoin, choisir le message à partir du brief, dessiner la page à partir du titre, fixer le style sur la maquette, préparer la technique selon la direction, puis vérifier selon le plan. La technique est mise en avant."
-    accent={EM}
-    actors={[]}
-    accentIndex={4}
-    steps={[
-      { actor: 0, label: "Cadrer le besoin" },
-      { actor: 0, label: "Choisir le message", transfer: "brief" },
-      { actor: 0, label: "Dessiner la page", transfer: "titre" },
-      { actor: 0, label: "Fixer le style", transfer: "maquette" },
-      { actor: 0, label: "Préparer la technique", transfer: "direction" },
-      { actor: 0, label: "Vérifier", transfer: "plan" },
-    ]}
-  />;
-}
+
 
 export function PageRenovationAnnoteeDiagram() {
   return <WebPage
@@ -85,29 +50,9 @@ export function PageRenovationAnnoteeDiagram() {
   />;
 }
 
-export function FeuVertAvantCodeDiagram() {
-  return <Ladder
-    title="Quatre voyants avant le code"
-    description="Le code démarre quand ces quatre décisions sont assez claires pour construire."
-    legend="Un voyant rouge ne bloque pas tout : va chercher la réponse, puis reviens."
-    ariaLabel="Quatre voyants à allumer avant de coder : un public précis, une action principale nette, une preuve qui existe, des données demandées pour une raison. Le dernier voyant, les données, donne le feu vert."
-    accent={EM}
-    lowLabel="Idée"
-    highLabel="Feu vert"
-    accentIndex={3}
-    rungs={[
-      { label: "Public", detail: "Une personne précise" },
-      { label: "Action", detail: "Un geste principal net" },
-      { label: "Preuve", detail: "Elle existe déjà" },
-      { label: "Données", detail: "Chaque champ a une raison" },
-    ]}
-  />;
-}
+
 
 export const b3_s1_VISUALS = [
-  { name: "CodeTropTot", kind: "schema", chapter: "b3-s1", component: CodeTropTotDiagram },
   { name: "BriefQuatreReponses", kind: "schema", chapter: "b3-s1", component: BriefQuatreReponsesDiagram },
-  { name: "RouteDuSite", kind: "schema", chapter: "b3-s1", component: RouteDuSiteDiagram },
   { name: "PageRenovationAnnotee", kind: "maquette", chapter: "b3-s1", component: PageRenovationAnnoteeDiagram },
-  { name: "FeuVertAvantCode", kind: "schema", chapter: "b3-s1", component: FeuVertAvantCodeDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

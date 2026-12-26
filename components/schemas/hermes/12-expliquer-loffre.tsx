@@ -2,22 +2,7 @@ import { Compare, Steps, WebPageCompare } from "../kit";
 
 const EM = "#22d96e";
 
-export function SceneTravailPreuveChoixDiagram() {
-  return <Steps
-    title="Une offre montre le travail"
-    description="Exemple : une offre de suivi de devis, dans l'ordre où le client la lit."
-    legend="Le client voit d'abord son mardi, puis ce que tu prépares, puis la preuve."
-    ariaLabel="Quatre étapes dans l'ordre de lecture du client : sa journée avec un devis oublié, le travail préparé, la preuve de deux dossiers comparables, puis son choix de valider le prix et l'envoi."
-    accent={EM}
-    items={[
-      { label: "Sa journée", detail: "Le devis resté dans sa boîte mail" },
-      { label: "Travail préparé", detail: "Une relance prête à relire" },
-      { label: "Preuve", detail: "Deux dossiers comparables" },
-      { label: "Son choix", detail: "Il valide le prix et l'envoi" },
-    ]}
-    accentIndex={3}
-  />;
-}
+
 
 export function OffreCRMAvantApresMockup() {
   return <WebPageCompare

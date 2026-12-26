@@ -1,98 +1,39 @@
 ---
 id: build-coffre-message-decision-preuve
-titre: Explique ce que tu fais sans vendre de magie
+titre: Vends le lundi matin, pas l'agent
 ordre: 11
+resultat: Une phrase d'offre qu'un gérant peut répéter à son associé
+duree: 30 min
 ---
 
-## « Un agent IA pour ton entreprise » ne dit rien
+« Je déploie des agents IA autonomes pour les PME. »
 
-Ton savoir-faire est rangé. Reste à l'expliquer à quelqu'un qui n'a jamais ouvert ton dossier. Prends Nadia, gérante d'un cabinet de kinés. Elle lit ta page, se demande ce qui change lundi à 8 h, et referme l'onglet.
+La gérante d'un cabinet de kinés lit ça. Elle comprend « compliqué », « cher » et « ça va remplacer Sandrine à l'accueil ». Elle referme.
 
-Elle ne veut pas acheter un mot à la mode. Elle veut savoir ce qu'elle reçoit, ce qu'elle doit encore faire et comment elle vérifie le résultat. Alors montre trois choses : la scène, le travail préparé, l'endroit où elle décide.
+« Chaque matin à 8 h, les demandes de la nuit sont triées et les réponses sont prêtes. Sandrine relit et envoie. » Elle voit Sandrine, soulagée, avec son café.
 
-## Tu vas écrire une offre qu'on peut comprendre et contrôler
-
-À la fin, tu auras trois phrases d'offre prêtes à tester. Chacune relie une situation réelle, un résultat qu'on peut ouvrir, une preuve et une limite.
-
-[[schema:SceneTravailPreuveChoix]]
-
-## Pars de la journée de la personne
-
-Ne dis pas « automatisation intelligente du support ». Dis : « Chaque matin à 8 h, tes demandes sont classées et une réponse avec sa source t'attend. Tu choisis ce qui part. » La personne voit son matin, son écran et son geste.
-
-Détail utile : une bonne phrase d'offre contient un moment (« chaque matin »), un objet (« une réponse sourcée ») et un verbe pour la personne (« tu choisis »). L'objet est souvent une fiche dans ton CRM, le carnet où chaque prospect a sa page (Notion en fait très bien l'office).
-
-:::avant-apres
-Avant : « Agent IA de qualification commerciale. »
-Après : « Chaque nouveau prospect reçoit une fiche claire. Tu vois son besoin, les pièces manquantes et la prochaine question. »
-Pourquoi : l'après montre la fiche qu'on ouvre, sans promettre une vente.
-:::
+Même agent. Même travail. Tu as juste raconté le bon côté.
 
 [[maquette:OffreCRMAvantApres]]
 
-## Dis ce qui reste humain
+## Un moment, un objet, un geste
 
-Une limite dite clairement rassure. Elle montre que tu connais le métier.
+Une bonne phrase contient trois choses. **Quand** ça arrive : « chaque matin à 8 h ». **Ce qu'on trouve** : « les réponses prêtes ». **Ce que la personne fait** : « Sandrine relit et envoie ».
 
-:::avant-apres
-Avant : « Ton support tourne tout seul. »
-Après : « Le bot prépare les réponses courantes. Ton équipe reprend les remboursements, les litiges et les cas nouveaux. »
-Pourquoi : l'après nomme les trois moments où une personne décide.
-:::
+La troisième rassure le plus. Tout le monde a peur d'une machine qui parle aux clients à sa place. Dis clairement qui garde la main, et tu enlèves la plus grosse objection avant qu'elle arrive.
 
-:::avant-apres
-Avant : « Tes campagnes sont gérées automatiquement. »
-Après : « Chaque lundi, tu reçois les écarts de la semaine, trois pistes créatives et un budget proposé. Tu valides tout changement. »
-Pourquoi : l'après montre le rapport reçu et le moment où tu donnes ton accord.
-:::
+## Montre le même niveau que ta promesse
 
-==Une bonne offre montre le travail. Elle ne demande pas de croire à la magie.==
-
-## Apporte une preuve adaptée à la promesse
-
-Tu promets un dossier plus complet ? Montre deux dossiers comparables, un d'avant et un d'après. Tu promets moins de retours ? Compte les corrections sur une période fixe, par exemple quatre semaines.
-
-Une démonstration prouve que l'outil sait faire le geste. Elle ne prouve pas encore l'effet chez ce client. Dis-le tel quel.
+Tu promets des dossiers complets ? Montre un dossier avant et un dossier après. Tu promets moins d'erreurs ? Il te faut un vrai comptage, sur une durée. Une démo prouve que ça fonctionne chez toi. Elle ne dit pas encore ce que ça donnera chez elle, et tu peux le lui dire tel quel : « on regarde ensemble pendant deux semaines ».
 
 [[schema:PreuveAuMemeNiveau]]
 
-:::exemple Thomas vend un suivi de devis
-Thomas accompagne des artisans. Son ancienne page promettait « une entreprise augmentée par l'IA ».
-
-Aujourd'hui il montre un tableau de cinq colonnes : devis, prochaine date, message proposé, responsable, statut. Chaque devis a sa ligne.
-
-Le client comprend ce qu'il reçoit. Il voit aussi que le prix et l'envoi restent validés par son équipe.
+:::fais Ta phrase
+1. Écris le moment pénible, avec l'heure et le prénom de la personne.
+2. Écris ce qu'elle trouvera à la place.
+3. Ajoute le geste qu'elle garde.
+4. Enlève « agent », « IA » et « automatiser ». La phrase doit tenir sans.
+5. Dis-la à quelqu'un et fais-la répéter le lendemain. Si l'essentiel est resté, mets-la en haut de ton offre.
 :::
 
-## À toi de jouer
-
-Compte trente minutes.
-
-1. Écris la scène qui précède ton service (par exemple : « mardi, 18 h, le devis attend dans la boîte mail »).
-2. Montre le dossier ou l'écran que la personne reçoit après.
-3. Nomme ce qu'elle valide encore.
-4. Choisis une preuve que tu peux fournir cette semaine.
-
-À la fin, tu as une phrase d'offre que quelqu'un peut reformuler avec ses mots.
-
-## Version pour ton IA
-
-```text
-Voici mon service : [description].
-Voici la personne visée : [métier].
-
-Écris trois versions simples de l'offre.
-Chaque version contient :
-1. une scène de travail reconnue ;
-2. ce qui est préparé ;
-3. ce que la personne valide ;
-4. une preuve que je peux montrer ;
-5. une limite honnête.
-
-Interdis les mots autonome, révolutionnaire et magique.
-N'invente aucun résultat client.
-```
-
-## La suite
-
-Ta page explique l'offre. Quand un prospect répond, il faut poser les quelques questions qui changent le dossier, puis lui livrer une première valeur.
+Quelqu'un te répond « ça m'intéresse, on fait comment ? ». Ne sors pas un questionnaire de quarante questions.

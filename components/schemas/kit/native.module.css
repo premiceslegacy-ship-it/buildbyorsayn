@@ -22,6 +22,9 @@
   font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
   box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .55);
 }
+.grid > [data-accent] .stage {
+  box-shadow: 0 0 0 2px #73f5ab, 0 8px 32px -6px rgba(34, 217, 110, .42);
+}
 .stage h5, .stage p, .stage ul, .stage small { margin: 0; padding: 0; }
 .stage ul { list-style: none; }
 .stage img { display: block; width: 100%; height: 100%; object-fit: cover; }

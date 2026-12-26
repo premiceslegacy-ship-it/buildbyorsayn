@@ -2,22 +2,7 @@ import { Compare, Fork, Ladder, Steps } from "../kit";
 
 const EM = "#22d96e";
 
-export function TransmissionDiagram() {
-  return <Steps
-    title="Le savoir-faire voyage"
-    description="Exemple : une relance qui marche après une visite devient une méthode pour le client suivant."
-    legend="Le dossier du client reste chez lui, seule la méthode repart."
-    ariaLabel="Quatre étapes : le cas réel, une mission terminée ; ce qui a marché, le choix utile ; la méthode, écrite sans données ; le prochain projet, où la méthode revient. La méthode est mise en avant."
-    accent={EM}
-    items={[
-      { label: "Cas réel", detail: "Une mission terminée" },
-      { label: "Ce qui a marché", detail: "Le choix qui a aidé" },
-      { label: "Méthode", detail: "Écrite sans données client" },
-      { label: "Prochain projet", detail: "La méthode revient" },
-    ]}
-    accentIndex={2}
-  />;
-}
+
 
 export function ValiseClientBoiteMethodeDiagram() {
   return <Compare
@@ -56,18 +41,4 @@ export function CinqTiroirsDuSavoirDiagram() {
   />;
 }
 
-export function CarteConditionDeRetraitDiagram() {
-  return <Fork
-    title="Une méthode sait quand s'arrêter"
-    description="Exemple : la relance après visite ne s'applique pas à un litige, qui part au responsable."
-    legend="Écris « arrête-toi ici » aussi souvent que « fais ceci »."
-    ariaLabel="Une méthode est proposée, avec trois mentions : elle marche quand les sources sont présentes ; elle ne marche pas dans un litige, qui part au responsable ; elle est revue à une date de contrôle. Le cas où elle ne marche pas est écarté."
-    accent={EM}
-    situation="Cette méthode est proposée"
-    outcomes={[
-      { label: "Marche quand", condition: "Les sources sont présentes", recommended: true },
-      { label: "Ne marche pas quand", condition: "Litige : le responsable reprend", rejected: true },
-      { label: "Revue", condition: "Une date de contrôle écrite" },
-    ]}
-  />;
-}
+

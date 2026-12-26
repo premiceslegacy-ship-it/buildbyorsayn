@@ -13,16 +13,6 @@ type DownloadState = { slug: string; status: "loading" | "error" | "done" } | nu
 
 const STORAGE_KEY = "build-skill-downloads";
 
-const PRESENTATION: Record<string, { prompt: string; adapt: string }> = {
-  "product-film-factory": { prompt: "Utilise le skill Product Film Factory. Fais un film produit de 30 secondes pour mon produit. Montre-moi le plan avant de coder.", adapt: "Donne-lui ton logo, tes couleurs et une phrase sur ton produit." },
-  "oracle-by-orsayn": { prompt: "Utilise le skill ORACLE by Orsayn. Je veux construire mon produit. Pose-moi tes questions une par une avant d’écrire du code.", adapt: "Donne-lui ta stack et les personnes qui utiliseront le produit." },
-  "oracle-site-web": { prompt: "Utilise le skill ORACLE Site Web. Cadre ma page de vente à partir de mon offre, de mon audience et de mes preuves.", adapt: "Ajoute ton prix, tes vraies preuves et les éléments de ta marque." },
-  "apple-design-skills": { prompt: "Utilise les Apple Design Skills. Audite cet écran et corrige les espaces, le texte, les composants et leurs états.", adapt: "Donne tes couleurs et tes polices, ou demande de garder ton style." },
-  "premium-orsayn-design": { prompt: "Utilise le skill Premium Orsayn Design. Analyse mes références, puis propose une direction adaptée à mon projet.", adapt: "Précise ton audience et les choix visuels que tu refuses." },
-  "backend-orsayn": { prompt: "Utilise le skill Backend Orsayn. Audite la connexion, les droits d’accès et les clés secrètes de mon backend.", adapt: "Précise ta base de données et ton hébergeur." },
-  "deep-research-vertical": { prompt: "Utilise le skill Deep Research Verticale. Analyse ma niche, ses problèmes, ses concurrents et une première offre à tester.", adapt: "Donne ta niche, ton pays et ce que tu sais déjà faire." },
-  "offer-systems": { prompt: "Utilise le skill Offres Irrésistibles. Construis mon offre à partir de ma cible, de ce que je vends, de mes preuves et de ma capacité, puis audite-la avant que je la montre.", adapt: "Donne ta cible, ton prix, tes preuves et ce que tu peux réellement livrer." },
-};
 
 function validPublication(value: unknown): value is Publication {
   if (!value || typeof value !== "object") return false;
@@ -64,17 +54,6 @@ export function SkillsCatalogClient({ skills, categoryLabels, tier, beginnerHref
     return () => controller.abort();
   }, []);
 
-  async function copyPrompt(prompt: string, button: HTMLButtonElement) {
-    try {
-      await navigator.clipboard.writeText(prompt);
-      button.textContent = "Copié";
-      void playAppSound("confirm");
-      window.setTimeout(() => { button.textContent = "Copier"; }, 1_400);
-    } catch {
-      button.textContent = "Réessayer";
-      void playAppSound("error");
-    }
-  }
 
   async function downloadSkill(skill: SkillCatalogItem) {
     setDownload({ slug: skill.slug, status: "loading" });
@@ -106,7 +85,6 @@ export function SkillsCatalogClient({ skills, categoryLabels, tier, beginnerHref
       </div>
       <ul className="ui3-skill-grid">
         {skills.map((skill, index) => {
-          const presentation = PRESENTATION[skill.slug];
           const canDownload = canDownloadSkill(tier, skill.access);
           const artifact = publication?.artifacts.find((item) => item.fileName === skill.fileName);
           const hasUpdate = Boolean(artifact && records[skill.slug] && artifact.sha256 !== records[skill.slug].sha256);
@@ -117,9 +95,6 @@ export function SkillsCatalogClient({ skills, categoryLabels, tier, beginnerHref
             <div className="ui3-skill-body">
               <h3>{skill.title}</h3>
               <p>{skill.description}</p>
-              <span className="ui3-skill-label">Dis à ton IA</span>
-              <div className="ui3-prompt"><p>{presentation?.prompt ?? `Utilise le skill ${skill.title} pour m’aider sur mon projet.`}</p><button type="button" onClick={(event) => void copyPrompt(presentation?.prompt ?? `Utilise le skill ${skill.title}.`, event.currentTarget)}>Copier</button></div>
-              <p className="ui3-skill-adapt"><strong>Adapte-le à toi.</strong> {presentation?.adapt ?? "Ajoute ton contexte, tes contraintes et tes références."}</p>
               <div className="ui3-skill-action">
                 {canDownload ? <button className="btn btn--p" type="button" disabled={state === "loading"} onClick={() => void downloadSkill(skill)}>{state === "loading" ? "Téléchargement" : state === "done" ? "Téléchargé" : hasUpdate ? "Mettre à jour" : "Télécharger"}</button> : lockedHref ? <a className="btn btn--g" href={lockedHref}>{lockedSkillCta(tier, skill.access)}</a> : <p className="ui3-skill-status" data-error="true">Paiement momentanément indisponible.</p>}
                 {hasUpdate ? <p className="ui3-skill-status">Une nouvelle version est prête. Compare-la à ta copie locale avant de remplacer tes adaptations.</p> : null}

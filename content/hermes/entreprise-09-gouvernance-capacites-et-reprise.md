@@ -1,95 +1,60 @@
 ---
 id: build-agentique-entreprise-09
-titre: Planifie sans perdre le contrôle
+titre: Laisse-le travailler pendant que tu dors
 ordre: 20
+resultat: Une tâche planifiée qui livre, se tait quand il faut et s'arrête quand ça casse
+duree: 1 h
 ---
 
-## Une tâche automatique se réveille sans toi
+On y est. Lundi, 7 h, un message t'attend : ce qui a bougé cette semaine, trois idées avec leurs sources, une question. Tu n'as rien lancé.
 
-Ton premier palier tient. Reste à le faire tourner tout seul, à heure fixe. Une tâche planifiée, c'est un travail que ton agent lance sans que tu le demandes : lundi, 7 h, elle démarre, que tu sois devant ton écran ou non. Peut-être qu'une clé d'accès a changé, qu'une source a disparu, ou que personne ne lira le résultat.
-
-C'est pour ça que tu ne planifies jamais un travail que tu n'as pas déjà réussi à la main.
-
-## Tu vas programmer une tâche que tu peux arrêter et reprendre
-
-À la fin, tu sauras attacher un skill à une tâche, choisir où elle livre, relire son historique et gérer une coupure.
+C'est une tâche planifiée. Tu lui donnes une heure, un travail et un endroit où livrer.
 
 [[maquette:CalendrierTachePlanifiee]]
 
-## Lance d'abord le travail à la main
+## D'abord à la main
 
-Exécute la mission sur un vrai cas autorisé. Regarde quels outils elle appelle, ce qu'elle coûte et ce qu'elle rend. Puis retire-lui une pièce, par exemple une source, pour voir comment elle réagit.
+Ne planifie jamais quelque chose que tu n'as pas réussi à lancer toi-même, plusieurs fois. À 7 h, tu ne seras pas là pour lui expliquer.
 
-Quand le travail tient, crée la tâche avec `hermes cron create`, puis relis-la avec `hermes cron list`. Cron, c'est le réveil de ta passerelle (le service qui reste allumé en arrière-plan pour ton agent) : tant qu'elle tourne, tu lui donnes un horaire, par exemple « chaque lundi à 7 h », et il lance la tâche à ce moment-là. Une tâche peut tourner une fois ou se répéter. Elle peut recevoir un ou plusieurs skills et livrer sa sortie dans un fichier ou dans une messagerie que tu as configurée.
+Et une tâche planifiée démarre **toute neuve**. Elle ne se souvient pas de votre conversation d'hier. Tout ce qu'il lui faut doit être écrit dans la tâche, dans un skill ou dans un dossier qu'elle peut ouvrir.
 
-[[schema:ManuelPuisPlanifie]]
+Demande-lui simplement : « Tous les lundis à 7 h, prépare ma veille avec le skill *veille* et envoie-la-moi ici. » Il te montre ce qu'il va créer et tu acceptes. Tu peux aussi passer par le terminal :
 
-## Donne-lui une heure, un modèle et une destination
+```bash
+hermes cron create "0 7 * * 1" "Prépare ma veille de la semaine" --skill veille
+hermes cron list
+hermes cron run <tâche>
+hermes cron history <tâche>
+```
 
-Une tâche planifiée démarre dans une session neuve. Elle ne se souvient pas de ta conversation d'hier : elle doit retrouver seule ses sources et ses règles. Ton `AGENTS.md` n'est lu que si tu donnes le dossier du projet avec `--workdir`.
-
-Le modèle d'IA utilisé suit cet ordre : celui choisi pour la tâche, sinon le réglage commun des tâches planifiées, sinon ton modèle principal. Écris le modèle attendu dans la fiche pour ne pas avoir de surprise.
+`run` la lance tout de suite, pour de vrai, livraison comprise. `history` te montre les passages précédents.
 
 [[maquette:TerminalCronEtHistorique]]
 
-==Une tâche récurrente doit savoir où livrer, quand s'arrêter et qui regarde.==
+## Ce qui rend une tâche supportable
 
-## Construis une veille marketing qui attend avant de publier
-
-Chaque matin, l'agent rassemble les nouvelles sources, retire les doublons et prépare trois idées de post. Il dépose le rapport dans Telegram ou dans un fichier.
-
-Il ne publie rien. Tu choisis l'idée, tu corriges le texte et tu cliques toi-même sur Publier.
+- **Elle sait se taire.** Rien de nouveau cette semaine ? « Rien de nouveau. » Une ligne. Si elle invente trois idées pour te faire plaisir, tu arrêteras de la lire.
+- **Elle prépare, tu publies.** À 7 h du matin, personne ne relit. Rien ne part vers l'extérieur.
+- **Elle a quelqu'un.** Si personne n'a ouvert le rapport depuis un mois, supprime la tâche.
+- **Elle se plaint quand ça rate.** Une source a disparu, une clé a expiré : tu veux le savoir le jour même.
 
 [[schema:VeillePlanifieeAvecFrein]]
 
-## Prépare la coupure avant qu'elle arrive
+## Le frein
 
-La pause globale empêche les nouveaux départs. Une tâche déjà lancée peut aller au bout. Regarde donc les exécutions en cours et les livraisons en attente.
+`hermes pause` empêche tout nouveau départ. Ce qui tourne déjà va au bout. Si une tâche précise déraille, `hermes cron cancel` arrête son passage en cours.
 
-Si tu ne sais pas si un envoi est parti, relis le service concerné avant de réessayer. Note le numéro de l'exécution, son état final et la prochaine action.
+Après une coupure, ne relance pas les yeux fermés. Regarde ce qui est parti, puis reprends à partir de là.
 
-[[schema:PauseNarretePasLeTrain]]
-
-:::exemple Lina reçoit son rapport sans publication
-Lina crée du contenu pour un cabinet de recrutement. À 7 h, la tâche rassemble les nouvelles sources et prépare trois angles.
-
-Le rapport arrive dans Telegram. Lina choisit un angle, vérifie les liens, puis publie elle-même depuis son outil de réseaux sociaux.
-
-Un matin, aucune source récente n'existe. La tâche écrit « rien de nouveau » et s'arrête.
+:::fais Ta première nuit
+1. Choisis un travail en lecture seule que tu as déjà réussi trois fois à la main.
+2. Demande-lui de le planifier, avec l'heure, le skill et l'endroit où livrer.
+3. Lance-le une fois avec `hermes cron run` et lis le résultat.
+4. Enlève-lui une source, exprès, et relance. Il doit te le dire.
+5. Teste `hermes pause`, puis `hermes resume`.
+6. Va dormir. Demain matin, si le message est utile et que tu n'as rien eu à réparer, tu as une équipe.
 :::
 
-## À toi de jouer
+Regarde d'où tu viens. Au premier chapitre, tu regardais quelqu'un travailler, avec un carnet. Aujourd'hui, une partie de ce travail se fait sans toi, avec ta méthode, et tu sais l'arrêter, la corriger et la vendre.
 
-Compte une heure, une fois ton essai manuel réussi.
-
-1. Choisis une tâche en lecture seule.
-2. Attache le skill déjà testé et une destination de test.
-3. Lance-la une fois à la main avec `hermes cron run` suivi du nom de la tâche.
-4. Relis l'historique, puis teste la pause et la reprise.
-
-À la fin, tu as une tâche planifiée qui prépare sans publier.
-
-## Version pour ton IA
-
-```text
-Je veux planifier cette tâche : [description].
-
-Vérifie d'abord qu'elle a réussi manuellement.
-Prépare une fiche avec :
-1. l'horaire ;
-2. le skill attaché ;
-3. les sources ;
-4. le modèle attendu ;
-5. les outils actifs ;
-6. la destination de test ;
-7. les raisons d'arrêt ;
-8. la personne qui lit le résultat.
-
-Commence en lecture seule.
-Ne publie, n'envoie et ne dépense rien.
-Si un ancien effet est incertain, demande une relecture avant de recommencer.
-```
-
-## La suite
-
-Tu es parti d'un terminal vide. Tu as maintenant un workflow de métier qui reçoit, prépare, attend ton accord, livre, et que quelqu'un d'autre peut reprendre.
+Les outils changeront. Recommence le tour avec les nouveaux : une personne, un travail qui coince, une petite version, une vérification, ce que tu en gardes. Le reste, tu l'as déjà.

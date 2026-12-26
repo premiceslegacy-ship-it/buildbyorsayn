@@ -22,5 +22,5 @@ export default async function BlocReaderPage({ params, searchParams }: { params:
   if (!result) redirect(`/login?next=${encodeURIComponent(`/blocs/${id}/lire`)}`);
   if (!result.bloc) notFound();
   if (result.bloc.sections.length === 0) redirect(`/blocs/${id}`);
-  return <ReaderClient bloc={result.bloc} tier={result.tier} identity={result.identity} initialChapter={query.chapter} />;
+  return <ReaderClient bloc={result.bloc} tier={result.tier} userId={result.userId} identity={result.identity} initialChapter={query.chapter} />;
 }

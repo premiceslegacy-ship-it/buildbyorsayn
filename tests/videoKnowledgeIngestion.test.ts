@@ -21,12 +21,12 @@ test("a published transcript becomes timestamped bloc knowledge with full-tier m
   const documents = collectVideoTranscriptDocuments([row]);
   assert.equal(documents.length, 2);
   assert.deepEqual(documents.map((document) => document.sourceId), [
-    "video:bloc-2:video-1:chapter-1",
-    "video:bloc-2:video-1:chapter-2",
+    "video:bloc-4:video-1:chapter-1",
+    "video:bloc-4:video-1:chapter-2",
   ]);
   assert.equal(documents[0].tier, "full");
   assert.match(documents[1].content, /\[1:00\]/);
-  assert.equal(documents[1].metadata?.blocNumero, 2);
+  assert.equal(documents[1].metadata?.blocNumero, 4);
   assert.equal(documents[1].metadata?.chapterIndex, 2);
   assert.equal(documents[1].metadata?.startSeconds, 60);
   assert.equal(documents[1].metadata?.endSeconds, 240);

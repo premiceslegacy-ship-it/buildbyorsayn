@@ -30,6 +30,10 @@ export default function CookiesPage() {
               <td>Leur nom commence par <strong>sb-</strong>. Ils gardent ta session ouverte et prouvent à nos serveurs que c&apos;est bien toi. Ils sont déposés quand tu te connectes et retirés quand tu te déconnectes. Durée maximale : 400 jours.</td>
             </tr>
             <tr>
+              <th scope="row">Clé de l&apos;assistant</th>
+              <td>Quand tu relies OpenRouter ou une clé API personnelle, BUILD garde la clé chiffrée dans <strong>build_assistant_key</strong>. Ce cookie sert seulement aux requêtes de l&apos;assistant, n&apos;est pas lisible par les scripts de la page et reste lié à ton compte. Il expire après 30 jours. Tu peux le supprimer avec le bouton « Oublier ma clé ». La connexion OpenRouter utilise aussi <strong>build_assistant_oauth</strong>, un cookie temporaire de vérification qui expire au bout de 10 minutes et est supprimé après le retour. Aucun de ces cookies ne mesure tes visites.</td>
+            </tr>
+            <tr>
               <th scope="row">Liste de skills téléchargés</th>
               <td>Enregistrée dans le stockage local de ton navigateur sous le nom <strong>build-skill-downloads</strong>. Elle sert à te montrer les skills que tu as déjà téléchargés sur cet appareil. Elle reste sur ton appareil et ne nous est jamais envoyée.</td>
             </tr>

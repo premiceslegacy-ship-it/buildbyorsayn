@@ -8,13 +8,17 @@ import { buildSearchCatalog, searchCatalog } from "../lib/search/catalog";
 
 const EXPECTED_SECTION_IDS = [
   "b1-s0", "b1-s1", "b1-s2", "b1-s3", "b1-s4b", "b1-s4",
-  "b2-s1", "b2-s2", "b2-s3",
   "b5-s1", "b5-s2", "b5-s3", "b5-s4",
   "b3-s1", "b3-s2", "b3-s3",
-  "b4-s1", "b4-s1b", "b4-s2", "b4-s3",
+  "b2-s1", "b2-s2", "b2-s3", "b2-s4",
   "b6-s1", "b6-s2", "b6-s3", "b6-s4", "b6-s5",
-  "b7-s1", "b7-s2", "b7-s3", "b7-s4",
+  "b6-v1", "b6-v2", "b6-v3", "b6-v4", "b6-v5", "b6-v6", "b6-v7", "b6-v8", "b6-v9", "b6-v10",
+  "b4-s1", "b4-s1b", "b4-s2", "b4-s3",
+  "b7-s1", "b7-s2", "b7-s3", "b7-s4", "b7-s5", "b7-s6", "b7-s7", "b7-s8",
 ];
+
+/** Des mots du premier chapitre, seul ouvert à l'aperçu. */
+const PREVIEW_WORDS = "fouille vieux mails prix";
 
 function frontmatterTitle(content: string): string | undefined {
   const value = content.match(/^titre:\s*(.+)$/m)?.[1]?.trim();
@@ -35,7 +39,10 @@ test("la réécriture du COFFRE garde tous les identifiants et les titres valid�
       assert.doesNotMatch(section.content, /^#\s/m, section.id);
       assert.doesNotMatch(section.content, /^## Inventaire des idées/m, section.id);
       assert.doesNotMatch(section.content, /^## Spécifications? des schémas/m, section.id);
-      assert.match(section.content, /^## Version pour ton IA$/m, section.id);
+      assert.match(section.content, /^resultat: .+$/m, section.id);
+      assert.match(section.content, /^duree: .+$/m, section.id);
+      assert.equal(section.content.match(/^:::fais /gm)?.length, 1, section.id);
+      assert.doesNotMatch(section.content, /\u2014|^\|.*\|$|^(?:~~~|```)text/m, section.id);
     }
   }
 });
@@ -51,12 +58,12 @@ test("les introductions ne franchissent jamais une frontière d'accès", () => {
 });
 
 test("la recherche lit les nouveaux textes sans fuite entre les paliers", () => {
-  assert.ok(searchCatalog(buildSearchCatalog("preview"), "photos salle de bains devis").some((item) => item.id === "chapter-b1-s0"));
-  assert.deepEqual(searchCatalog(buildSearchCatalog("preview"), "boucle commerciale simple"), []);
-  assert.ok(searchCatalog(buildSearchCatalog("beginner"), "boucle commerciale simple").some((item) => item.id === "chapter-b1-s3"));
-  assert.ok(!searchCatalog(buildSearchCatalog("beginner"), "nouvel onglet").some((item) => item.id === "chapter-b2-s1"));
-  assert.ok(searchCatalog(buildSearchCatalog("full"), "nouvel onglet").some((item) => item.id === "chapter-b2-s1"));
-  assert.deepEqual(searchCatalog(buildSearchCatalog("free"), "photos salle de bains devis"), []);
+  assert.ok(searchCatalog(buildSearchCatalog("preview"), PREVIEW_WORDS).some((item) => item.id === "chapter-b1-s0"));
+  assert.deepEqual(searchCatalog(buildSearchCatalog("preview"), "commercial attendait client rappel"), []);
+  assert.ok(searchCatalog(buildSearchCatalog("beginner"), "commercial attendait client rappel").some((item) => item.id === "chapter-b1-s3"));
+  assert.ok(!searchCatalog(buildSearchCatalog("beginner"), "relevé bancaire abonnements").some((item) => item.id === "chapter-b2-s1"));
+  assert.ok(searchCatalog(buildSearchCatalog("full"), "relevé bancaire abonnements").some((item) => item.id === "chapter-b2-s1"));
+  assert.deepEqual(searchCatalog(buildSearchCatalog("free"), PREVIEW_WORDS), []);
 });
 
 test("la recherche classe les titres avant le contexte et respecte le numéro affiché du bloc", () => {

@@ -1,4 +1,4 @@
-import { SECTIONS } from "@/app/beginner/sections.data";
+import { SECTIONS, SOCLE_COUNT } from "@/app/beginner/sections.data";
 import { BLOCS_DATA } from "@/lib/blocCatalog";
 import { canReadBlocSection } from "@/lib/blocAccess";
 import { normalizeProfileTier } from "@/lib/mcpAccess";
@@ -24,8 +24,8 @@ export function programmeForTier(rawTier: string | null): ProgrammeSection[] {
   const tier = normalizeProfileTier(rawTier);
   const foundationsAllowed = tier === "beginner" || tier === "full";
   const foundations = [
-    { id: "fondations-1", title: FONDATIONS_THEMES["fondations-1"].theme, description: FONDATIONS_THEMES["fondations-1"].sousTitre, href: "/beginner#mindset", image: "/da/mini/fondations-1.jpg", count: SECTIONS.slice(0, 5).length },
-    { id: "fondations-2", title: FONDATIONS_THEMES["fondations-2"].theme, description: FONDATIONS_THEMES["fondations-2"].sousTitre, href: "/beginner#penser", image: "/da/mini/fondations-2.jpg", count: SECTIONS.slice(5).length },
+    { id: "fondations-1", title: FONDATIONS_THEMES["fondations-1"].theme, description: FONDATIONS_THEMES["fondations-1"].sousTitre, href: "/beginner#mindset", image: "/da/mini/fondations-1.jpg", count: SOCLE_COUNT },
+    { id: "fondations-2", title: FONDATIONS_THEMES["fondations-2"].theme, description: FONDATIONS_THEMES["fondations-2"].sousTitre, href: "/beginner#penser", image: "/da/mini/fondations-2.jpg", count: SECTIONS.length - SOCLE_COUNT },
     { id: "protocole", title: FONDATIONS_THEMES.protocole.theme, description: FONDATIONS_THEMES.protocole.sousTitre, href: "/protocole", image: "/da/mini/protocole.jpg", count: PHASES.length, phases: true },
   ].map((item) => ({
     id: item.id,
@@ -59,8 +59,8 @@ export function programmeForTier(rawTier: string | null): ProgrammeSection[] {
 
   return [
     { id: "fondations", title: HORS_SERIE_THEME.titre, description: HORS_SERIE_THEME.sousTitre, cards: [horsSerie], feature: true },
-    { id: "commencer", title: "Commencer ici", description: "Trois vidéos pour poser les bases, avant les sept blocs.", cards: foundations },
-    { id: "blocs", title: "Les sept blocs", description: "Des vidéos par bloc, dans l'ordre. Chaque chapitre a son texte.", cards: blocs },
+    { id: "commencer", title: "Commencer ici", description: "La tête, la méthode et tes premiers gestes.", cards: foundations },
+    { id: "blocs", title: "Les sept étapes", description: "Dans l’ordre, de la première idée à la boîte qui tourne.", cards: blocs },
   ];
 }
 

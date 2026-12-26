@@ -1,84 +1,47 @@
 ---
 id: build-agentique-entreprise-01
-titre: Relie l'équipe sans fabriquer un agent qui voit tout
+titre: Une équipe où chacun connaît son coin
 ordre: 13
+resultat: Tes métiers, avec ce que chacun sait et ne voit pas
+duree: 45 min
 ---
 
-## Le même dossier n'a pas le même sens pour tout le monde
+L'idée qui vient à tout le monde : un super agent qui voit tout. Les ventes, la compta, les mails, les photos de vacances.
 
-Ton parcours commercial tourne. Maintenant l'équipe s'en mêle, et un même dossier, « Dupont, rénovation de salle de bain », circule entre quatre personnes. Le commercial y voit une promesse faite au client. La production y voit trois semaines de charge. La finance y voit un acompte à encaisser. Le support y voit un client qui attend.
+Il répondrait à une question sur un devis avec un bout de conversation privée. Et le jour où quelqu'un le piège, il a tout à perdre.
 
-Si tu mets toutes ces données dans un seul agent, tu ne crées pas une entreprise organisée. Tu crées une boîte noire : personne ne sait plus d'où vient une réponse.
+Une vraie entreprise ne marche pas comme ça. La comptable ne lit pas les messages du commercial. Quand elle a besoin d'un chiffre, elle le demande.
 
-## Tu vas relier les métiers sans effacer leurs responsabilités
+## Comment j'ai rangé la mienne
 
-À la fin, tu auras un tableau d'une page : une source par métier, une vue commune, et la liste de ce que chaque agent peut lire ou modifier.
+Je travaille seul, avec une équipe d'agents. Chacun a un métier :
+
+- un qui **repère** ce qui bouge et ramène des sources ;
+- un qui **cadre** : pour qui, quel angle, quelle action ;
+- un qui **fabrique** : les textes, les images, les vidéos ;
+- un qui s'occupe du **produit** et du code ;
+- un qui **mesure** ce qui s'est vraiment passé ;
+- un qui **parle aux prospects**, avec des messages que je valide ;
+- un qui **tranche** les priorités et me prépare la semaine.
 
 [[schema:FederatedBrainDiagram]]
 
-## Chaque métier garde l'endroit qui fait foi
+Chacun a ses skills, ses droits, sa mémoire. Dans Hermes, ça s'appelle un **profil**, et tu en crées un avec `hermes profile create`.
 
-L'endroit qui fait foi, c'est le seul outil où l'on va quand on veut la vraie réponse. Le CRM (le carnet des prospects) garde la relation commerciale. Le planning garde les disponibilités. La compta, ou Stripe pour les paiements en ligne, garde les paiements. Le dossier projet garde les livrables.
+Commence avec un seul. Le deuxième se crée quand le premier mélange deux métiers. Si tu en ouvres sept d'un coup, tu passeras tes journées à les gérer.
 
-L'agent réunit les informations utiles pour une décision. Il ne devient pas une seconde base qui contredit les autres.
+## Quand ils ne sont pas d'accord
 
-[[schema:QuatreMetiersUneVue]]
-
-Pense à un aéroport. Le tableau des départs affiche des informations venues de partout. Il ne remplace ni la tour de contrôle, ni les pilotes, ni les équipes au sol.
-
-==Une vue commune aide à décider. Elle ne devient pas la vérité de tous les métiers.==
-
-## Donne un agent à un travail, pas à toute l'entreprise
-
-Un assistant marketing lit les briefs (les consignes d'une campagne) et les résultats des contenus. Il n'a pas besoin des factures. Un assistant support lit les commandes utiles et la documentation. Il n'a pas besoin du dépôt GitHub complet, c'est-à-dire de tout le code de l'entreprise.
-
-[[schema:AgentsParTravail]]
-
-Quand deux rôles doivent coopérer, ils s'échangent un dossier court, une page. Ils ne se passent pas toutes leurs archives.
-
-## Garde une personne responsable à chaque décision
-
-Mardi, le commercial demande au client une livraison le 14. Les opérations regardent le planning et disent si le 14 tient. L'agent prépare la comparaison et montre le désaccord s'il y en a un.
-
-Il ne tranche pas en silence entre deux métiers. Il envoie la question à la bonne personne.
+Celui qui fabrique adore une vidéo. Celui qui mesure dit que personne ne l'a regardée jusqu'au bout. Très bien ! Garde les deux avis visibles, avec leurs raisons, et tranche. Une équipe d'agents qui est toujours d'accord avec elle-même ne sert à rien.
 
 [[schema:DesaccordVisible]]
 
-:::exemple Une agence garde ses frontières
-Une agence signe un nouveau client. Le commercial transmet l'offre acceptée. La production ajoute la date de démarrage possible. La finance confirme l'acompte reçu.
-
-L'agent assemble un dossier de démarrage avec ces trois sources. Si l'acompte manque, il bloque le démarrage et écrit « en attente de la finance » en face du nom du responsable.
+:::fais Dessine ton équipe
+1. Écris les métiers que tu fais tout seul en ce moment. Tous.
+2. Entoure celui qui te prend le plus de temps et que tu as déjà écrit en skill.
+3. Note ce qu'il doit savoir, et ce qu'il n'a aucune raison de voir.
+4. Crée ce seul profil, avec ses fichiers et ses droits.
+5. Fais-le travailler deux semaines. Tu créeras le suivant quand tu surprendras celui-ci à faire deux métiers.
 :::
 
-## À toi de jouer
-
-Compte quarante minutes.
-
-1. Liste quatre métiers de ton activité (vente, production, finance, support, par exemple).
-2. Pour chacun, écris l'outil ou le fichier qui fait foi.
-3. Choisis une vue commune dont tu as vraiment besoin, comme « les nouveaux clients de la semaine ».
-4. Retire à chaque agent tout accès qui ne sert pas cette vue.
-
-À la fin, tu as une équipe reliée sans compte qui ouvre toutes les portes.
-
-## Version pour ton IA
-
-```text
-Voici les métiers de mon activité : [liste].
-Voici leurs outils actuels : [liste].
-
-Pour chaque métier, indique :
-1. le résultat dont il est responsable ;
-2. l'endroit qui fait foi ;
-3. les informations qu'il peut partager ;
-4. les informations qui restent séparées ;
-5. la personne qui décide en cas de désaccord.
-
-Propose une vue commune minimale.
-Ne crée pas de base universelle.
-Ne donne aucun accès global à un agent.
-```
-
-## La suite
-
-Chaque métier a sa source et son agent. Prends maintenant un dossier réel, comme celui de Dupont, et suis-le à l'endroit précis où il passe d'un métier à l'autre.
+Deux agents, donc un passage entre les deux. C'est là que les choses se perdent, chez eux comme chez nous.

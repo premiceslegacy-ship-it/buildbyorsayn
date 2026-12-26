@@ -5,58 +5,24 @@ const EM = "#22d96e";
 
 export function CarteDesOutilsParRoleDiagram() {
   return <ToolMap
-    title="Six rôles, puis les outils"
-    description="Tu poses d'abord les rôles du projet, puis un outil principal pour chacun, jamais l'inverse."
-    legend="Une marque ne reçoit jamais un rôle avant que le projet en ait besoin."
-    ariaLabel="Carte des outils par rôle : chercher avec NotebookLM, réfléchir avec Claude ou ChatGPT, dessiner avec Figma, construire avec Cursor ou Claude Code, versionner avec GitHub, livrer avec Vercel."
+    title="Les outils suivent les rôles"
+    description="Six rôles se rangent en quatre groupes, avec un outil principal pour chacun."
+    legend="L'équipe d'agents attend qu'une méthode soit prête."
+    ariaLabel="Quatre groupes d'outils : chercher et réfléchir avec NotebookLM, Claude ou ChatGPT ; dessiner et construire avec Figma, Cursor ou Claude Code ; versionner et livrer avec GitHub et Vercel ; coordonner avec Hermes Agent."
     accent={EM}
-    accentGroup={-1}
+    accentGroup={3}
     groups={[
-      { role: "Chercher", tools: [{ name: "NotebookLM", description: "Interroge tes sources" }] },
-      { role: "Réfléchir", tools: [{ name: "Claude", description: "Raisonne sur la tâche" }, { name: "ChatGPT", description: "Compare sa sortie" }] },
-      { role: "Dessiner", tools: [{ name: "Figma", description: "Pose l'interface" }] },
-      { role: "Construire", tools: [{ name: "Cursor", description: "Montre le code" }, { name: "Claude Code", description: "Exécute au terminal" }] },
-      { role: "Versions", tools: [{ name: "GitHub", description: "Garde les versions" }] },
-      { role: "Livrer", tools: [{ name: "Vercel", description: "Met le site en ligne" }] },
+      { role: "Chercher + penser", tools: [{ name: "NotebookLM", description: "Interroge tes sources" }, { name: "Claude", description: "Clarifie la tâche" }, { name: "ChatGPT", description: "Compare une sortie" }] },
+      { role: "Dessiner + construire", tools: [{ name: "Figma", description: "Pose un écran" }, { name: "Cursor", description: "Montre le code" }, { name: "Claude Code", description: "Travaille sur le projet" }] },
+      { role: "Versionner + livrer", tools: [{ name: "GitHub", description: "Garde les versions" }, { name: "Vercel", description: "Met le site en ligne" }] },
+      { role: "Coordonner", tools: [{ name: "Hermes Agent", description: "Fait travailler une équipe" }] },
     ]}
   />;
 }
 
-export function StackSiteEditorialDiagram() {
-  return <ToolMap
-    title="La stack d'un site simple"
-    description="Exemple : un site éditorial part du contenu et n'a besoin que de quatre rôles pour vivre."
-    legend="Cloudflare attend tant qu'aucun besoin d'hébergement différent n'apparaît."
-    ariaLabel="La stack d'un site éditorial simple, en quatre rôles : construire avec Next.js, habiller avec Tailwind CSS et shadcn/ui, versionner avec GitHub, mettre en ligne avec Vercel. Cloudflare reste en attente d'un besoin réseau."
-    accent={EM}
-    accentGroup={-1}
-    groups={[
-      { role: "Construire", tools: [{ name: "Next.js", description: "Les pages du site" }] },
-      { role: "Habiller", tools: [{ name: "Tailwind CSS", description: "Le style" }, { name: "shadcn/ui", description: "Les composants" }] },
-      { role: "Versionner", tools: [{ name: "GitHub", description: "Chaque changement gardé" }] },
-      { role: "Mettre en ligne", tools: [{ name: "Vercel", description: "Le site public" }, { name: "Cloudflare", description: "Attend un vrai besoin" }] },
-    ]}
-  />;
-}
 
-export function StackPortailClientDiagram() {
-  return <ToolMap
-    title="Le portail ajoute des rôles"
-    description="Exemple : chaque fonction d'un portail client fait entrer un service, avec ses données et son suivi."
-    legend="Pas de paiement dans le projet, pas de Stripe dans la stack."
-    ariaLabel="La stack d'un portail client en six rôles : données et comptes avec Supabase ou Neon, paiement avec Stripe, messages avec Resend, erreurs avec Sentry, usage avec PostHog, suivi avec Notion et Linear."
-    accent={EM}
-    accentGroup={-1}
-    groups={[
-      { role: "Données et comptes", tools: [{ name: "Supabase", description: "Base et connexion" }, { name: "Neon", description: "Autre offre PostgreSQL" }] },
-      { role: "Paiement", tools: [{ name: "Stripe", description: "Seulement s'il y a paiement" }] },
-      { role: "Messages", tools: [{ name: "Resend", description: "E-mails transactionnels" }] },
-      { role: "Erreurs", tools: [{ name: "Sentry", description: "Reçoit les erreurs" }] },
-      { role: "Usage", tools: [{ name: "PostHog", description: "Observe l'usage" }] },
-      { role: "Suivi", tools: [{ name: "Notion", description: "Garde les briefs" }, { name: "Linear", description: "Suit les changements" }] },
-    ]}
-  />;
-}
+
+
 
 export function OutilsQuiAttendentDiagram() {
   return <Steps
@@ -77,7 +43,5 @@ export function OutilsQuiAttendentDiagram() {
 
 export const b2_s2_VISUALS = [
   { name: "CarteDesOutilsParRole", kind: "schema", chapter: "b2-s2", component: CarteDesOutilsParRoleDiagram },
-  { name: "StackSiteEditorial", kind: "schema", chapter: "b2-s2", component: StackSiteEditorialDiagram },
-  { name: "StackPortailClient", kind: "schema", chapter: "b2-s2", component: StackPortailClientDiagram },
   { name: "OutilsQuiAttendent", kind: "schema", chapter: "b2-s2", component: OutilsQuiAttendentDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

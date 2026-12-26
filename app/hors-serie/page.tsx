@@ -39,6 +39,8 @@ export default async function HorsSeriePage({ searchParams }: { searchParams: Pr
   return <DaRoot className="da-app has-tabbar">
     <NavBar
       tier={userTier}
+      userId={user.id}
+      assistant={false}
       isAdmin={user.app_metadata?.role === "admin"}
       displayName={displayName}
       displayEmail={email}
@@ -50,6 +52,8 @@ export default async function HorsSeriePage({ searchParams }: { searchParams: Pr
       backLabel="Programme"
       backHref="/programme"
       initialMode={parseReaderMode(query.mode) ?? "video"}
+      tier={userTier}
+      userId={user.id}
       sections={[{
         id: "hors-serie-fondations",
         number: "01",

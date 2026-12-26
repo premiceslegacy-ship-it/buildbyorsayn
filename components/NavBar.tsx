@@ -6,11 +6,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DaIcon } from "@/components/da/DaIcon";
 import { SearchDialog } from "@/components/da/SearchDialog";
-import { MEMBER_NAV, MemberTabbar } from "@/components/da/MemberTabbar";
+import { MemberTabbar, navItemsFor } from "@/components/da/MemberTabbar";
+import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { useAuth } from "@/components/AuthProvider";
 import { useNouveautesUnseenCount } from "@/components/nouveautes/useNouveautesUnseenCount";
 import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { MCP_ENTRY_VISIBLE } from "@/lib/mcp/entryVisibility";
-import { BOOK_CALL_URL } from "@/lib/bookCall";
 import { finishPressFeedback, pulsePressFeedback, soundKindFor, startPressFeedback } from "@/lib/ui/feedback";
 import { formatNouveautesBadge } from "@/lib/nouveautes/seen";
 import { animateAppElement, installAppMotionTokens, motionAllowed } from "@/lib/ui/motion";
@@ -25,16 +26,8 @@ interface NavBarProps {
   initials?: string;
   onFondationsClick?: () => void;
   onStackClick?: () => void;
-}
-
-const PUBLIC_NAV = [
-  { label: "Programme", href: "/#contenu" },
-  { label: "Skills", href: "/#contenu" },
-  { label: "Prix", href: "/#prix" },
-] as const;
-
-export function navItemsFor(signedIn: boolean) {
-  return signedIn ? MEMBER_NAV : PUBLIC_NAV;
+  assistant?: boolean;
+  userId?: string;
 }
 
 function tierLabel(tier: string | null | undefined) {
@@ -45,8 +38,10 @@ function tierLabel(tier: string | null | undefined) {
   return "Gratuit";
 }
 
-export function NavBar({ tier, isAdmin = false, displayName, displayEmail, initials }: NavBarProps) {
+export function NavBar({ tier, isAdmin = false, displayName, displayEmail, initials, assistant = true, userId }: NavBarProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const memberId = userId ?? user?.id ?? null;
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -160,7 +155,7 @@ export function NavBar({ tier, isAdmin = false, displayName, displayEmail, initi
   };
   const openSearch = () => { setSearchOpen(true); void playAppSound("open"); };
   const isCurrent = (href: string) => pathname === href || (href === "/skills" && pathname.startsWith("/skills"));
-  const signedIn = Boolean(displayEmail || displayName);
+  const signedIn = Boolean(displayEmail || displayName || memberId);
   const navItems = navItemsFor(signedIn);
 
   return (
@@ -178,7 +173,6 @@ export function NavBar({ tier, isAdmin = false, displayName, displayEmail, initi
         <div className="amenu__h"><span className="avatar amenu__av">{initials || displayName?.slice(0, 2).toUpperCase()}</span><span className="amenu__id"><b>{displayName}</b><small>{displayEmail}</small></span><span className="pastille amenu__tier"><b />{tierLabel(tier)}</span></div>
         <div className="amenu__l">
           <Link role="menuitem" href="/compte"><DaIcon name="user" />Compte</Link>
-          <a role="menuitem" href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer"><DaIcon name="phone" />Réserver un appel</a>
           <Link role="menuitem" href="/checkout"><DaIcon name="creditCard" />Abonnement</Link>
           {MCP_ENTRY_VISIBLE && <Link role="menuitem" href="/dashboard/mcp"><DaIcon name="plug" />Connexion IA</Link>}
           {isAdmin && <Link role="menuitem" href="/admin"><DaIcon name="grid" />Administration</Link>}
@@ -188,6 +182,7 @@ export function NavBar({ tier, isAdmin = false, displayName, displayEmail, initi
       </div>}
       {signedIn && <MemberTabbar unseen={unseenLabel ? { label: unseenLabel, count: unseenCount } : null} />}
       {signedIn && <SearchDialog open={searchOpen} onClose={closeSearch} />}
+      {assistant && memberId ? <AssistantLauncher tier={tier ?? null} userId={memberId} /> : null}
     </div>
   );
 }

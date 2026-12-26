@@ -9,6 +9,22 @@ export type ReaderMarkdownSection = {
   title: string;
   content: string;
 };
+export type ReaderOpeningDetails = { resultat?: string; duree?: string };
+
+export function readerOpeningDetails(markdown: string): ReaderOpeningDetails {
+  const header = markdown.replace(/^\uFEFF/, "").match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if (!header) return {};
+  const details: ReaderOpeningDetails = {};
+  for (const line of header[1].split(/\r?\n/)) {
+    const field = line.match(/^(resultat|duree):\s*(.*?)\s*$/i);
+    if (!field) continue;
+    let value = field[2];
+    if ((value.startsWith("\"") && value.endsWith("\"")) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+    if (value) details[field[1].toLowerCase() as keyof ReaderOpeningDetails] = value;
+  }
+  return details;
+}
+
 
 export type ReaderLinkOptions = {
   allowedLocalPaths?: readonly string[];

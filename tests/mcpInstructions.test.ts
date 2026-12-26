@@ -44,6 +44,13 @@ test("catalogue wording with dashes or bullets cannot leak into the instructions
   assertCleanText(text, "instructions");
   assert.match(text, /skill-hostile/);
 });
+test("assistant instructions follow the BUILD work loop without obsolete client or call claims", () => {
+  const instructions = buildAssistantInstructions({ syncOrigin: ORIGIN });
+  assert.match(instructions, /Comprendre, Trouver, Vendre, Cadrer, S'équiper, Construire, Distiller, Faire tourner, puis Déléguer/u);
+  assert.match(instructions, /une seule question à la fois/u);
+  assert.match(instructions, /Ne donne pas un prompt à copier/u);
+  assert.doesNotMatch(instructions, /Cursor|Oh My Pi|Samuel/u);
+});
 
 test("every skill of the catalogue is presented, with its tier and its delivery mode", () => {
   const text = buildAssistantInstructions({ syncOrigin: ORIGIN });
@@ -117,9 +124,13 @@ test("tool descriptions and tool messages are accented, clean and honest about g
       headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
     }));
-    const payload = await response.json() as { result: { tools: Array<{ name: string; title?: string; description?: string }> } };
+    const payload = await response.json() as { result: { tools: Array<{ name: string; title?: string; description?: string; annotations?: { readOnlyHint?: boolean } }> } };
     const tools = payload.result.tools;
-    assert.deepEqual(tools.map((tool) => tool.name).sort(), ["get_skill", "get_video", "list_available_content", "list_videos", "search_knowledge"]);
+    assert.deepEqual(tools.map((tool) => tool.name).sort(), ["get_parcours", "get_skill", "get_video", "list_available_content", "list_videos", "search_knowledge"]);
+    assert.equal(tools.length, 6);
+    assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+    assert.match(tools.find((tool) => tool.name === "search_knowledge")?.description ?? "", /20 candidats, sans pagination/u);
+    assert.match(tools.find((tool) => tool.name === "list_videos")?.description ?? "", /hors-serie/u);
 
     for (const tool of tools) {
       const text = `${tool.title ?? ""} ${tool.description ?? ""}`;

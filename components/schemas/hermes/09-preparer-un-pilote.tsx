@@ -2,23 +2,7 @@ import { FileCard, Fork, Steps, ToolMap } from "../kit";
 
 const EM = "#22d96e";
 
-export function WorkshopDiagram() {
-  return <Steps
-    title="Cinq fiches dans le même dossier"
-    description="Avant l'essai, un collègue doit pouvoir ouvrir le dossier et expliquer ce qui va se passer."
-    legend="Une case inconnue reste écrite « inconnu » : le blanc visible bloque le départ."
-    ariaLabel="Cinq fiches dans l'ordre : la mission donne le résultat attendu, les sources disent ce qui fait foi, les droits disent ce qui est permis, les tests disent ce qui doit passer, l'arrêt dit quand reprendre la main. Les tests sont mis en avant."
-    accent={EM}
-    items={[
-      { label: "Mission", detail: "Le résultat attendu" },
-      { label: "Sources", detail: "Ce qui fait foi" },
-      { label: "Droits", detail: "Ce qui est permis" },
-      { label: "Tests", detail: "Ce qui doit passer" },
-      { label: "Arrêt", detail: "Quand reprendre la main" },
-    ]}
-    accentIndex={3}
-  />;
-}
+
 
 export function FicheMissionRemplieMockup() {
   return <FileCard
@@ -47,21 +31,7 @@ export function FicheMissionRemplieMockup() {
   />;
 }
 
-export function TroisPortesDuPiloteDiagram() {
-  return <ToolMap
-    title="Trois portes, trois droits"
-    description="Chaque outil reçoit une opération précise sur une cible précise, jamais un « accès général »."
-    legend="Écris la cible : le libellé, la base, le chat de test."
-    ariaLabel="Trois portes pour le pilote. Gmail lit les devis-test en lecture seule. Notion écrit le brouillon dans le dossier de test. Telegram demande l'accord dans le chat de test. La porte Telegram est mise en avant."
-    accent={EM}
-    groups={[
-      { role: "Lire les devis-test", tools: [{ name: "Gmail", description: "Libellé devis-test, lecture seule" }] },
-      { role: "Écrire le brouillon", tools: [{ name: "Notion", description: "Base de test, champs écrits" }] },
-      { role: "Demander l'accord", tools: [{ name: "Telegram", description: "Chat de test, tu valides" }] },
-    ]}
-    accentGroup={2}
-  />;
-}
+
 
 export function QuatreCartesQuiCassentDiagram() {
   return <Fork

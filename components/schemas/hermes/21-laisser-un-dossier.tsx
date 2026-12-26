@@ -1,94 +1,58 @@
+import { Diagram, Edge, Label } from "../primitives";
 import { FileCard, Steps } from "../kit";
 
 const EM = "#22d96e";
 
-export function TemplateTreeDiagram() {
-  return <FileCard
-    title="Le dossier du pilote"
-    description="Quatre espaces séparent les règles, les skills testés, les missions et les essais."
-    legend="Les secrets et les journaux sensibles restent dans leurs systèmes protégés."
-    ariaLabel="Le dossier du pilote contient connaissance pour les règles et décisions, procedures pour les skills testés, projets pour les missions en cours et apprentissage pour les méthodes candidates."
-    accent={EM}
-    filename="pilote/"
-    lines={[
-      { text: "connaissance/     règles et décisions" },
-      { text: "procedures/       skills testés" },
-      { text: "projets/          missions en cours" },
-      { text: "apprentissage/    méthodes candidates" },
-    ]}
-    annotations={[
-      { line: 1, label: "Ce qui fait foi" },
-      { line: 2, label: "Ce qui est prêt" },
-      { line: 4, label: "Ce qui est encore testé" },
-    ]}
-  />;
-}
+
 
 export function ArborescencePiloteTerminalMockup() {
-  return <FileCard
-    title="L'arborescence réelle du pilote"
-    description="Exemple : ce que tu vois dans le terminal quand tu ouvres le dossier."
-    legend="Une personne qui arrive après toi doit s'y retrouver en dix minutes."
-    ariaLabel="Un terminal Ghostty affiche le dossier pilote avec quatre sous-dossiers : connaissance, procedures, projets et apprentissage."
-    accent={EM}
-    filename="pilote/"
-    tool="Ghostty"
-    lines={[
-      { text: "├── connaissance/       règles" },
-      { text: "├── procedures/         skills testés" },
-      { text: "├── projets/            missions" },
-      { text: "└── apprentissage/      candidats" },
-    ]}
-    annotations={[
-      { line: 1, label: "Ce qui fait foi" },
-      { line: 2, label: "Ce qui est prêt" },
-      { line: 4, label: "Ce qui est encore testé" },
-    ]}
+  return <Diagram
+    id="dossiers-du-pilote"
+    title="Les quatre dossiers"
+    says="Des dossiers distincts montrent ce qui fait foi, ce qui est prêt et ce qui s'apprend."
+    description="Les quatre dossiers du projet séparent les règles, les méthodes, les missions et les essais."
+    wideHeight={236}
+    compactHeight={350}
+    wide={<>
+      <path d="M288 65 v20 M90 85 h500" fill="none" stroke="var(--t3)" strokeWidth="1.4" strokeLinecap="round" />
+      <Edge points={[[90, 85], [90, 111]]} />
+      <Edge points={[[250, 85], [250, 111]]} step={1} />
+      <Edge points={[[430, 85], [430, 111]]} step={2} />
+      <Edge points={[[590, 85], [590, 111]]} step={3} />
+      <g><path d="M38 115 h37 l7 8 h61 v42 h-105z" fill="var(--carte)" stroke="var(--t3)" /><path d="M49 138 h78 M49 147 h56" stroke="var(--t2)" strokeWidth="1.4" strokeLinecap="round" /><Label x={90} y={184} text="connaissance" kind="title" /></g>
+      <g><path d="M198 115 h37 l7 8 h61 v42 h-105z" fill="var(--carte)" stroke="var(--em)" strokeWidth="1.5" /><path d="M209 138 h78 M209 147 h56" stroke="var(--t2)" strokeWidth="1.4" strokeLinecap="round" /><Label x={250} y={184} text="procedures" kind="title" tone="accent" step={1} /></g>
+      <g><path d="M378 115 h37 l7 8 h61 v42 h-105z" fill="var(--carte)" stroke="var(--t3)" /><path d="M389 138 h78 M389 147 h56" stroke="var(--t2)" strokeWidth="1.4" strokeLinecap="round" /><Label x={430} y={184} text="projets" kind="title" /></g>
+      <g><path d="M538 115 h37 l7 8 h61 v42 h-105z" fill="var(--carte)" stroke="var(--t3)" /><path d="M549 138 h78 M549 147 h56" stroke="var(--t2)" strokeWidth="1.4" strokeLinecap="round" /><Label x={590} y={184} text="apprentissage" kind="title" /></g>
+      <path d="M288 65 h18 l-9 13z" fill="var(--carte)" stroke="var(--t3)" />
+      <Label x={297} y={48} text="ton dossier" kind="note" />
+    </>}
+    compact={<>
+      <Edge points={[[48, 69], [48, 92]]} />
+      <Edge points={[[48, 151], [48, 174]]} step={1} />
+      <Edge points={[[48, 233], [48, 256]]} step={2} />
+      <g><path d="M21 25 h25 l5 6 h29 v38 h-59z" fill="var(--carte)" stroke="var(--t3)" /><path d="M28 43 h39 M28 51 h30" stroke="var(--t2)" strokeWidth="1.2" strokeLinecap="round" /><Label x={100} y={48} text="connaissance" kind="title" anchor="start" /></g>
+      <g><path d="M21 106 h25 l5 6 h29 v38 h-59z" fill="var(--carte)" stroke="var(--em)" strokeWidth="1.5" /><path d="M28 124 h39 M28 132 h30" stroke="var(--t2)" strokeWidth="1.2" strokeLinecap="round" /><Label x={100} y={128} text="procedures" kind="title" tone="accent" anchor="start" step={1} /></g>
+      <g><path d="M21 187 h25 l5 6 h29 v38 h-59z" fill="var(--carte)" stroke="var(--t3)" /><path d="M28 205 h39 M28 213 h30" stroke="var(--t2)" strokeWidth="1.2" strokeLinecap="round" /><Label x={100} y={210} text="projets" kind="title" anchor="start" step={2} /></g>
+      <g><path d="M21 268 h25 l5 6 h29 v38 h-59z" fill="var(--carte)" stroke="var(--t3)" /><path d="M28 286 h39 M28 294 h30" stroke="var(--t2)" strokeWidth="1.2" strokeLinecap="round" /><Label x={100} y={298} text="apprentissage" kind="title" anchor="start" step={3} /></g>
+    </>}
   />;
 }
 
-export function ContratMissionLisibleMockup() {
-  return <FileCard
-    title="Le contrat montre ce qui manque"
-    description="Une valeur critique manque : écris A_RENSEIGNER et garde le pilote éteint."
-    legend="Un blanc visible protège mieux qu'une réponse inventée."
-    ariaLabel="Un contrat de mission avec résultat, sources, opérations, interdits, limites et arrêt remplis. Le responsable et la validation valent A_RENSEIGNER, donc l'activation est impossible."
-    accent={EM}
-    filename="contrat-mission.md"
-    lines={[
-      { text: "Résultat : rapport du lundi" },
-      { text: "Responsable : A_RENSEIGNER", tone: "heading" },
-      { text: "Sources : tableau marketing" },
-      { text: "Opérations : lire et préparer" },
-      { text: "Interdits : publier" },
-      { text: "Limites : trois idées" },
-      { text: "Validation : A_RENSEIGNER", tone: "heading" },
-      { text: "Arrêt : source absente" },
-      { text: "Activation : impossible", tone: "heading" },
-    ]}
-    annotations={[
-      { line: 2, label: "Qui décide" },
-      { line: 7, label: "Ce qui manque" },
-      { line: 9, label: "Pourquoi c'est bloqué" },
-    ]}
-  />;
-}
+
 
 export function PassationEnSixCartesDiagram() {
   return <Steps
-    title="Six cartes pour reprendre"
-    description="Exemple : Clara reprend le rapport du lundi sans le refaire ni publier par erreur."
-    legend="Pas de journaux recopiés : seulement ce qui évite de refaire ou de doubler."
-    ariaLabel="Six cartes de passation : fait, vérifié, touché, validé, incertain et ensuite. Dans l'exemple, une donnée YouTube manque et il faut relancer seulement la collecte."
+    title="Six lignes, quatre repères"
+    description="Exemple de note courte, sans information client."
+    legend="Les six informations évitent de reprendre au hasard."
+    ariaLabel="Quatre repères regroupent six lignes : ce qui est fait, vérifié, touché, validé, encore flou et la suite. La prochaine étape est mise en avant."
     accent={EM}
     items={[
-      { label: "Fait", detail: "Rapport marketing préparé" },
-      { label: "Vérifié", detail: "Chiffres relus à la source" },
-      { label: "Touché", detail: "Le dossier rapports, rien d'autre" },
-      { label: "Validé", detail: "Aucune publication tentée" },
-      { label: "Incertain", detail: "Donnée YouTube manquante" },
-      { label: "Ensuite", detail: "Relancer la collecte seulement" },
+      { label: "Fait + vérifié", detail: "État terminé, résultat relu" },
+      { label: "Touché + validé", detail: "Fichier noté, validé par toi" },
+      { label: "Encore flou", detail: "Une source à vérifier" },
+      { label: "Ensuite", detail: "Reprendre la vérification" },
     ]}
-    accentIndex={5}
+    accentIndex={3}
   />;
 }

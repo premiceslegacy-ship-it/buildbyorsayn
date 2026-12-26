@@ -1,101 +1,41 @@
 ---
 id: build-coffre-qualification-experimentation-premiere-valeur
-titre: Pose peu de questions et livre une première valeur
+titre: Peu de questions, un premier résultat très vite
 ordre: 12
+resultat: Cinq questions utiles et un essai livré en quelques jours
+duree: 45 min
 ---
 
-## Un long formulaire peut cacher une seule vraie question
+Il a dit oui. Tu lui envoies un formulaire de trois pages, « pour bien comprendre votre besoin ». Il le remplira ce week-end. Tu ne le reverras plus.
 
-Ton offre est claire, un prospect t'écrit. Tu lui envoies un formulaire de vingt champs. Il le remplit, et tu dois quand même l'appeler pour savoir ce qu'il veut obtenir.
+L'envie, ça refroidit vite. Chaque question doit mériter sa place : si la réponse ne change pas ce que tu vas faire, ne la pose pas.
 
-Pose seulement les questions qui changent la suite. Puis montre quelque chose d'utile avant d'en demander davantage.
-
-## Tu vas qualifier un prospect sans transformer l'échange en interrogatoire
-
-« Qualifier », c'est vérifier si tu peux aider cette personne et comment. À la fin, tu auras une fiche CRM de cinq champs, un brouillon de relance et une première sortie que le prospect peut corriger.
-
-[[maquette:FicheProspectQualifie]]
-
-## Demande ce qui change la route
-
-Pour un devis de site, demande l'objectif, le public, le contenu disponible et la date importante. La couleur préférée ne change pas encore la route.
-
-Pour un support, demande le produit, le problème observé et ce qui a déjà été essayé. Ne redemande jamais une information qui figure déjà dans son message.
+## Cinq questions
 
 [[schema:QuestionsQuiOuvrentUneRoute]]
 
-Pense à un GPS. Il a besoin de la destination, pas de ta vie entière avant le premier virage. Trois questions suffisent le plus souvent pour démarrer.
+1) « Montre-moi le dernier cas. »
+2) « Ça arrive combien de fois par semaine ? »
+3) « Qui s'en occupe, et qui valide ? »
+4) « Ça se trouve où ? » Le mail, un tableur, un logiciel.
+5) « Si c'est bien fait, tu vois quoi de différent ? »
 
-## Mets le CRM au service de la prochaine action
+La première répond souvent aux trois suivantes. Et parfois, tu découvres que ce n'est pas pour toi. Dis-le tout de suite. Un non honnête ramène plus de clients qu'un oui bancal.
 
-Un CRM est le carnet où chaque prospect a sa fiche (une page Notion fait l'affaire pour commencer). Une fiche utile répond à cinq questions. Qui est la personne ? Que veut-elle ? Qu'est-ce qui manque ? Qui reprend ? Quand ?
+## Livre quelque chose de petit avant d'installer quoi que ce soit
 
-Le message arrive dans Gmail ou WhatsApp, l'agent prépare la fiche. Le CRM garde l'état du dossier, la messagerie garde l'échange d'origine.
+Prends trois vrais dossiers, avec son accord, et rends-les faits. Chez toi, sans rien brancher chez lui. Il voit le résultat sur **ses** cas, il corrige, et tu apprends en deux jours ce qu'un audit t'aurait appris en deux semaines.
 
 [[schema:MessageVersFicheCRM]]
 
-==Un bon CRM ne stocke pas tout. Il rend la prochaine action évidente.==
+Ensuite, on parle de brancher ses outils. Il sait ce qu'il achète, et tu sais ce que tu vends.
 
-## Livre une première valeur avant le grand projet
-
-Pour une campagne, livre une lecture des chiffres et trois angles de pub. Pour un devis, livre la liste des pièces à fournir et un plan du devis. Pour le support, livre une réponse avec sa source.
-
-:::avant-apres
-Avant : « Merci pour votre demande. Pouvez-vous nous donner plus d'informations ? »
-Après : « J'ai bien reçu les photos et l'adresse. Il me manque la hauteur sous plafond et la date souhaitée pour préparer le devis. »
-Pourquoi : l'après dit ce qui est reçu et ne demande que les deux manques.
+:::fais Du premier oui au premier résultat
+1. Réduis tes questions à cinq. Les autres viendront pendant le travail.
+2. Pose-les de vive voix, vingt minutes.
+3. Demande trois dossiers et l'accord écrit pour les utiliser.
+4. Rends-les en quelques jours, avec ce que tu as corrigé à la main.
+5. Demande-lui : « Si tu recevais ça tous les matins, tu ferais quoi du temps gagné ? » Sa réponse est la première ligne de ta proposition.
 :::
 
-:::avant-apres
-Avant : « Je me permets de vous relancer. »
-Après : « Tu voulais réduire les devis oubliés. J'ai préparé la fiche du dernier cas. Veux-tu la relire mardi ou mercredi ? »
-Pourquoi : l'après rappelle son besoin et propose un choix entre deux jours.
-:::
-
-:::avant-apres
-Avant : « Êtes-vous toujours intéressé ? »
-Après : « Le dossier est prêt sauf le prix final. Si le projet est toujours prévu, je te propose de le valider ensemble en quinze minutes. »
-Pourquoi : l'après donne l'état réel et le prochain geste.
-:::
-
-[[maquette:RelanceDansWhatsApp]]
-
-:::exemple Samir ne perd plus ses prospects
-Samir installe des cuisines. Les demandes arrivent par Gmail et WhatsApp.
-
-Chaque demande devient une fiche Notion. L'agent propose la prochaine question et une date de relance.
-
-Samir choisit le prix et valide chaque message avant l'envoi. Chaque vendredi, il ouvre la vue « sans prochaine action » et traite les dossiers oubliés.
-:::
-
-## À toi de jouer
-
-Compte quarante minutes.
-
-1. Choisis trois questions qui changent vraiment ta route.
-2. Dessine la fiche CRM en cinq champs : personne, besoin, manques, responsable, prochaine date.
-3. Prépare une première sortie utile à partir d'un vrai message reçu.
-4. Écris une relance qui cite le besoin et le prochain geste.
-
-À la fin, tu as un petit parcours commercial prêt à tester sur le prochain prospect.
-
-## Version pour ton IA
-
-```text
-Voici le message d'un prospect : [message].
-Voici les informations déjà présentes : [faits].
-
-Prépare :
-1. une fiche avec identité, besoin, manques, responsable et prochaine date ;
-2. au maximum trois questions qui changent la suite ;
-3. une première sortie utile que la personne peut corriger ;
-4. un brouillon de relance.
-
-Ne redemande aucune information déjà donnée.
-N'invente ni prix ni délai.
-Ne contacte personne sans mon accord sur le texte final.
-```
-
-## La suite
-
-Ton premier parcours commercial tourne pour toi seul. Dès qu'une équipe s'y ajoute, il faut décider qui voit quoi, sans donner toutes les données à un seul agent.
+Un client content en amène un deuxième, et tes journées se remplissent. C'est le moment de passer d'un agent à une équipe.

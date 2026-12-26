@@ -783,7 +783,7 @@ async function main(): Promise<void> {
     }
     report.tierBoundary = "PASS";
     report.authenticatedMcp = "PASS";
-    report.runtimeTools = ["search_knowledge", "get_skill", "list_available_content", "list_videos", "get_video"];
+    report.runtimeTools = ["search_knowledge", "get_parcours", "get_skill", "list_available_content", "list_videos", "get_video"];
 
     const listLatencies: number[] = [];
     for (let index = 0; index < 20; index += 1) {

@@ -1,88 +1,44 @@
 ---
 id: build-coffre-doctrine-passation
-titre: Range le dossier final pour qu'on puisse reprendre ton pilote
+titre: Range tout pour que ça reparte sans toi
 ordre: 8
+resultat: Quatre dossiers et un mot de passage que n'importe qui peut reprendre
+duree: 45 min
 ---
 
-## Une arborescence propre ne suffit pas
+Lundi, quelqu'un ouvre ton projet pour la première fois. Il voit `final.md`, `final2.md` et `final-vrai.md`. Il t'appelle.
 
-Ton pilote est lisible pour un collègue. Il reste à le ranger pour qu'une personne puisse le reprendre sans toi. Tu peux avoir de beaux dossiers et rester bloqué. Si personne ne sait quelle source croire ni qui décide, le rangement ne sert à rien.
+Ton agent, lui, ne t'appellera pas. Il va en choisir un.
 
-Imagine Clara, qui arrive lundi sur ton pilote. Le dossier de reprise doit répondre à ses questions : d'où viennent les chiffres ? qu'est-ce qui est déjà fait ? qu'est-ce que je ne dois pas refaire ?
-
-## Tu vas construire le dossier final du pilote
-
-À la fin, tu auras quatre dossiers bien rangés, un contrat de mission, une fiche d'outil et un compte rendu de passage.
-
-[[schema:TemplateTreeDiagram]]
-
-## Garde quatre espaces faciles à comprendre
-
-Voilà l'arborescence : un dossier principal, quatre sous-dossiers.
-
-1. `connaissance/` : les règles et les décisions.
-2. `procedures/` : les skills déjà testés. Un skill, c'est la fiche recette de l'agent : il refait le même travail de la même manière.
-3. `projets/` : les missions en cours.
-4. `apprentissage/` : les méthodes encore à l'essai.
-
-Les secrets, les bases de données complètes et les journaux sensibles restent dans leurs systèmes protégés. Ne les copie pas ici.
+## Quatre dossiers
 
 [[maquette:ArborescencePiloteTerminal]]
 
-## Remplis le contrat sans inventer
+- **`connaissance/`** : ce qu'on sait. Les règles, les prix, les décisions.
+- **`procedures/`** : comment on fait. Les skills qui marchent.
+- **`projets/`** : ce qui est en cours, un dossier par mission.
+- **`apprentissage/`** : ce qu'on essaie et qui n'est pas encore sûr.
 
-Le contrat reprend ta fiche de mission : le résultat, le responsable, les sources, les opérations permises, les interdits, les limites et la condition d'arrêt.
+La séparation entre les deux derniers et les deux premiers est la seule qui compte vraiment. Une idée testée une fois n'est pas une règle. Si tu mélanges, ton agent appliquera ton brouillon de mardi avec la même assurance que ta méthode d'un an.
 
-Une valeur importante manque ? Écris `A_RENSEIGNER` et garde le pilote éteint.
+Les mots de passe et les données des clients n'entrent dans aucun des quatre.
 
-[[maquette:ContratMissionLisible]]
+## Le mot de passage
 
-==Un blanc visible protège mieux qu'une réponse inventée.==
-
-## Termine par un compte rendu de passage
-
-Écris ce qui a été fait et ce qui a été vérifié. Note les objets touchés (quelle fiche Notion, quel message), les accords reçus, les doutes restants et la prochaine action.
-
-Ne recopie pas tous les journaux. Garde seulement ce qui permet de reprendre sans refaire ni doubler une action.
+Quand un travail s'arrête en route, il laisse un mot de six lignes :
 
 [[schema:PassationEnSixCartes]]
 
-:::exemple Clara reprend le rapport du lundi
-Clara ouvre le dossier d'un rapport marketing. Elle trouve la source des chiffres, le skill utilisé et la dernière sortie.
+Ce qui est fait. Ce qui est vérifié. Ce qu'on a touché. Ce qui a été validé, par qui. Ce qui reste flou. La prochaine chose à faire.
 
-Le compte rendu dit qu'une donnée YouTube manque et que la publication n'a pas été tentée. Clara relance seulement la collecte.
+Demande-le à ton agent à la fin de chaque mission. Le jour où tu changes de modèle, d'ordinateur ou de collègue, tu lis six lignes et tu continues.
 
-Elle ne refait pas le rapport et ne publie rien par erreur.
+:::fais Range et teste
+1. Crée les quatre dossiers et déplace tes fichiers.
+2. Garde une seule version de chaque document. Les anciennes vont dans un dossier d'archives.
+3. Ajoute le mot de passage à la fin de sa procédure.
+4. Interromps-le au milieu d'une mission, exprès.
+5. Ouvre une conversation neuve et dis « reprends ». S'il continue au bon endroit sans rien refaire, ton rangement est bon.
 :::
 
-## À toi de jouer
-
-Compte une heure.
-
-1. Crée les quatre dossiers.
-2. Ajoute le contrat de mission et une fiche par outil.
-3. Écris un compte rendu de passage.
-4. Donne le dossier à une autre personne, avec un cas où deux sources se contredisent.
-
-À la fin, elle sait ce qui est vrai, ce qui est interdit et ce qui est attendu.
-
-## Version pour ton IA
-
-```text
-Prépare le dossier de reprise de cette mission : [mission].
-
-Crée un plan pour :
-1. connaissance/ ;
-2. procedures/ ;
-3. projets/ ;
-4. apprentissage/.
-
-Ajoute un contrat de mission et une fiche de passage.
-Marque A_RENSEIGNER pour toute source, personne, limite ou validation absente.
-Ne place aucun secret, base complète ou journal sensible dans le dossier.
-La fiche de passage doit éviter toute seconde action accidentelle.
-```
-
-## La suite
-
-Le dossier peut être repris. Avant d'en faire un skill, tu vas vérifier que ta méthode tient sur cinq cas, pas seulement sur le premier.
+Ça tourne, c'est rangé. Est-ce que c'est bon pour autant ? On va le prouver.

@@ -49,36 +49,6 @@ export function SoulMdAnnoteMockup() {
   />;
 }
 
-export function KnowledgeLayersDiagram() {
-  return <Rings
-    title="Du plus stable au plus local"
-    description="Au centre, l'identité suit ton agent partout. Au bord, AGENTS.md change avec chaque projet."
-    legend="La mémoire se charge au début d'une session : relis ce qui y est écrit."
-    ariaLabel="SOUL.md est au centre. Autour, USER.md parle de toi, MEMORY.md garde ce que l'agent a appris, et AGENTS.md, au bord, donne les règles du projet ouvert. MEMORY.md est mis en avant."
-    accent={EM}
-    core="SOUL.md"
-    rings={[
-      { label: "USER.md", detail: "Ton rôle, tes préférences" },
-      { label: "MEMORY.md", detail: "Ce qu'il a appris" },
-      { label: "AGENTS.md", detail: "Le projet ouvert" },
-    ]}
-    accentIndex={1}
-  />;
-}
 
-export function SacDeContexteDiagram() {
-  return <Compare
-    title="Le contexte tient dans un sac"
-    description="Exemple : pour un dossier de support, l'agent emporte la demande, la doc et les règles."
-    legend="Tu prends ce qu'il faut pour la destination, pas toute la maison."
-    ariaLabel="Pour un dossier de support, la comptabilité, les conversations privées et les autres projets restent à la maison. La demande du client, la documentation support et les règles de réponse entrent dans le sac."
-    accent={EM}
-    beforeTitle="Reste à la maison"
-    afterTitle="Dans le sac"
-    rows={[
-      { before: "Ta comptabilité", after: "La demande du client" },
-      { before: "Les conversations privées", after: "La documentation support" },
-      { before: "Les autres projets", after: "Les règles de réponse" },
-    ]}
-  />;
-}
+
+

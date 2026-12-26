@@ -26,46 +26,9 @@ export function TelegramDevisAvecValidationMockup() {
   />;
 }
 
-export function SousLaBulleDeMessageDiagram() {
-  return <Steps
-    title="Sous la bulle, un vrai dossier"
-    description="Le message traverse la messagerie et la passerelle, puis ton agent en fait une fiche suivie."
-    legend="Le travail commence quand la fiche existe, pas quand le bot répond."
-    ariaLabel="La messagerie Telegram reçoit le message, la passerelle l'attache à la bonne conversation, ton agent lit la demande avec ses règles, puis une fiche Notion garde la personne, la demande, les pièces, les manques et la prochaine décision. La fiche est mise en avant."
-    accent={EM}
-    items={[
-      { label: "Messagerie", detail: "Reçoit le message", tools: ["Telegram"] },
-      { label: "Passerelle", detail: "Trouve la bonne conversation" },
-      { label: "Ton agent", detail: "Lit avec ses règles", tools: ["Hermes Agent"] },
-      { label: "Fiche", detail: "Demande, pièces, manques", tools: ["Notion"] },
-    ]}
-    accentIndex={3}
-  />;
-}
 
-export function TroisCanauxMemeValidationMockup() {
-  return <Chat
-    title="Trois canaux, le même accord"
-    description="Sur WhatsApp, tu valides par une réponse claire. Ailleurs, par des boutons ou un fil d'équipe."
-    legend="Un message reçu ouvre un travail, il n'autorise pas l'envoi."
-    ariaLabel="Sur WhatsApp, ton agent te montre la réponse prête et son destinataire. Tu réponds Valide, envoie ce texte. L'agent confirme l'envoi à ce seul destinataire. En coulisse, Telegram valide par trois boutons, WhatsApp par une réponse claire, Slack par un fil d'équipe, et l'accord porte toujours sur cette action précise."
-    accent={EM}
-    platform="WhatsApp"
-    contact="Ton agent"
-    messages={[
-      { from: "agent", text: "Réponse prête pour le prospect de ce matin : « Nous pouvons passer jeudi à 9 h. »", time: "10:12" },
-      { from: "person", text: "Valide, envoie ce texte.", time: "10:14" },
-      { from: "agent", text: "Envoyé à ce seul destinataire.", time: "10:14" },
-    ]}
-    backstageTitle="Même accord partout"
-    actions={[
-      { label: "Trois boutons", tool: "Telegram" },
-      { label: "Une réponse claire", tool: "WhatsApp" },
-      { label: "Un fil d'équipe", tool: "Slack" },
-      { label: "Accord sur cette action", humanValidation: true },
-    ]}
-  />;
-}
+
+
 
 export function TicketQuatreEtatsDiagram() {
   return <Fork

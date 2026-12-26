@@ -103,14 +103,35 @@ export const PROCESSORS: readonly Processor[] = [
     ],
   },
   {
+    id: "openai",
+    name: "OpenAI",
+    company: "OpenAI OpCo, LLC",
+    seat: "États-Unis",
+    role: "Il traite le chat BUILD quand la personne choisit OpenAI et relie sa propre clé API.",
+    data: "La question, une partie récente de la conversation et de courts extraits autorisés, ainsi que la clé API utilisée pour authentifier la requête. BUILD n'ajoute pas le nom ou l'e-mail du compte, mais la personne peut les écrire elle-même.",
+    hosts: ["api.openai.com"],
+    evidence: [{ file: "lib/assistant/provider.ts", needle: "https://api.openai.com/v1/chat/completions" }],
+  },
+  {
+    id: "anthropic",
+    name: "Anthropic",
+    company: "Anthropic, PBC",
+    seat: "États-Unis",
+    role: "Il traite le chat BUILD quand la personne choisit Anthropic et relie sa propre clé API.",
+    data: "La question, une partie récente de la conversation et de courts extraits autorisés, ainsi que la clé API utilisée pour authentifier la requête. BUILD n'ajoute pas le nom ou l'e-mail du compte, mais la personne peut les écrire elle-même.",
+    hosts: ["api.anthropic.com"],
+    evidence: [{ file: "lib/assistant/provider.ts", needle: "https://api.anthropic.com/v1/messages" }],
+  },
+  {
     id: "openrouter",
     name: "OpenRouter",
     company: "OpenRouter, Inc.",
     seat: "États-Unis",
-    role: "Il transforme en nombres le texte de ta question quand tu fais une recherche dans le savoir-faire BUILD depuis ton assistant, pour retrouver les passages qui s'en rapprochent.",
-    data: "Le texte de la question que tu poses au connecteur, sans ton nom ni ton adresse e-mail.",
+    role: "Il traite le chat BUILD si la personne choisit OpenRouter avec OAuth ou sa clé API. Il fournit aussi les embeddings, payés par BUILD, utilisés par la recherche du connecteur MCP.",
+    data: "Pour le chat BUILD : la question et une partie récente de la conversation, avec de courts extraits autorisés, et la clé API utilisée pour authentifier la requête. Pour le connecteur MCP : la question de recherche est envoyée pour créer un embedding. BUILD n'ajoute pas le nom ou l'e-mail du compte à ces requêtes, mais la personne peut les écrire elle-même.",
     hosts: ["openrouter.ai"],
     evidence: [
+      { file: "lib/assistant/provider.ts", needle: "openrouter.ai/api/v1/chat/completions" },
       { file: "lib/knowledge/embeddings.ts", needle: "openrouter" },
       { file: ".env.example", needle: "OPENROUTER_API_KEY" },
     ],
@@ -138,7 +159,8 @@ export const NON_PERSONAL_HOSTS: Readonly<Record<string, string>> = {
   "fonts.googleapis.com": "Autorisation de feuille de style dans la politique de sécurité. Les polices du site sont servies par le site lui-même.",
   "fonts.gstatic.com": "Autorisation de polices dans la politique de sécurité. Les polices du site sont servies par le site lui-même.",
   "cal.com": "Lien vers le service de réservation d'un appel avec Samuel. BUILD ne lui envoie aucune donnée : la personne quitte le site.",
-  "hermes-agent.nousresearch.com": "Lien de téléchargement affiché dans un guide. BUILD ne lui envoie aucune donnée.",
+  "hermesagent.com": "Lien de téléchargement affiché dans un guide. BUILD ne lui envoie aucune donnée.",
+  "refuseless.com": "Lien affiché dans un chapitre. BUILD ne lui envoie aucune donnée.",
 };
 
 export function processorHostCovered(host: string): boolean {

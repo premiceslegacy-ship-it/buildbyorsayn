@@ -11,6 +11,7 @@ import {
   formatBeforeAfterContext,
   parseBeforeAfterPairs,
   parseBeforeAfterSide,
+  parseFaisSteps,
   parseReaderDirective,
   splitExampleContent,
 } from "../components/reader/readerRichMarkdown";
@@ -30,6 +31,8 @@ async function bundledReaderProse(): Promise<ComponentType<{ section: { content:
     plugins: [{
       name: "reader-css-module-stub",
       setup(context) {
+        context.onResolve({ filter: /^next\/image$/ }, () => ({ path: "next-image", namespace: "stub" }));
+        context.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export default function Image() { return null; }", loader: "js" }));
         context.onLoad({ filter: /\.module\.css$/ }, () => ({
           contents: "const styles = new Proxy({}, { get: (_, key) => String(key) }); export default styles;",
           loader: "js",
@@ -92,6 +95,56 @@ test("une directive mal fermée reste un contenu lisible au lieu d'avaler le cha
   const html = render(":::retiens\nLe texte reste visible.");
   assert.doesNotMatch(html, /:::retiens/);
   assert.match(html, /Le texte reste visible\./);
+});
+test("fais accepte les deux ponctuations de liste numérotée", () => {
+  const lines = [":::fais Préparer le rendez-vous", "1) Choisis la personne.", "2. Note sa dernière demande.", ":::"];
+  const directive = parseReaderDirective(lines, 0);
+  assert.equal(directive?.kind, "fais");
+  assert.equal(directive?.title, "Préparer le rendez-vous");
+  assert.deepEqual(parseFaisSteps(directive?.content ?? ""), ["Choisis la personne.", "Note sa dernière demande."]);
+  const html = render(lines.join("\n"));
+  assert.match(html, /data-reader-fais/);
+  assert.match(html, /aria-live="polite"/);
+});
+
+test("une directive fais non fermée laisse sa liste lisible", () => {
+  assert.equal(parseReaderDirective([":::fais Étapes", "1) Le point reste visible."], 0), null);
+  const html = render(":::fais Étapes\n1) Le point reste visible.");
+  assert.doesNotMatch(html, /:::fais/);
+  assert.match(html, /Le point reste visible/);
+});
+
+test("fais garde le Markdown imbriqué dans chaque étape", () => {
+  const html = render(":::fais Préparer\n1) **Lis** `la fiche`.\n   Ajoute un exemple.\n2. Envoie le message.\n:::");
+  assert.match(html, /<strong>Lis<\/strong>/);
+  assert.match(html, /<code>la fiche<\/code>/);
+  assert.match(html, /Ajoute un exemple\./);
+});
+test("les anciennes tables restent lisibles en liste, sans rendu tabulaire", () => {
+  const html = render("| Repère | Effet |\n| --- | --- |\n| Une action | Un résultat visible |");
+  assert.match(html, /Une action/);
+  assert.match(html, /Un résultat visible/);
+  assert.match(html, /<ul[^>]*aria-label="Repères : Repère, Effet"/);
+  assert.doesNotMatch(html, /<table\b/);
+});
+test("skill directive garde son identifiant et sa phrase", () => {
+  const directive = parseReaderDirective([
+    ":::skill deep-research-vertical",
+    "Étudie ta niche avant de lancer ton offre.",
+    ":::",
+  ], 0);
+  assert.equal(directive?.kind, "skill");
+  assert.equal(directive?.title, "deep-research-vertical");
+  assert.equal(directive?.content, "Étudie ta niche avant de lancer ton offre.");
+});
+
+test("le lecteur distingue les commandes à copier du texte d’un fichier", () => {
+  const html = render("```bash\n$ git status\n```\n\n```SKILL.md\n# Vérifier\nRelis le devis.\n```");
+  assert.match(html, /Copier la commande/);
+  assert.match(html, />git status</);
+  assert.match(html, /SKILL\.md<\/figcaption>/);
+  assert.match(html, /Relis le devis\./);
+  assert.doesNotMatch(html, /<pre|<code|\$ git/);
 });
 
 test("plusieurs paires avant et après forment une galerie structurée", () => {
@@ -161,9 +214,9 @@ Pourquoi : Le résultat est visible.
 
 > Une citation sans bande.
 
-[[schema:ParcoursClair]]
+[[schema:CarteDuParcoursBUILD]]
 
-[[maquette:PageOffreAnnotee]]`);
+[[maquette:AnatomiePremierEcran]]`);
   for (const marker of ["data-reader-highlight", "data-reader-card", "data-reader-before-after", "data-reader-visual"]) {
     assert.match(html, new RegExp(marker));
   }
