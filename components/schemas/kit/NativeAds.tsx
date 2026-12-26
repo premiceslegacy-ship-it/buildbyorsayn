@@ -22,7 +22,7 @@ export type NativeFormat = Base & (
   | { kind: "versus"; leftTitle: string; rightTitle: string; bubbles: readonly string[]; image: string; caption: string }
 );
 
-export type NativeAdsProps = KitBaseProps & { formats: readonly NativeFormat[] };
+export type NativeAdsProps = KitBaseProps & { formats: readonly NativeFormat[]; accentIndex?: number };
 
 function Tag({ children }: { children: string }) {
   return <span className={styles.sponsor}>{children}</span>;
@@ -91,13 +91,13 @@ function Creative({ f }: { f: NativeFormat }) {
   }
 }
 
-export function NativeAds({ formats, ...frame }: NativeAdsProps) {
+export function NativeAds({ formats, accentIndex, ...frame }: NativeAdsProps) {
   return <KitFrame {...frame} kind="native-ads" keys={[{ swatch: "accent", label: "Même métier, six façons de ne pas ressembler à une publicité" }]}>
     <ul className={styles.grid}>
-      {formats.map((f) => <li key={f.name}>
+      {formats.map((f, index) => <li key={f.name} data-accent={index === accentIndex || undefined}>
         <figure className={styles.stage} data-kind={f.kind}><Creative f={f} /></figure>
         <div className={styles.caption}>
-          <h5>{f.name}</h5>
+          <h5>{index === accentIndex ? <span className="sr">Format mis en avant : </span> : null}{f.name}</h5>
           <p><b>Pourquoi ça passe</b>{f.why}</p>
           <p><b>Quand l'utiliser</b>{f.when}</p>
         </div>

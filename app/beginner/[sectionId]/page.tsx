@@ -62,6 +62,8 @@ export default async function BeginnerSectionPage({ params, searchParams }: Prop
     <NavBar
       activeLink="beginner"
       tier={tier}
+      userId={user.id}
+      assistant={false}
       isAdmin={user.app_metadata?.role === "admin"}
       displayName={displayName}
       displayEmail={email}
@@ -78,6 +80,8 @@ export default async function BeginnerSectionPage({ params, searchParams }: Prop
       initialMode={parseReaderMode(query.mode)}
       markdown={markdown}
       introductionMarkdown={introductionMarkdown}
+      tier={tier}
+      userId={user.id}
       afterContent={isAngleMort && tier !== "full" ? <FoundationUpgradeCard /> : undefined}
     />
   </DaRoot>;

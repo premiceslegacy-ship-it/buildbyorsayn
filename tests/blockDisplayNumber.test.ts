@@ -7,9 +7,9 @@ import { buildSearchCatalog } from "../lib/search/catalog";
 const read = (path: string) => readFileSync(path, "utf8");
 
 test("le numéro affiché reste distinct de l'identifiant interne", () => {
-  assert.equal(blocIdFromDisplayNumber(3), "5");
-  assert.equal(blocIdFromDisplayNumber(4), "3");
-  assert.equal(blocIdFromDisplayNumber(5), "4");
+  assert.equal(blocIdFromDisplayNumber(3), "3");
+  assert.equal(blocIdFromDisplayNumber(4), "2");
+  assert.equal(blocIdFromDisplayNumber(5), "6");
   for (const bloc of BLOCS_DATA) {
     assert.equal(displayNumberFromBlocId(bloc.id), bloc.displayNumber);
     assert.equal(bloc.titre.startsWith(`Bloc ${bloc.displayNumber}`), true);
@@ -18,7 +18,7 @@ test("le numéro affiché reste distinct de l'identifiant interne", () => {
 
 test("la recherche affiche les numéros de blocs et non les ids internes", () => {
   const catalog = buildSearchCatalog("full");
-  for (const numero of [3, 4, 5]) {
+  for (const numero of [2, 4, 5, 6]) {
     const bloc = catalog.find((item) => item.id === `video-bloc-${numero}`);
     assert.ok(bloc);
     assert.match(bloc.title, new RegExp(`\\bBloc ${numero}\\b`));

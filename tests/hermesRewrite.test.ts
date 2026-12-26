@@ -34,14 +34,13 @@ test("les textes Hermes retirent seulement les notes internes et gardent les fus
   assert.ok(files.every((file) => !file.content.includes("## Spécifications des schémas")));
 
   const first = files.find((file) => file.path === "README.md")?.content ?? "";
-  assert.match(first, /Ton terminal doit répondre avant ton entreprise/);
-  assert.match(first, /Un agent impressionnant peut quand même être inutile/);
+  assert.match(first, /hermes setup/);
+  assert.match(first, /hermes doctor/);
 
   const pilot = files.find((file) => file.path === "08-pilote-comprehensible.md")?.content ?? "";
   const handover = files.find((file) => file.path === "08-dossier-final-et-passation.md")?.content ?? "";
-  assert.match(pilot, /Si tu es le seul à comprendre, ce n'est pas prêt/);
-  assert.doesNotMatch(pilot, /Une arborescence propre ne suffit pas/);
-  assert.match(handover, /Une arborescence propre ne suffit pas/);
+  assert.match(pilot, /Tu pars dix jours/);
+  assert.match(handover, /\*\*`connaissance\/`\*\*/);
 });
 
 test("l'introduction Hermes est publique dans le lecteur et dans le corpus local", async () => {

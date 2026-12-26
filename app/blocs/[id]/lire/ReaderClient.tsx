@@ -16,7 +16,7 @@ type BlocIdentity = {
   isAdmin: boolean;
 };
 
-export default function ReaderClient({ bloc, tier, identity, initialChapter }: { bloc: DeliveredBloc; tier: string | null; identity: BlocIdentity; initialChapter?: string | null }) {
+export default function ReaderClient({ bloc, tier, userId, identity, initialChapter }: { bloc: DeliveredBloc; tier: string | null; userId: string; identity: BlocIdentity; initialChapter?: string | null }) {
   const router = useRouter();
   const { checkedItems, toggleItem, globalProgress, isLoaded, setLastVisitedBloc } = useProgress();
   const previousGlobalProgress = useRef<number | null>(null);
@@ -47,7 +47,7 @@ export default function ReaderClient({ bloc, tier, identity, initialChapter }: {
   };
 
   return <DaRoot className="da-app has-tabbar">
-    <NavBar {...identity} tier={tier} />
+    <NavBar {...identity} tier={tier} userId={userId} assistant={false} />
     <ReaderView
       title={bloc.titre}
       toolbarTitle={`Bloc ${bloc.displayNumber}`}
@@ -56,6 +56,8 @@ export default function ReaderClient({ bloc, tier, identity, initialChapter }: {
       totalSections={catalogBloc?.sections.length ?? bloc.sections.length}
       completedIds={checkedItems}
       initialChapter={initialChapter}
+      tier={tier}
+      userId={userId}
       textOnly
       onToggleChapter={toggleItem}
       onValidateBloc={validateBloc}

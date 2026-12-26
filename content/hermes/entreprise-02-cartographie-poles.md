@@ -1,85 +1,41 @@
 ---
 id: build-agentique-entreprise-02
-titre: Suis le dossier quand il change de métier
+titre: Soigne le moment où le dossier change de main
 ordre: 14
+resultat: Un passage entre deux métiers, avec un vrai « c'est bon, je prends »
+duree: 45 min
 ---
 
-## Les dossiers se perdent entre les équipes
+Le marketing envoie un prospect au commercial. « Il est chaud ! » Le commercial appelle. Le monsieur cherchait un stage.
 
-Chaque métier a maintenant sa source. Reste le moment où le dossier change de main. Lundi, le marketing livre un prospect. La vente pense qu'il est qualifié. Jeudi, la production découvre qu'il manque les plans du client. Chacun a fait sa partie, mais personne ne possède le passage de l'un à l'autre.
-
-Tu vas donc suivre l'objet qui voyage (un devis, une demande), pas dessiner un bel organigramme.
-
-## Tu vas voir les passages qui créent les oublis
-
-À la fin, tu auras pris un dossier réel et noté, à chaque passage, sa version, l'accord de celui qui le reçoit, le chemin en cas de refus et la personne qui reprend.
+Personne n'a menti. « Chaud », ça ne voulait pas dire la même chose des deux côtés.
 
 [[schema:RelaisDuDossier]]
 
-## Pars d'un objet concret
+Dans un relais, les coureurs passent des heures à travailler une seule seconde : celle où le témoin change de main. Dans une entreprise, on travaille tout le reste.
 
-Choisis un devis, une demande de support, une campagne ou l'accueil d'un nouveau client (on dit onboarding). Suis-le depuis le jour où il arrive jusqu'au jour où il est clos.
+## Le passeport
 
-À chaque passage, pose quatre questions. Qu'est-ce qui est transmis ? Dans quelle version (devis v2, par exemple) ? Qui accepte ? Que se passe-t-il s'il refuse ?
+Chaque dossier voyage avec une petite fiche :
+
+- d'où il vient ;
+- ce qu'on sait, et ce qu'on suppose ;
+- ce qui a déjà été dit à la personne ;
+- ce que le suivant doit faire ;
+- avant quand.
 
 [[schema:PasseportDuDossier]]
 
-Un organigramme dit qui dépend de qui. Le trajet du dossier montre où le travail attend vraiment.
+Et le suivant répond. « Je prends », ou « je refuse, il manque le budget ». Tant que personne n'a répondu, le dossier appartient encore au premier. Avec cette seule règle, les dossiers arrêtent de tomber entre deux chaises.
 
-## Montre les cinq parcours de l'entreprise
+Un refus doit aider. « Pas bon », ça ne sert à rien. « Il manque la ville, demande-la et renvoie-le-moi », là, le travail avance.
 
-Un parcours, ici, c'est ce qui se passe entre un point de départ et un point d'arrivée. Il y en a cinq. Le marketing transforme une veille (les articles repérés cette semaine) en contenu validé. Les pubs transforment une recherche en variantes, puis en rapport du lundi. Le CRM transforme un message reçu en prochaine action.
-
-Le support transforme une question en réponse, ou en demande d'aide à un collègue. Le devis transforme des pièces reçues en proposition validée par le client.
-
-[[schema:CinqParcoursMetier]]
-
-==L'entreprise avance quand le prochain responsable reçoit un dossier clair.==
-
-## Fais apparaître les refus
-
-Un refus n'est pas un trou dans ton dessin. Il doit dire ce qui manque, qui corrige et où on reprend.
-
-Imagine que la production refuse la date du 14. Le commercial ne recommence pas tout. Il reçoit la raison (« planning plein »), une date possible (le 21) et la décision qu'on attend de lui : accepter ou renégocier.
-
-[[schema:RefusQuiAide]]
-
-:::exemple Un onboarding ne disparaît plus
-Une agence reçoit un formulaire client. Le commercial vérifie l'offre. La production vérifie les pièces. La finance vérifie l'acompte.
-
-Chaque équipe pose son accord sur la même fiche. Si une pièce manque, le dossier revient avec une question précise, par exemple « il manque le logo en vectoriel ».
-
-Le client ne reçoit pas trois demandes contradictoires.
+:::fais Répare un passage
+1. Choisis le passage où l'on perd le plus de choses chez toi.
+2. Écris ensemble, avec les deux côtés, ce que veut dire « prêt ».
+3. Fais une fiche de cinq lignes maximum.
+4. Ajoute les deux réponses possibles : « je prends » et « je refuse parce que ».
+5. Suis dix dossiers. Si les refus diminuent de semaine en semaine, les deux côtés commencent à se comprendre.
 :::
 
-## À toi de jouer
-
-Compte quarante-cinq minutes.
-
-1. Choisis un dossier terminé cette semaine.
-2. Liste chaque métier qui l'a touché, dans l'ordre où il est intervenu.
-3. À chaque passage, note la version et l'accord obtenu.
-4. Ajoute le chemin d'un refus qui s'est vraiment produit.
-
-À la fin, tu vois exactement où une demande peut se perdre chez toi.
-
-## Version pour ton IA
-
-```text
-Voici l'histoire d'un dossier : [colle les étapes].
-
-Représente chaque passage avec :
-1. le métier qui remet ;
-2. l'objet remis ;
-3. sa version ;
-4. le métier qui reçoit ;
-5. son critère d'accord ;
-6. le retour prévu en cas de refus.
-
-Signale les passages sans responsable.
-Ne complète aucun manque par supposition.
-```
-
-## La suite
-
-Tu vois où le dossier passe. Il faut maintenant donner une place fixe à chaque information qu'il transporte : le prix, la date, la version du devis.
+Plus les dossiers circulent, plus les copies se multiplient. Et une copie, ça vieillit mal.

@@ -33,8 +33,8 @@ function splitAt(content: string, heading: string): [string, string] {
 }
 
 const body = stripFrontmatter(protocoleMarkdown());
-const [absorption, afterAbsorption] = splitAt(body, "## Va chercher une réponse sur le terrain");
-const [production, distillation] = splitAt(afterAbsorption, "## Sors la méthode de ta tête");
+const [absorption, afterAbsorption] = splitAt(body, "## Fais-le pour une vraie personne");
+const [production, distillation] = splitAt(afterAbsorption, "## Garde ce qui a marché");
 
 /**
  * Identifiants historiques conservés pour l'ingestion du corpus.

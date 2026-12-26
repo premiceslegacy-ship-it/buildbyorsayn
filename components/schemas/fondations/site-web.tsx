@@ -2,34 +2,7 @@ import { Funnel, Ladder, Steps, WebPage, WebPageCompare } from "../kit";
 
 const EM = "#22d96e";
 
-export function LandingRateeLandingUtileMockup() {
-  return <WebPageCompare
-    title="Jolie ne veut pas dire claire"
-    description="La seconde page guide la fleuriste jusqu'à une commande compréhensible."
-    ariaLabel="Deux pages comparent une expérience florale vague à une commande de bouquet précise."
-    accent={EM}
-    beforeTitle="Page ratée"
-    afterTitle="Page utile"
-    before={{
-      url: "maison-lila.fr",
-      nav: "Maison Lila",
-      eyebrow: "Expérience florale",
-      heading: "Des fleurs uniques",
-      subtitle: "Des créations uniques",
-      button: "Découvrir",
-    }}
-    after={{
-      url: "maison-lila.fr",
-      nav: "Maison Lila",
-      heading: "Ton bouquet prêt demain matin",
-      subtitle: "Dis-nous l'occasion et le budget. Maison Lila te rappelle avant de composer.",
-      button: "Commander un bouquet",
-      photo: "fleuriste",
-      offer: "Rappel pendant les horaires d'ouverture",
-      faq: "Comment ça se passe ?",
-    }}
-  />;
-}
+
 
 export function AnatomiePremierEcranMockup() {
   return <WebPage
@@ -73,40 +46,6 @@ export function TrajetDeDecisionDiagram() {
   />;
 }
 
-export function SiteParTranchesDiagram() {
-  return <Ladder
-    title="Termine une tranche avant la suivante"
-    description="Le premier écran devient complet, visible et testable."
-    ariaLabel="Le premier écran s'ouvre, se teste, se corrige puis permet de continuer."
-    accent={EM}
-    lowLabel="Une tranche"
-    highLabel="Page complète"
-    accentIndex={3}
-    rungs={[
-      { label: "Premier écran", detail: "Figma, Claude Code, Codex" },
-      { label: "Ouvrir", detail: "Voir le vrai rendu" },
-      { label: "Tester", detail: "Essayer le geste" },
-      { label: "Corriger", detail: "Valider la tranche" },
-      { label: "Puis continuer", detail: "Construire la suivante" },
-    ]}
-  />;
-}
 
-export function SiteTrouveEtUtiliseDiagram() {
-  return <Funnel
-    title="Une visite doit aller quelque part"
-    description="La mesure suit le trajet jusqu'à l'action utile."
-    ariaLabel="Un entonnoir va de la recherche au client par la page, le bouton et le formulaire mis en avant."
-    accent={EM}
-    leakIndex={3}
-    leakLabel="À mesurer"
-    tool="PostHog"
-    stages={[
-      { label: "Recherche", value: 100, valueLabel: "", detail: "Search Console" },
-      { label: "Page", value: 82, valueLabel: "" },
-      { label: "Bouton", value: 58, valueLabel: "" },
-      { label: "Formulaire", value: 39, valueLabel: "" },
-      { label: "Client", value: 24, valueLabel: "" },
-    ]}
-  />;
-}
+
+

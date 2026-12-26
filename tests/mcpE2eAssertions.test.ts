@@ -17,7 +17,7 @@ test("MCP success assertion binds the JSON-RPC ID and rejects both error channel
 });
 
 test("tools/list must expose exactly the expected tool names", () => {
-  const expected = ["get_skill", "get_video", "list_available_content", "list_videos", "search_knowledge"];
+  const expected = ["get_parcours", "get_skill", "get_video", "list_available_content", "list_videos", "search_knowledge"];
   assert.deepEqual(assertToolsList({ tools: expected.map((name) => ({ name })) }), expected);
   assert.throws(() => assertToolsList({ tools: [{ name: "search_knowledge" }] }));
   assert.throws(() => assertToolsList({ tools: [...expected.map((name) => ({ name })), { name: "admin" }] }));

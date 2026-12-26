@@ -2,22 +2,7 @@ import { Compare, Steps, Workflow } from "../kit";
 
 const EM = "#22d96e";
 
-export function ModeleContexteReponseDiagram() {
-  return <Steps
-    title="Une suite probable, pas une vérité"
-    description="Exemple de Sofia, coach : le modèle prolonge ce qu'elle lui donne, et peut très bien écrire une erreur."
-    legend="La dernière carte reste à toi : relis avant d'envoyer, surtout un prix ou une formule."
-    ariaLabel="Sofia donne son offre et ses règles au modèle, Claude, ChatGPT ou Gemini, qui calcule plusieurs suites probables, en écrit une bien tournée, puis Sofia vérifie, par exemple une formule qui n'existe plus. La vérification est mise en avant."
-    accent={EM}
-    accentIndex={3}
-    items={[
-      { label: "Contexte", detail: "Son offre et ses règles", tools: ["Claude", "ChatGPT", "Gemini"] },
-      { label: "Probables", detail: "Plusieurs suites possibles" },
-      { label: "Réponse", detail: "Une suite bien écrite" },
-      { label: "À vérifier", detail: "Cette formule existe encore ?" },
-    ]}
-  />;
-}
+
 
 export function ValiseDuContexteDiagram() {
   return <Compare
@@ -36,40 +21,9 @@ export function ValiseDuContexteDiagram() {
   />;
 }
 
-export function ComptoirAPIDiagram() {
-  return <Workflow
-    title="L'API, le comptoir entre logiciels"
-    description="Exemple : ton formulaire demande à Resend d'envoyer une confirmation, puis lit le statut qui revient."
-    legend="Comme au comptoir : une commande lisible part, le plat ou une explication revient."
-    ariaLabel="Ton site envoie une demande avec sa clé, Resend contrôle la clé et la demande, envoie l'e-mail, puis renvoie à ton site un statut, envoyé ou erreur, mis en avant."
-    accent={EM}
-    actors={["Ton site", "Resend"]}
-    accentIndex={3}
-    steps={[
-      { actor: 0, label: "Demande" },
-      { actor: 1, label: "Contrôle", transfer: "demande et clé" },
-      { actor: 1, label: "Envoi", transfer: "l'e-mail" },
-      { actor: 0, label: "Statut", transfer: "envoyé ou erreur" },
-    ]}
-  />;
-}
 
-export function RoleSeulMethodeCompleteDiagram() {
-  return <Compare
-    title="Un titre ne remplace pas une méthode"
-    description="Exemple : la même demande pour le site d'une coach, avec un simple rôle, puis avec sources et contrôle."
-    legend="La colonne de droite marche aussi avec le prochain modèle : rien ne dépend d'une phrase chanceuse."
-    ariaLabel="Le rôle seul dit tu es un designer senior et fais un site premium, sans critère de fin. La méthode demande de lire le brief et trois références, de garder le texte et les couleurs fournis, puis de vérifier le bouton sur mobile."
-    accent={EM}
-    beforeTitle="Un rôle"
-    afterTitle="Une méthode"
-    rows={[
-      { before: "« Tu es un designer senior »", after: "Lis le brief et les trois références" },
-      { before: "« Fais un site premium »", after: "Garde le texte et les couleurs fournis" },
-      { before: "Aucun critère de fin", after: "Vérifie le bouton sur mobile" },
-    ]}
-  />;
-}
+
+
 
 export function QuiFaitQuoiIADiagram() {
   return <Workflow

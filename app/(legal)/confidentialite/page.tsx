@@ -99,10 +99,10 @@ export default function ConfidentialitePage() {
 
           <Traitement
             titre="Le connecteur pour ton assistant IA"
-            donnees="L'autorisation que tu donnes à ton assistant : le nom de l'application, son adresse de retour, ton niveau d'accès, des jetons gardés sous une forme qui ne peut pas être relue. Un compteur anti-abus rattaché à une empreinte de ton adresse réseau, qui ne permet pas de la retrouver. Le texte de la question que tu poses à la recherche BUILD : il est envoyé à OpenRouter pour le comparer au contenu, sans ton nom ni ton e-mail, et nous ne le gardons pas."
+            donnees="L'autorisation MCP que tu donnes à ton assistant : son nom, son adresse de retour, ton niveau d'accès, des jetons protégés. Pour la recherche MCP, ta question est envoyée à OpenRouter depuis BUILD afin de retrouver des passages. Si tu choisis le chat dans BUILD, ta question, une partie récente de la conversation et de courts extraits autorisés sont envoyés au fournisseur choisi, OpenAI, Anthropic ou OpenRouter, avec ta clé. BUILD n'ajoute pas ton nom ni ton e-mail, mais tu peux les écrire toi-même. La clé est transmise à BUILD pour vérification, puis gardée dans un cookie chiffré et protégé contre l'accès JavaScript. Les échanges ne sont pas conservés sur les serveurs BUILD ; l'historique du chat reste sur ton appareil jusqu'à ce que tu l'effaces. Les liens externes emportent la question et le titre du chapitre, jamais son texte."
             pourquoi="Permettre à ton assistant de s'appuyer sur le contenu BUILD auquel ton offre te donne accès, et protéger le service contre les abus."
             base="L'exécution du contrat, et notre intérêt légitime pour la sécurité du service."
-            duree="Les autorisations expirées ou retirées sont supprimées automatiquement chaque jour, quelques jours après leur fin. Les compteurs anti-abus sont supprimés après une journée."
+            duree="Les autorisations MCP expirées ou retirées sont supprimées automatiquement chaque jour, quelques jours après leur fin. La clé personnelle reste dans le cookie chiffré pendant au plus 30 jours ou jusqu'à ce que tu l'oublies dans BUILD. L'historique de chat reste dans le stockage local du navigateur jusqu'à son effacement. Chaque fournisseur traite les requêtes selon ses propres règles."
           />
 
           <Traitement
@@ -149,8 +149,7 @@ export default function ConfidentialitePage() {
               ))}
             </tbody>
           </table>
-          <p>Ton assistant IA (Claude, ChatGPT ou un autre) n&apos;est pas notre sous-traitant. Quand tu le connectes à BUILD, ce que tu lui écris reste dans son service, avec ses propres règles.</p>
-          <p>Si tu réserves un appel avec Samuel, tu passes par le service de réservation Cal.com, un site qui a ses propres règles.</p>
+          <p>Dans le chat de BUILD, OpenRouter reçoit la question et de courts extraits autorisés avec ta clé personnelle. Si tu continues dans Claude ou ChatGPT, leurs services traitent ce que tu leur envoies selon leurs propres règles.</p>
         </>
       ),
     },

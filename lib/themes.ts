@@ -4,19 +4,19 @@
  * Le titre précis d'avant reste en sous-titre, pour que la personne sache ce que le bloc couvre.
  */
 export const BLOC_THEMES: Record<string, { theme: string; sousTitre: string }> = {
-  "1": { theme: "L'opportunité", sousTitre: "Lire l'opportunité et choisir une ligne" },
-  "2": { theme: "Les outils", sousTitre: "La stack" },
-  "5": { theme: "Le client", sousTitre: "La logique business" },
-  "3": { theme: "La méthode", sousTitre: "Les frameworks" },
-  "4": { theme: "Les skills", sousTitre: "Les skills comme second cerveau" },
-  "6": { theme: "La construction", sousTitre: "Construire pour de vrai" },
-  "7": { theme: "Le système", sousTitre: "Récapitulatif" },
+  "1": { theme: "Trouver", sousTitre: "Un métier et un travail qui coince" },
+  "5": { theme: "Vendre", sousTitre: "Une offre simple, de vraies conversations" },
+  "3": { theme: "Cadrer", sousTitre: "Une page qui dit quoi construire" },
+  "2": { theme: "S'équiper", sousTitre: "Peu d'outils, chacun son rôle" },
+  "6": { theme: "Construire", sousTitre: "La méthode, puis ta fiche métier" },
+  "4": { theme: "Distiller", sousTitre: "Ta façon de faire, écrite" },
+  "7": { theme: "Faire tourner", sousTitre: "Une boîte où l'IA porte le gros du travail" },
 };
 
 export const FONDATIONS_THEMES = {
-  "fondations-1": { theme: "Le socle", sousTitre: "Ce qui ne change pas" },
+  "fondations-1": { theme: "Le socle", sousTitre: "La tête, la méthode, les gens" },
   "fondations-2": { theme: "Le projet", sousTitre: "De l'idée à l'URL" },
-  protocole: { theme: "Le cycle", sousTitre: "Absorber, produire, distiller" },
+  protocole: { theme: "Le Protocole zéro", sousTitre: "Apprends, fais, garde" },
 } as const;
 
 /** Section à part, hors des sept blocs : le mental avant la technique, utile à tous les niveaux. */

@@ -49,6 +49,7 @@ export default async function HermesChapterPage({ params }: { params: Promise<{ 
       displayName={identity?.displayName}
       displayEmail={identity?.displayEmail}
       initials={identity?.initials}
+      assistant={false}
     />
     <ReaderView
       title="Hermes Agent"
@@ -56,6 +57,7 @@ export default async function HermesChapterPage({ params }: { params: Promise<{ 
       backLabel="Hermes Agent"
       backHref="/videos/tutos"
       sections={sections}
+      tier={identity?.tier ?? null}
       initialMode="texte"
       showUpcomingVideo
       initialChapter={currentId}

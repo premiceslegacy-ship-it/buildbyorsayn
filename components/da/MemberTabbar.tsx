@@ -14,6 +14,16 @@ export const MEMBER_NAV = [
   { label: "Ressources", href: "/ressources", icon: "gift" as const },
 ];
 
+const PUBLIC_NAV = [
+  { label: "Programme", href: "/#contenu" },
+  { label: "Skills", href: "/#contenu" },
+  { label: "Prix", href: "/#prix" },
+] as const;
+
+export function navItemsFor(signedIn: boolean) {
+  return signedIn ? MEMBER_NAV : PUBLIC_NAV;
+}
+
 type Rect = { left: number; top: number; width: number; height: number };
 
 // La barre est remontée à chaque changement de page (écran de chargement, puis page). Ces deux mémoires

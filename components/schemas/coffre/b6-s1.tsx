@@ -22,18 +22,16 @@ export function IdeeFloueScenePreciseDiagram() {
 
 export function ChoisirLeModeProduitDiagram() {
   return <Fork
-    title="Cinq façons d'utiliser le produit"
-    description="Le mode choisi change les comptes, les données, la facturation et la maintenance."
-    legend="Choisis le mode qui ressemble à la façon dont le client achète et travaille."
-    ariaLabel="Une question, comment le client achète et travaille, mène à cinq modes de produit : outil interne pour une seule équipe, instance dédiée avec une copie par client, application partagée entre plusieurs organisations, service intégré dans une offre plus large et cockpit pour piloter le service."
+    title="Trois modes de produit"
+    description="Le modèle dépend de qui utilise l'outil et de la façon dont le client achète."
+    legend="Si tu débutes, commence par le service le plus simple à vendre."
+    ariaLabel="Trois modes : un outil interne pour une équipe ; une application partagée entre plusieurs organisations ; un service que tu fais tourner toi-même, dont le client voit le résultat."
     accent={EM}
-    situation="Comment le client achète et travaille"
+    situation="Qui utilise l'outil ?"
     outcomes={[
-      { label: "Interne", condition: "Une seule équipe s'en sert" },
-      { label: "Dédié", condition: "Une copie par client" },
-      { label: "Partagé", condition: "Plusieurs clients séparés" },
-      { label: "Intégré", condition: "Caché dans une offre" },
-      { label: "Cockpit", condition: "Ton équipe pilote" },
+      { label: "Interne", condition: "Une seule équipe", recommended: true },
+      { label: "Partagé", condition: "Plusieurs organisations" },
+      { label: "Service", condition: "Tu le fais tourner pour tes clients" },
     ]}
   />;
 }
@@ -69,52 +67,12 @@ export function OracleProjectAnnoteDiagram() {
   />;
 }
 
-export function IADansLeProduitDiagram() {
-  return <WebPage
-    title="L'IA reste derrière le geste"
-    description="L'écran du cabinet montre le dossier préparé, ses sources et la validation attendue, pas l'agent."
-    legend="La personne voit son travail avancer, pas la technique qui travaille."
-    ariaLabel="Un écran de dossier client annoté montre le résultat préparé, deux pièces manquantes, les documents sources cités, le bouton de validation et la mention que rien ne part au client sans accord."
-    accent={EM}
-    page={{
-      url: "cabinet.app/dossiers",
-      nav: "Dossiers du jour",
-      eyebrow: "Synthèse préparée",
-      heading: "Dossier Martin, deux pièces à récupérer",
-      subtitle: "Bail expiré, relevé absent. Rien ne part au client sans toi.",
-      button: "Relire et valider",
-      screen: { title: "Dossier Martin", rows: [{ left: "Avis d'impôt", right: "reçu", state: "ok" }, { left: "Bail", right: "expiré", state: "warn" }, { left: "Relevé", right: "absent", state: "warn" }], footer: "Rien ne part au client sans ton accord" },
-    }}
-    annotations={[
-      { number: 1, target: "heading", label: "Le résultat préparé", why: "Le dossier annonce son résultat avant tout détail.", alt: "Un indicateur de complétude : quatre pièces sur six." },
-      { number: 2, target: "subtitle", label: "La limite visible", why: "La phrase dit ce qui manque et ce qui ne part pas sans toi.", alt: "Une pastille Brouillon à côté du titre." },
-      { number: 3, target: "button", label: "Ta validation", why: "L'action humaine est le bouton principal, pas l'automatisme.", alt: "Valider et Corriger côte à côte." },
-    ]}
-  />;
-}
 
-export function DossierSelonLeRisqueDiagram() {
-  return <Ladder
-    title="Le dossier grandit avec le risque"
-    description="Un petit outil tient en quelques décisions. Un portail médical demande accès, rôles et tests."
-    legend="Crée les documents utiles au projet, jamais une bibliothèque par habitude."
-    ariaLabel="Une échelle monte du petit outil qui renomme des fichiers, avec quelques décisions, à l'outil d'équipe avec accès et données notés, puis au portail médical avec rôles, accès et tests précis, mis en avant."
-    accent={EM}
-    accentIndex={2}
-    lowLabel="Risque faible"
-    highLabel="Risque fort"
-    rungs={[
-      { label: "Petit outil", detail: "Quelques décisions suffisent" },
-      { label: "Outil d'équipe", detail: "Accès et données notés" },
-      { label: "Portail médical", detail: "Rôles, accès et tests précis" },
-    ]}
-  />;
-}
+
+
 
 export const b6_s1_VISUALS = [
   { name: "IdeeFloueScenePrecise", kind: "schema", chapter: "b6-s1", component: IdeeFloueScenePreciseDiagram },
   { name: "ChoisirLeModeProduit", kind: "schema", chapter: "b6-s1", component: ChoisirLeModeProduitDiagram },
   { name: "OracleProjectAnnote", kind: "maquette", chapter: "b6-s1", component: OracleProjectAnnoteDiagram },
-  { name: "IADansLeProduit", kind: "schema", chapter: "b6-s1", component: IADansLeProduitDiagram },
-  { name: "DossierSelonLeRisque", kind: "schema", chapter: "b6-s1", component: DossierSelonLeRisqueDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

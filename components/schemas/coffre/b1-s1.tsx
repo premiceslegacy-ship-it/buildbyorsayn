@@ -40,24 +40,9 @@ export function TroisRolesDiagram() {
   />;
 }
 
-export function FeuDesDecisionsDiagram() {
-  return <Fork
-    title="Trois feux pour chaque geste"
-    description="Avant de brancher quoi que ce soit, chaque geste du métier tombe dans une des trois zones."
-    legend="Une remise inhabituelle ou un engagement client ne sont jamais en vert."
-    ariaLabel="Un geste du métier se classe en trois zones : vert, il part seul avec une règle claire ; orange, il attend ta validation ; rouge, il s'arrête, comme une remise inhabituelle ou un engagement envoyé au client."
-    accent={EM}
-    situation="Un geste du métier"
-    outcomes={[
-      { label: "Zone verte", condition: "Une règle claire, il part seul" },
-      { label: "Zone orange", condition: "Il attend ta validation" },
-      { label: "Zone rouge", condition: "Remise, engagement : on s'arrête", rejected: true },
-    ]}
-  />;
-}
+
 
 export const b1_s1_VISUALS = [
   { name: "VisiteDuTravail", kind: "schema", chapter: "b1-s1", component: VisiteDuTravailDiagram },
   { name: "TroisRoles", kind: "schema", chapter: "b1-s1", component: TroisRolesDiagram },
-  { name: "FeuDesDecisions", kind: "schema", chapter: "b1-s1", component: FeuDesDecisionsDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

@@ -46,44 +46,11 @@ export function ContexteQuiPasseDiagram() {
   />;
 }
 
-export function MainAuxDecisionsDiagram() {
-  return <Workflow
-    title="Ta main là où ça engage"
-    description="L'IA prépare, mais le prix et l'envoi au client passent par une personne qui dit oui."
-    legend="Une connexion ne donne jamais le droit de décider : le responsable reste visible."
-    ariaLabel="L'IA prépare le dossier, tu fixes le prix puis tu valides l'envoi, et le client reçoit l'offre. Le prix et l'envoi portent une validation humaine, l'envoi est mis en avant."
-    accent={EM}
-    actors={["L'IA", "Toi", "Le client"]}
-    accentIndex={2}
-    steps={[
-      { actor: 0, label: "Prépare" },
-      { actor: 1, label: "Fixe le prix", transfer: "brouillon", humanValidation: true },
-      { actor: 1, label: "Valide l'envoi", transfer: "proposition", humanValidation: true },
-      { actor: 2, label: "Reçoit l'offre", transfer: "message validé" },
-    ]}
-  />;
-}
 
-export function UneBouclePuisDeuxDiagram() {
-  return <Steps
-    title="Stabilise avant d'ajouter"
-    description="La boucle suivante n'arrive qu'après plusieurs cas sur la première, une fois ses arrêts corrigés."
-    legend="Une petite boucle bien tenue vaut mieux qu'une automatisation reliée partout."
-    ariaLabel="Quatre étapes : une seule boucle, plusieurs cas réels, une boucle stable aux entrées et arrêts corrigés, puis la boucle suivante. L'étape stable est mise en avant."
-    accent={EM}
-    accentIndex={2}
-    items={[
-      { label: "Une boucle", detail: "De la demande au rappel" },
-      { label: "Plusieurs cas", detail: "Elle tourne pour de vrai" },
-      { label: "Stable", detail: "Entrées et arrêts corrigés" },
-      { label: "La suivante", detail: "Seulement maintenant" },
-    ]}
-  />;
-}
+
+
 
 export const b1_s3_VISUALS = [
   { name: "BoucleCommercialeVivante", kind: "schema", chapter: "b1-s3", component: BoucleCommercialeVivanteDiagram },
   { name: "ContexteQuiPasse", kind: "schema", chapter: "b1-s3", component: ContexteQuiPasseDiagram },
-  { name: "MainAuxDecisions", kind: "schema", chapter: "b1-s3", component: MainAuxDecisionsDiagram },
-  { name: "UneBouclePuisDeux", kind: "schema", chapter: "b1-s3", component: UneBouclePuisDeuxDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

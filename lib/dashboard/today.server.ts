@@ -1,6 +1,7 @@
 import "server-only";
 
-import { SECTIONS } from "@/app/beginner/sections.data";
+import { SECTIONS, SOCLE_COUNT } from "@/app/beginner/sections.data";
+import { CHAPTER_META, chapterSlug } from "@/app/videos/tutos/chapters";
 import { buildContinueRail, completedChapterIds, type ProgressRow, type VideoProgressMeta } from "@/lib/dashboard/today";
 import { BLOCS_DATA } from "@/lib/blocCatalog";
 import { getBlocVideos } from "@/lib/blocData.server";
@@ -60,9 +61,10 @@ export async function loadTodayProgress(userId: string, tier: string | null) {
   const completed = completedChapterIds(rows, doneSectionIds);
   const ratio = (ids: readonly string[]) => ids.length === 0 ? 0 : Math.round(ids.filter((id) => completed.has(id)).length / ids.length * 100);
   const progressByCard: Record<string, number> = {
-    "fondations-1": ratio(SECTIONS.slice(0, 5).map((section) => section.id)),
-    "fondations-2": ratio(SECTIONS.slice(5).map((section) => section.id)),
+    "fondations-1": ratio(SECTIONS.slice(0, SOCLE_COUNT).map((section) => section.id)),
+    "fondations-2": ratio(SECTIONS.slice(SOCLE_COUNT).map((section) => section.id)),
+    hermes: ratio(Object.values(CHAPTER_META).map(({ path }) => chapterSlug(path))),
     ...Object.fromEntries(BLOCS_DATA.map((bloc) => [`bloc-${bloc.id}`, ratio(bloc.sections.map((section) => section.id))])),
   };
-  return { continueItems, progressByCard };
+  return { continueItems, progressByCard, completed };
 }

@@ -1,111 +1,62 @@
 ---
 id: build-coffre-doctrine-connaissance
-titre: Donne-lui une identité, une mémoire et le bon contexte
+titre: Présente-toi, une bonne fois pour toutes
 ordre: 4
+resultat: Quatre fichiers qui lui disent qui il est, qui tu es et où il travaille
+duree: 40 min
 ---
 
-## Ton agent n'a pas besoin de tout savoir
+Imagine un collègue qui oublie ton prénom tous les matins. Tu lui réexpliques l'entreprise, le ton, les clients. Au bout de trois jours, tu fais le travail toi-même.
 
-Tes lots sont découpés. Chacun a besoin d'informations, et la tentation est de tout coller dans un seul grand document : ta façon de parler, tes tarifs, les règles du client du jour, tes souvenirs. Résultat : un énorme fichier que tu n'oses plus relire.
-
-L'agent doit savoir trois choses : qui il est, qui tu es et ce que ce projet demande. Ce ne sont pas les mêmes informations. Je te montre quatre fichiers. Chacun répond à une seule question.
-
-## Tu vas construire un cerveau simple à relire
-
-À la fin, tu sauras écrire `SOUL.md`, le fichier qui dit qui est ton agent. Tu comprendras aussi le rôle de `USER.md`, `MEMORY.md` et `AGENTS.md`.
+Hermes garde tout ça dans des fichiers texte. Tu les ouvres, tu les lis, tu les corriges. Rien n'est caché.
 
 [[schema:QuatreFichiersQuatreQuestions]]
 
-## `SOUL.md` dit qui est ton agent
+- **`SOUL.md`** : qui est-il ? Son rôle, sa façon de parler, ses réflexes.
+- **`USER.md`** : qui es-tu ? Ton métier, tes habitudes, ce qui t'énerve.
+- **`MEMORY.md`** : qu'a-t-il appris ? C'est son carnet à lui, il le remplit tout seul.
+- **`AGENTS.md`** : où est-on ? Les règles **de ce projet**, dans le dossier du projet.
 
-Ce fichier définit sa personnalité, son ton et sa manière de réagir au doute. Il vit dans `~/.hermes/SOUL.md` (le dossier `.hermes` de ton dossier personnel), ou dans `$HERMES_HOME/SOUL.md` si tu utilises un autre dossier d'accueil.
+Les trois premiers le suivent partout. Le dernier reste sur place. Les règles d'un restaurant n'ont rien à faire chez un avocat.
 
-Il ne contient pas les commandes d'un projet. Il ne contient pas tes secrets. Il ne contient pas la liste des ports d'un serveur.
+## Écris son caractère
 
 [[maquette:SoulMdAnnote]]
 
-Voici un exemple prêt à adapter :
+Le tien peut ressembler à ça :
 
 ```markdown
-# Identité
+# Qui tu es
+Tu m'aides à préparer le travail de mon entreprise de rénovation.
 
-Tu es l'assistant opérationnel d'une petite entreprise de service.
+# Comment tu parles
+En français simple. Le résultat d'abord, puis la raison.
+Tu me contredis quand je me trompe.
 
-## Ta manière de parler
+# Comment tu travailles
+Tu cherches dans mes fichiers avant de me poser une question.
+Quand tu n'es pas sûr, tu l'écris.
+Tu me montres tout ce qui part à l'extérieur, et tu attends.
 
-Tu écris en français simple.
-Tu vas droit au fait.
-Tu sépares les faits, les suppositions et les questions.
-
-## Ta manière de travailler
-
-Tu prépares le travail avant toute action extérieure.
-Tu demandes une validation pour un prix, une promesse ou un envoi.
-Tu cites la source utilisée.
-
-## Ce que tu évites
-
-Tu n'inventes jamais une information manquante.
-Tu ne caches pas une contradiction.
-Tu ne présentes pas une proposition comme une décision prise.
+# Ce que tu ne fais jamais
+Inventer une information qui manque.
+Donner un prix ou une date à un client.
 ```
 
-Lis-le de haut en bas. Le titre donne son rôle général. La première partie fixe sa voix. La deuxième fixe ses réflexes de travail. La dernière empêche les mauvaises habitudes.
+Vingt lignes suffisent. Ensuite, chaque fois qu'il t'agace, ajoute une ligne. C'est comme ça qu'il devient bon, par petites touches.
 
-==Une identité stable guide la manière de répondre. Elle ne donne aucun droit d'agir.==
+## Fais le ménage dans sa mémoire
 
-## Les trois autres fichiers ont un autre travail
+Un détail à connaître : ce qu'il note pendant une conversation est pleinement là à la conversation **suivante**. Et il peut noter une bêtise. « Le client préfère être appelé le soir », alors que c'était vrai une seule fois.
 
-`USER.md` parle de toi : ton nom, ton rôle, tes préférences et ta manière de travailler. `MEMORY.md` garde ce que l'agent a appris sur son environnement, comme un carnet qu'il tient lui-même.
+Une fois par mois, ouvre `MEMORY.md` et barre ce qui n'est plus vrai. Cinq minutes.
 
-`AGENTS.md` parle du projet ouvert : les chemins, les commandes, les règles et la manière de vérifier le travail. Il se range dans le dossier du projet, pas dans `~/.hermes`.
-
-[[schema:KnowledgeLayersDiagram]]
-
-La mémoire est chargée au début d'une session, c'est-à-dire à chaque nouvelle conversation. Une information enregistrée pendant la conversation sera pleinement présente dans la session suivante. Relis donc ce qui a été écrit dans `MEMORY.md` de temps en temps.
-
-## Charge seulement ce qui aide la tâche
-
-Un dossier de support n'a pas besoin de toute ta comptabilité. Un rapport publicitaire n'a pas besoin des conversations privées du client.
-
-Pense à un sac de voyage. Tu prends ce qu'il faut pour la destination. Tu ne transportes pas toute ta maison.
-
-[[schema:SacDeContexte]]
-
-:::exemple Maya sépare sa voix et son projet
-Maya dirige un studio de design. Elle écrit dans `SOUL.md` que son assistant reste direct, calme et honnête sur le doute.
-
-Dans le projet d'un restaurant, `AGENTS.md` contient les livrables, les dossiers et les validations. Quand elle passe à un autre client, l'identité de l'assistant reste. Les règles du restaurant ne suivent pas.
+:::fais Fais les présentations
+1. Ouvre `~/.hermes/SOUL.md` et écris les quatre parties, avec tes mots.
+2. Remplis `USER.md` : ton métier, tes horaires, trois choses que tu détestes dans une réponse.
+3. Crée un `AGENTS.md` dans le dossier de ton essai, avec les règles de ce travail.
+4. Ouvre une conversation neuve et demande : « Qui es-tu, pour qui travailles-tu et qu'est-ce que tu n'as pas le droit de faire ? »
+5. Corrige ce qui sonne faux. Quand il te répond comme quelqu'un qui bosse avec toi depuis un mois, passe à la suite.
 :::
 
-## À toi de jouer
-
-Compte quarante minutes.
-
-1. Ouvre `~/.hermes/SOUL.md`.
-2. Écris son rôle, sa voix, ses réflexes et ses interdits.
-3. Retire toute règle propre à un seul projet.
-4. Crée un `AGENTS.md` dans ton dossier d'essai avec ses règles locales.
-
-À la fin, tu as une identité générale et un projet séparé.
-
-## Version pour ton IA
-
-```text
-Aide-moi à relire mon fichier SOUL.md.
-
-Classe chaque phrase dans une catégorie :
-1. identité générale ;
-2. préférence utilisateur ;
-3. souvenir appris ;
-4. règle propre à un projet ;
-5. secret ou donnée à retirer.
-
-Propose ensuite une version courte de SOUL.md.
-Garde uniquement l'identité, le ton, la manière de travailler et les habitudes à éviter.
-Ne déplace aucun secret dans un autre fichier.
-```
-
-## La suite
-
-Ton agent sait comment se comporter et où trouver les règles du projet. Il est prêt à recevoir un vrai message : un prospect qui écrit sur Telegram, au prochain chapitre.
+Il te connaît. On va le mettre dans ta poche.

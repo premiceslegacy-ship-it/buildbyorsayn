@@ -1,8 +1,9 @@
-import { ANGLE_MORT, SECTIONS } from "@/app/beginner/sections.data";
+import { ANGLE_MORT, SECTIONS, SOCLE_COUNT } from "@/app/beginner/sections.data";
 import { CHAPTER_META, chapterSlug } from "@/app/videos/tutos/chapters";
 import { BLOCS_DATA } from "@/lib/mockData";
 import { canReadBlocSection } from "@/lib/blocAccess";
 import { foundationIntroductionMarkdown, foundationMarkdown } from "@/lib/fondations/content";
+import { hermesMarkdown } from "@/lib/hermes/content";
 import { normalizeProfileTier } from "@/lib/mcpAccess";
 import { SKILLS_CATALOG, SKILL_CATEGORY_LABELS } from "@/lib/skillsCatalog";
 
@@ -21,9 +22,9 @@ export function buildSearchCatalog(rawTier: string | null): SearchItem[] {
   const items: SearchItem[] = [];
   if (foundationAllowed) {
     const foundationGroups = [
-      { id: "fondations-1", title: "Fondations 1 : ce qui ne change pas", chapters: SECTIONS.slice(0, 5), image: "/da/mini/fondations-1.jpg", introduction: foundationIntroductionMarkdown("ce-qui-ne-change-pas") },
-      { id: "fondations-2", title: "Fondations 2 : de l'idée à l'URL", chapters: SECTIONS.slice(5), image: "/da/mini/fondations-2.jpg", introduction: foundationIntroductionMarkdown("de-l-idee-a-l-url") },
-      { id: "distillation", title: "LA DISTILLATION : absorber, produire, distiller", chapters: [ANGLE_MORT], image: "/da/mini/protocole.jpg", introduction: "" },
+      { id: "fondations-1", title: "Le socle", chapters: SECTIONS.slice(0, SOCLE_COUNT), image: "/da/mini/fondations-1.jpg", introduction: foundationIntroductionMarkdown("ce-qui-ne-change-pas") },
+      { id: "fondations-2", title: "Le projet", chapters: SECTIONS.slice(SOCLE_COUNT), image: "/da/mini/fondations-2.jpg", introduction: foundationIntroductionMarkdown("de-l-idee-a-l-url") },
+      { id: "distillation", title: "Le Protocole zéro", chapters: [ANGLE_MORT], image: "/da/mini/protocole.jpg", introduction: "" },
     ];
     for (const group of foundationGroups) {
       const href = group.id === "distillation" ? "/protocole" : `/beginner#${group.chapters[0]?.id ?? ""}`;
@@ -43,7 +44,7 @@ export function buildSearchCatalog(rawTier: string | null): SearchItem[] {
   const hermesAllowed = tier === "full";
   if (hermesAllowed) {
     items.push({ id: "video-hermes", kind: "Vidéo", title: "Hermes Agent : de zéro à ton premier workflow", context: `${Object.keys(CHAPTER_META).length} chapitres`, href: "/videos/tutos", image: "/da/mini/hermes.jpg", locked: false, searchText: `Hermes Agent workflow ${Object.values(CHAPTER_META).map((chapter) => `${chapter.displayTitle} ${chapter.summary}`).join(" ")}` });
-    Object.values(CHAPTER_META).forEach((chapter) => items.push({ id: `hermes-${chapter.path}`, kind: "Chapitre", title: chapter.displayTitle, context: "Hermes Agent", href: `/videos/tutos/${chapterSlug(chapter.path)}`, image: "/da/mini/hermes.jpg", locked: false, searchText: `${chapter.displayTitle} ${chapter.summary} Hermes Agent` }));
+    Object.values(CHAPTER_META).forEach((chapter) => items.push({ id: `hermes-${chapter.path}`, kind: "Chapitre", title: chapter.displayTitle, context: "Hermes Agent", href: `/videos/tutos/${chapterSlug(chapter.path)}`, image: "/da/mini/hermes.jpg", locked: false, searchText: `${chapter.displayTitle} ${chapter.summary} Hermes Agent ${hermesMarkdown(chapter.path)}` }));
   }
   SKILLS_CATALOG.filter((skill) => skillAllowed(tier, skill.access)).forEach((skill) => items.push({ id: `skill-${skill.slug}`, kind: "Skill", title: skill.title, context: SKILL_CATEGORY_LABELS[skill.category], href: `/skills#${skill.slug}`, image: `/da/skills/${skill.slug}.jpg`, locked: false, searchText: `${skill.title} ${skill.description} ${skill.category}` }));
   return items;

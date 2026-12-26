@@ -1,5 +1,5 @@
 import { FONDATIONS_THEMES } from "@/lib/themes";
-import { ANGLE_MORT, SECTIONS } from "@/app/beginner/sections.data";
+import { ANGLE_MORT, SECTIONS, SOCLE_COUNT } from "@/app/beginner/sections.data";
 import { CHAPTER_META, CURRICULUM_SECTIONS, chapterSlug, orderCurriculumFiles } from "@/app/videos/tutos/chapters";
 import { BLOCS_DATA } from "@/lib/blocCatalog";
 import { canReadBlocSection } from "@/lib/blocAccess";
@@ -54,8 +54,8 @@ const FOUNDATION_COURSE: Course = {
   chapters: [...SECTIONS, ANGLE_MORT].map((section, index) => ({
     id: section.id,
     title: section.label,
-    partTitle: index < 5 ? FONDATIONS_THEMES["fondations-1"].theme : FONDATIONS_THEMES["fondations-2"].theme,
-    image: index < 5 ? "/da/mini/fondations-1.jpg" : "/da/mini/fondations-2.jpg",
+    partTitle: index < SOCLE_COUNT ? FONDATIONS_THEMES["fondations-1"].theme : FONDATIONS_THEMES["fondations-2"].theme,
+    image: index < SOCLE_COUNT ? "/da/mini/fondations-1.jpg" : "/da/mini/fondations-2.jpg",
   })),
   canRead: (tier) => {
     const normalized = normalizeProfileTier(tier);

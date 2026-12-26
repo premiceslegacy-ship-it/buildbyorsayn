@@ -30,14 +30,12 @@ test("les cartes Sources gardent de vraies tuiles et des segments défilants", a
   assert.match(css, /\.card \{[^}]*gap: 16px/s);
 });
 
-test("Aujourd’hui nomme le premier contenu sans doubler la rangée", async () => {
+test("Aujourd’hui ouvre sur le prochain chapitre du membre", async () => {
   const [page, css] = await Promise.all([
     readFile("app/dashboard/page.tsx", "utf8"),
     readFile("app/da-app.css", "utf8"),
   ]);
-  assert.match(page, /<h2 className="cont__t">\{firstAccessible\.title\}<\/h2>/);
-  assert.match(page, /Ton premier contenu, \{firstAccessible\.meta\}/);
-  assert.doesNotMatch(page, /<h2 className="cont__t">Commence ici<\/h2>/);
+  assert.match(page, /<NextChapter stages=\{parcours\} lead=\{lead\} \/>/);
   assert.match(css, /padding-bottom: calc\(88px \+ max\(12px, env\(safe-area-inset-bottom\)\)\)/);
 });
 

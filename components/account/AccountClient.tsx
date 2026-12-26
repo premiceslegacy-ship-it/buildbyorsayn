@@ -7,7 +7,6 @@ import { createClient } from "@/lib/supabase/client";
 import { playAppSound } from "@/lib/ui/sound";
 import { ToolLogo } from "@/components/ToolLogo";
 import { AccountIcon } from "./AccountIcon";
-import { BookCallCard } from "@/components/BookCallCard";
 import { UpgradeCard } from "./UpgradeCard";
 import { accountIncludedItems, accountTierLabel } from "./accountPresentation";
 import { MCP_ENTRY_VISIBLE } from "@/lib/mcp/entryVisibility";
@@ -157,7 +156,7 @@ export function AccountClient({
 
           {activeSection === "password" ? <div className="ui3-pane-section"><h2>Mot de passe</h2><form className="ui3-form" onSubmit={savePassword}><div className="ui3-field"><label htmlFor="account-password">Nouveau mot de passe</label><PasswordInput id="account-password" name="password" autoComplete="new-password" /></div><p className="ui3-hint">Au moins 8 caractères, une majuscule, une minuscule et un chiffre.</p><div className="ui3-field"><label htmlFor="account-confirmation">Écris-le encore une fois</label><PasswordInput id="account-confirmation" visibilityLabel="la confirmation du mot de passe" name="confirmation" autoComplete="new-password" /></div><button className="btn btn--p" disabled={busy}>{busy ? "Enregistrement" : "Changer le mot de passe"}</button></form><Link className="ui3-text-link" href="/forgot-password">Mot de passe oublié ?</Link></div> : null}
 
-          {activeSection === "subscription" ? <div className="ui3-pane-section"><h2>Abonnement</h2><article className="ui3-subscription"><h3>{accountTierLabel(tier)}</h3><ul>{included.map((item) => <li key={item}><AccountIcon name="check" />{item}</li>)}</ul><Link className="btn btn--g" href="/checkout">Voir ce qui est inclus</Link></article><UpgradeCard tier={tier} /><BookCallCard /></div> : null}
+          {activeSection === "subscription" ? <div className="ui3-pane-section"><h2>Abonnement</h2><article className="ui3-subscription"><h3>{accountTierLabel(tier)}</h3><ul>{included.map((item) => <li key={item}><AccountIcon name="check" />{item}</li>)}</ul><Link className="btn btn--g" href="/checkout">Voir ce qui est inclus</Link></article><UpgradeCard tier={tier} /></div> : null}
 
           {activeSection === "connections" ? <div className="ui3-pane-section"><h2>Connexions</h2><p>Relie ton assistant à BUILD pour retrouver uniquement les contenus inclus dans ton accès.</p><div className="ui3-connection"><span className={`ui3-logo-row ${styles.logos}`} aria-label="Claude, ChatGPT, Hermes et Oh My Pi">{["Claude", "ChatGPT", "Hermes Agent", "Oh My Pi"].map((tool) => <span key={tool}><ToolLogo name={tool} size={104} /></span>)}</span><strong>{connectionStatus === "connected" ? "Connexion active" : connectionStatus === "disconnected" ? "À configurer" : "Vérification indisponible"}</strong></div><Link className="btn btn--p" href="/dashboard/mcp">Gérer la connexion</Link></div> : null}
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight, Hand, RotateCcw } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./kit.module.css";
@@ -29,13 +28,18 @@ export function KitFrame({ title, description, ariaLabel, accent = "#22d96e", ki
 }) {
   const reduceMotion = useReducedMotion();
   const style: AccentStyle = { "--kit-em": accent };
-  const shownKeys = (keys ?? []).filter((key) => key.label);
+  const shownKeys = (keys ?? []).map((key) => key.label.trim()).filter(Boolean);
+  const accessibleName = [title, ariaLabel, description, legend, ...shownKeys, disclaimer]
+    .map((part) => part?.trim())
+    .filter((part): part is string => Boolean(part))
+    .filter((part, index, parts) => parts.indexOf(part) === index)
+    .join(" ");
 
   return <motion.figure
     className={styles.frame}
     data-kit-schema={kind}
     role="img"
-    aria-label={ariaLabel}
+    aria-label={accessibleName}
     style={style}
     initial={{ opacity: 1, y: 12, scale: .985 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -43,25 +47,8 @@ export function KitFrame({ title, description, ariaLabel, accent = "#22d96e", ki
     transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 158, damping: 25, mass: 1 }}
   >
     <div className={styles.canvas}>
-      <figcaption className={styles.frameHeader}>
-        <h3>{title}</h3>
-        {description ? <p>{description}</p> : null}
-      </figcaption>
+      <figcaption className={styles.frameHeader}><h3>{title}</h3></figcaption>
       <div className={styles.body}>{children}</div>
-      {legend || shownKeys.length || disclaimer ? <footer className={styles.legend} data-schema-legend="">
-        {shownKeys.map((key) => <span className={styles.legendKey} key={`${key.swatch}-${key.label}`}>
-          <KeySwatch swatch={key.swatch} />{key.label}
-        </span>)}
-        {legend ? <p>{legend}</p> : null}
-        {disclaimer ? <small className={styles.disclaimer}>{disclaimer}</small> : null}
-      </footer> : null}
     </div>
   </motion.figure>;
-}
-
-function KeySwatch({ swatch }: { swatch: KitKey["swatch"] }) {
-  if (swatch === "human") return <Hand aria-hidden="true" data-swatch={swatch} />;
-  if (swatch === "arrow") return <ArrowRight aria-hidden="true" data-swatch={swatch} />;
-  if (swatch === "loop") return <RotateCcw aria-hidden="true" data-swatch={swatch} />;
-  return <i aria-hidden="true" data-swatch={swatch} />;
 }

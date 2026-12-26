@@ -17,7 +17,7 @@ export type LessonPlayback =
     }
   | { ok: false };
 
-const SECTION_ID = /^b\d+-s[0-9a-z]+$/;
+const SECTION_ID = /^b\d+-[sv][0-9a-z]+$/;
 const MIN_TOKEN_LIFETIME_SECONDS = 7200;
 
 /**

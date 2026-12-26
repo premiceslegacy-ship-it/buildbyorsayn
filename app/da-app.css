@@ -218,22 +218,6 @@ html.r2-reader-open .da.da-app.has-tabbar {
 .da.da-app .feat__d { font: 400 17px/1.5 var(--font); color: var(--t2); max-width: 30em; text-wrap: pretty; }
 .da.da-app .feat__act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 6px; }
 @media (min-width: 1069px) { .da.da-app .feat__t { font-size: 32px; } .da.da-app .feat__d { font-size: 19px; } }
-/* Réservation d'un appel : une carte utile, distincte des rails de contenu. */
-.da.da-app .book-call-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 32px; margin-inline: var(--gutter); padding: 32px; border-radius: var(--r-l); background: var(--carte-2); }
-.da.da-app .book-call-card__visual { width: 136px; height: 136px; display: grid; place-items: center; flex: none; }
-.da.da-app .book-call-card__image { display: block; width: 100%; height: 100%; object-fit: contain; }
-.da.da-app .book-call-card__text { display: grid; gap: 6px; min-width: 0; }
-.da.da-app .book-call-card__text h2 { font: 600 clamp(21px, 2.2vw, 28px)/1.15 var(--font-t); letter-spacing: -.025em; color: var(--encre); text-wrap: balance; }
-.da.da-app .book-call-card__text p { max-width: 42em; font: 400 16px/1.45 var(--font); color: var(--t2); text-wrap: pretty; }
-.da.da-app .book-call-card__cta { min-height: 44px; white-space: nowrap; }
-.da.da-app .ui3-account-pane .book-call-card { grid-template-columns: auto minmax(0, 1fr); margin-inline: 0; }
-.da.da-app .ui3-account-pane .book-call-card__cta { grid-column: 1 / -1; justify-self: start; }
-@media (max-width: 734px) {
-  .da.da-app .book-call-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
-  .da.da-app .book-call-card__visual { width: 112px; height: 112px; }
-  .da.da-app .book-call-card__cta { grid-column: auto; justify-self: start; }
-  .da.da-app .ui3-account-pane .book-call-card { grid-template-columns: 1fr; }
-}
 
 /* Nouveautés. */
 .da.da-app .hero--app .seg { margin-top: 10px; }

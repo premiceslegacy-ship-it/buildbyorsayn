@@ -2,26 +2,7 @@ import { Compare, Fork, Ladder } from "../kit";
 
 const EM = "#22d96e";
 
-export function AdoptionLaddersDiagramV2() {
-  return <Ladder
-    title="Six marches, dans cet ordre"
-    description="Tu montes d'une marche seulement quand la précédente a fait ses preuves."
-    legend="Lis du bas vers le haut : chaque droit s'ajoute après une preuve."
-    ariaLabel="Six marches : observer sur des dossiers fictifs, préparer sans rien envoyer, quelques vrais cas validés, plus de cas, un nouvel outil avec un droit précis, puis suivre la qualité et le coût."
-    accent={EM}
-    rungs={[
-      { label: "Observer", detail: "Dossiers fictifs" },
-      { label: "Préparer", detail: "Rien n'est envoyé" },
-      { label: "Quelques cas", detail: "Tu valides tout" },
-      { label: "Plus de cas", detail: "Après les preuves" },
-      { label: "Nouvel outil", detail: "Un droit précis" },
-      { label: "Suivre", detail: "Qualité et coût" },
-    ]}
-    accentIndex={5}
-    lowLabel="Peu de droits"
-    highLabel="Preuves accumulées"
-  />;
-}
+
 
 export function EscalierDesDroitsDiagram() {
   return <Ladder

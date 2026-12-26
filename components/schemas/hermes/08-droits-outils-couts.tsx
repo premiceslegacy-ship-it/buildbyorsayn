@@ -2,21 +2,7 @@ import { Rings, Steps, ToolMap, Workflow } from "../kit";
 
 const EM = "#22d96e";
 
-export function AuthorityLayersDiagram() {
-  return <Steps
-    title="Écrire, bloquer, tester"
-    description="Pour « ne publie jamais sans moi », la phrase ne suffit pas : il faut aussi le réglage et la preuve."
-    legend="Tant que le test du refus n'a pas eu lieu, la limite reste une promesse."
-    ariaLabel="Trois protections dans l'ordre : la consigne écrit la limite, le réglage retire le droit de publier au compte, le test du refus demande une publication et vérifie qu'elle est refusée. Le test du refus est mis en avant."
-    accent={EM}
-    items={[
-      { label: "Consigne", detail: "« Ne publie jamais sans moi »" },
-      { label: "Réglage", detail: "Le compte n'a pas le droit de publier" },
-      { label: "Test du refus", detail: "Tu demandes de publier : refus" },
-    ]}
-    accentIndex={2}
-  />;
-}
+
 
 export function TrousseauMinimalDiagram() {
   return <ToolMap
@@ -53,20 +39,4 @@ export function MainAvantLeMondeExterieurDiagram() {
   />;
 }
 
-export function CompteurDeMissionDiagram() {
-  return <Rings
-    title="Le coût vient de toute la mission"
-    description="La réponse finale n'est qu'une partie de la facture : la mission entière se compte."
-    legend="Fixe une limite par appel, une pour toute la mission, et un arrêt."
-    ariaLabel="Le total de la mission est au centre. Autour, quatre postes de coût : le modèle principal, la recherche avec Perplexity et Treg, les appels d'outils, et les sous-tâches déléguées. Les sous-tâches sont mises en avant."
-    accent={EM}
-    core="Total"
-    rings={[
-      { label: "Modèle", detail: "Le modèle principal" },
-      { label: "Recherche", detail: "Perplexity et Treg" },
-      { label: "Outils", detail: "Chaque appel externe" },
-      { label: "Sous-tâches", detail: "Le travail délégué" },
-    ]}
-    accentIndex={3}
-  />;
-}
+

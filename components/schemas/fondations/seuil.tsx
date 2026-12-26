@@ -40,17 +40,4 @@ export function PremierProjetVersMethodeDiagram() {
   />;
 }
 
-export function DeuxPortesDuSeuilDiagram() {
-  return <Fork
-    title="Deux portes après les Fondations"
-    description="Tu peux repartir d'une conversation neuve à chaque projet, ou garder ce que tu as déjà construit."
-    legend="La porte verte demande du travail : relire, trier et retirer ce qui ne tient pas."
-    ariaLabel="Ton prochain projet ouvre deux portes : repartir de zéro dans une nouvelle conversation avec les mêmes erreurs, ou garder ta méthode en ajoutant une règle après chaque mission, chemin conseillé."
-    accent={EM}
-    situation="Ton prochain projet"
-    outcomes={[
-      { label: "Repartir de zéro", condition: "Nouvelle conversation, mêmes erreurs", rejected: true },
-      { label: "Garder ta méthode", condition: "Une règle de plus après chaque mission", recommended: true },
-    ]}
-  />;
-}
+

@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useRef, useState, type ReactNode } from "react";
+import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Download, FileText, X } from "lucide-react";
 import { AdCard } from "@/components/schemas/kit/AdCard";
 import { WebPageCompare } from "@/components/schemas/kit/WebPage";
@@ -8,11 +8,15 @@ import { readerVisualElement, type ReaderVisualKind } from "@/components/schemas
 import { animateAppElement } from "@/lib/ui/motion";
 import { playAppSound } from "@/lib/ui/sound";
 import { readerImageSource, readerMarkdownHref } from "./readerModel";
+import { faisKey, loadFais, saveFais } from "./faisStorage";
 import { ToolLogo } from "@/components/ToolLogo";
 import { TOOL_LOGOS } from "@/lib/tools/registry";
+import { getSkillBySlug } from "@/lib/skillsCatalog";
+import { canDownloadSkill } from "@/app/skills/access";
 import {
   parseBeforeAfterPairs,
   parseDirectiveOpening,
+  parseFaisSteps,
   parseReaderDirective,
   splitExampleContent,
   type BeforeAfterPair,
@@ -24,14 +28,20 @@ type ReaderSkillFile = { slug: string; title: string; description: string };
 export type ReaderProseSection = {
   content: string;
   skillFiles?: readonly ReaderSkillFile[];
+  userId?: string;
+  chapterId?: string;
+  tier?: string | null;
 };
 
 type MarkdownOptions = {
   allowedLocalPaths?: readonly string[];
   localBaseHref?: string;
+  userId?: string;
+  chapterId?: string;
+  tier?: string | null;
 };
 
-function CodeBlock({ code }: { code: string }) {
+function Command({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -53,7 +63,15 @@ function CodeBlock({ code }: { code: string }) {
     }
   };
 
-  return <div className={styles.codeBlock}><pre><code>{code}</code></pre><button ref={button} className={styles.iconButton} type="button" data-sfx="none" aria-label="Copier ce code" onClick={() => void copy()}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}</button></div>;
+  return <div className={styles.codeBlock}>
+    <strong>Commande</strong>
+    <span>{code}</span>
+    <button ref={button} className={styles.iconButton} type="button" data-sfx="none" aria-label={copied ? "Commande copiée" : "Copier la commande"} onClick={() => void copy()}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}</button>
+  </div>;
+}
+
+function frenchQuotes(text: string) {
+  return text.replace(/« +/g, "«\u00a0").replace(/ +»/g, "\u00a0»");
 }
 
 function inline(text: string, options: MarkdownOptions): ReactNode[] {
@@ -61,7 +79,7 @@ function inline(text: string, options: MarkdownOptions): ReactNode[] {
   const tokens = /(!\[[^\]\n]*\]\([^\s)]+(?:\s+"[^"]*")?\)|\[[^\]\n]+\]\([^\s)]+\)|`[^`\n]+`|==[^=\n]+==|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_)/g;
   let offset = 0;
   for (const match of text.matchAll(tokens)) {
-    nodes.push(text.slice(offset, match.index));
+    nodes.push(frenchQuotes(text.slice(offset, match.index)));
     const token = match[0];
     const image = token.match(/^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/);
     const link = token.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
@@ -82,11 +100,11 @@ function inline(text: string, options: MarkdownOptions): ReactNode[] {
       nodes.push(<mark className={styles.highlight} data-reader-highlight="true" key={match.index}>{inline(token.slice(2, -2), options)}</mark>);
     } else {
       const strong = token.startsWith("**") || token.startsWith("__");
-      nodes.push(createElement(strong ? "strong" : "em", { key: match.index }, token.slice(strong ? 2 : 1, strong ? -2 : -1)));
+      nodes.push(createElement(strong ? "strong" : "em", { key: match.index }, frenchQuotes(token.slice(strong ? 2 : 1, strong ? -2 : -1))));
     }
     offset = match.index! + token.length;
   }
-  nodes.push(text.slice(offset));
+  nodes.push(frenchQuotes(text.slice(offset)));
   return nodes;
 }
 
@@ -203,6 +221,62 @@ function BeforeAfterGallery({ content, options }: { content: string; options: Ma
     </article>)}
   </section>;
 }
+function FaisTimeline({ title, steps, options, directiveIndex }: {
+  title?: string;
+  steps: readonly string[];
+  options: MarkdownOptions;
+  directiveIndex: number;
+}) {
+  const storageKey = faisKey(options.userId, options.chapterId, directiveIndex);
+  const headingId = `reader-fais-${(options.chapterId ?? "chapter").replace(/[^a-z0-9_-]/gi, "-")}-${directiveIndex}`;
+  const [checked, setChecked] = useState<boolean[]>(() => steps.map(() => false));
+  const items = useRef<Array<HTMLLIElement | null>>([]);
+  const status = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (!storageKey) return;
+    try {
+      const saved = loadFais(window.localStorage, storageKey, steps.length);
+      if (saved) {
+        const frame = requestAnimationFrame(() => setChecked(saved));
+        return () => cancelAnimationFrame(frame);
+      }
+    } catch {
+      // Private browsing can deny storage; the checklist still works for this visit.
+    }
+  }, [storageKey, steps.length]);
+
+  const complete = steps.length > 0 && checked.length === steps.length && checked.every(Boolean);
+  const toggle = (index: number, value: boolean) => {
+    const next = steps.map((_, stepIndex) => stepIndex === index ? value : Boolean(checked[stepIndex]));
+    setChecked(next);
+    if (storageKey) {
+      try {
+        saveFais(window.localStorage, storageKey, next);
+      } catch {
+        // The visible checklist remains interactive when storage is unavailable.
+      }
+    }
+    const finished = next.length > 0 && next.every(Boolean) && !complete;
+    void playAppSound(finished ? "confirm" : "select");
+    const node = items.current[index]?.querySelector<HTMLElement>("label > span");
+    if (node) animateAppElement(node, [{ transform: "scale(.78)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], "rebond");
+    if (finished && status.current) animateAppElement(status.current, [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], "vif");
+  };
+
+  return <section className={styles.faisTimeline} data-reader-fais="" aria-labelledby={headingId} data-complete={complete ? "true" : undefined}>
+    <h3 id={headingId}>{title ?? "À faire"}</h3>
+    <ol>{steps.map((step, index) => <li ref={(element) => { items.current[index] = element; }} key={`${directiveIndex}-${index}`} data-done={checked[index] ? "true" : undefined}>
+      <label>
+        <input type="checkbox" data-sfx="none" checked={checked[index] ?? false} onChange={(event) => toggle(index, event.currentTarget.checked)} />
+        <span className={styles.faisNumber} aria-hidden="true">{checked[index] ? <Check size={19} strokeWidth={3} /> : index + 1}</span>
+        <span className={styles.faisText}>{inline(step, options)}</span>
+      </label>
+    </li>)}</ol>
+    <p ref={status} className={styles.faisStatus} role="status" aria-live="polite" aria-atomic="true">{complete ? <><Check aria-hidden="true" />C’est fait.</> : null}</p>
+  </section>;
+}
+
 
 function RichDirective({ kind, title, content, options }: {
   kind: "avant-apres" | "exemple" | "retiens";
@@ -223,6 +297,20 @@ function RichDirective({ kind, title, content, options }: {
     <div className={styles.richCardBody}><Markdown content={content} options={options} /></div>
   </aside>;
 }
+function SkillDirectiveCard({ slug, content, options }: { slug?: string; content: string; options: MarkdownOptions }) {
+  const skill = slug ? getSkillBySlug(slug) : undefined;
+  const description = content.trim().replace(/\s+/g, " ");
+  if (!skill || !description || !canDownloadSkill(options.tier ?? null, skill.access)) return null;
+  return <aside className={styles.skillDirective} aria-label={`Le skill ${skill.title}`}>
+    <div className={styles.skillDirectiveCopy}>
+      <span>Le skill</span>
+      <strong>{skill.title}</strong>
+      <p>{inline(description, options)}</p>
+    </div>
+    <a className={styles.skillDirectiveAction} href={`/skills#${encodeURIComponent(skill.slug)}`}><FileText aria-hidden="true" />Voir</a>
+  </aside>;
+}
+
 
 function stripFrontmatter(content: string): string {
   const normalized = content.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
@@ -276,6 +364,20 @@ function Markdown({ content, options }: { content: string; options: MarkdownOpti
         index = cursor;
         continue;
       }
+      if (directive.kind === "skill") {
+        blocks.push(<SkillDirectiveCard key={key} slug={directive.title} content={directive.content} options={options} />);
+        index = directive.endIndex + 1;
+        continue;
+      }
+
+      if (directive.kind === "fais") {
+        const steps = parseFaisSteps(directive.content);
+        blocks.push(steps.length
+          ? <FaisTimeline key={`${options.userId}:${options.chapterId}:${key}`} title={directive.title} steps={steps} options={options} directiveIndex={key} />
+          : <Markdown key={key} content={directive.content} options={options} />);
+        index = directive.endIndex + 1;
+        continue;
+      }
       blocks.push(<RichDirective key={key} kind={directive.kind} title={directive.title} content={directive.content} options={options} />);
       index = directive.endIndex + 1;
       continue;
@@ -293,7 +395,7 @@ function Markdown({ content, options }: { content: string; options: MarkdownOpti
       continue;
     }
 
-    const fence = line.match(/^\s*(`{3,}|~{3,})[^`]*$/);
+    const fence = line.match(/^\s*(`{3,}|~{3,})\s*([^`]*)$/);
     if (fence) {
       const key = index;
       const code: string[] = [];
@@ -301,21 +403,31 @@ function Markdown({ content, options }: { content: string; options: MarkdownOpti
       const close = new RegExp(`^\\s*${fence[1][0]}{${fence[1].length},}\\s*$`);
       while (index < lines.length && !close.test(lines[index])) code.push(lines[index++]);
       if (index < lines.length) index += 1;
-      blocks.push(<CodeBlock key={key} code={code.join("\n")} />);
+      const source = code.join("\n").trim();
+      const language = fence[2].trim();
+      const shell = /^(?:sh|bash|shell|zsh|powershell|console|terminal)$/i.test(language);
+      if (shell || /^(?:[$>] +)?(?:git|hermes|curl|npm|npx|brew|pip|uv)\s/.test(source)) {
+        blocks.push(<Command key={key} code={source.replace(/^[$>] +/gm, "")} />);
+      } else if (source) {
+        const fileName = /\.[a-z0-9]+$/i.test(language) ? language : "Extrait de fichier";
+        blocks.push(<figure key={key} className={styles.documentSheet}>
+          <figcaption><FileText size={20} aria-hidden="true" />{fileName}</figcaption>
+          <div>{source}</div>
+        </figure>);
+      }
       continue;
     }
 
     if (/^\s*\|/.test(line) && /^\s*\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(lines[index + 1] || "")) {
       const key = index;
-      const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
-      const headers = cells(line);
+      const headers = line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
       index += 2;
       const rows: ReactNode[] = [];
       while (index < lines.length && /^\s*\|/.test(lines[index])) {
-        const values = cells(lines[index]);
-        rows.push(<tr key={index++}>{headers.map((header, cellIndex) => <td key={header || cellIndex} data-l={header}>{inline(values[cellIndex] || "", options)}</td>)}</tr>);
+        const values = lines[index].trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+        rows.push(<li key={index++}>{headers.map((header, cellIndex) => values[cellIndex] ? <span className={styles.markdownTableCell} key={`${header}-${cellIndex}`}><strong>{inline(header, options)}</strong>{inline(values[cellIndex], options)}</span> : null)}</li>);
       }
-      blocks.push(<div className={styles.markdownTable} key={key} role="region" aria-label={`Tableau : ${headers.join(", ")}`} tabIndex={0}><table><thead><tr>{headers.map((header, cellIndex) => <th key={header || cellIndex} scope="col">{inline(header, options)}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>);
+      blocks.push(<ul className={styles.markdownTableList} key={key} aria-label={`Repères : ${headers.join(", ")}`}>{rows}</ul>);
       continue;
     }
 
@@ -342,7 +454,8 @@ function Markdown({ content, options }: { content: string; options: MarkdownOpti
       while (index < lines.length) {
         const item = lines[index].match(/^\s*(?:([-+*])|(\d+)[.)])\s+(.+)$/);
         if (!item || Boolean(item[2]) !== ordered) break;
-        items.push(<li key={index++}>{inline(item[3], options)}</li>);
+        const itemKey = index++;
+        items.push(<li key={itemKey}><span className={styles.markdownListMarker} aria-hidden="true">{ordered ? item[2] : null}</span><span className={styles.markdownListText}>{inline(item[3], options)}</span></li>);
       }
       blocks.push(createElement(ordered ? "ol" : "ul", { key, ...(ordered ? { start: Number(list[2]) } : {}) }, items));
       continue;
@@ -356,19 +469,14 @@ function Markdown({ content, options }: { content: string; options: MarkdownOpti
     const paragraph = [line];
     const key = index++;
     while (index < lines.length && !startsMarkdownBlock(lines, index)) paragraph.push(lines[index++]);
-    const paragraphText = paragraph.join(" ");
-    if (/^Version pour (?:ton|l['’])IA\s*:/i.test(paragraphText)) {
-      blocks.push(<aside className={styles.aiVersion} key={key}><p>{inline(paragraphText, options)}</p></aside>);
-    } else {
-      blocks.push(<p key={key}>{inline(paragraphText, options)}</p>);
-    }
+    blocks.push(<p key={key}>{inline(paragraph.join(" "), options)}</p>);
   }
   return <>{blocks}</>;
 }
 
 export function ReaderProse({ section, allowedLocalPaths, localBaseHref }: { section: ReaderProseSection; allowedLocalPaths?: readonly string[]; localBaseHref?: string }) {
   return <>
-    <Markdown content={section.content} options={{ allowedLocalPaths, localBaseHref }} />
+    <Markdown content={section.content} options={{ allowedLocalPaths, localBaseHref, userId: section.userId, chapterId: section.chapterId, tier: section.tier }} />
     {section.skillFiles?.map((skill) => <article className={styles.skillFile} key={skill.slug}>
       <span className={styles.skillIcon}><FileText aria-hidden="true" /></span>
       <span className={styles.skillCopy}><strong>{skill.title}</strong><span>{skill.description}</span></span>

@@ -39,6 +39,7 @@ export default async function HermesLearningBlockPage({ params }: { params: Prom
       displayName={identity?.displayName}
       displayEmail={identity?.displayEmail}
       initials={identity?.initials}
+      assistant={false}
     />
     <ReaderView
       title="Hermes Agent"
@@ -46,6 +47,7 @@ export default async function HermesLearningBlockPage({ params }: { params: Prom
       backLabel="Hermes Agent"
       backHref="/videos/tutos"
       sections={sections}
+      tier={identity?.tier ?? null}
       initialMode="texte"
       initialChapter={slug}
       syncAddress={false}

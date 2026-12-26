@@ -81,6 +81,9 @@ export default async function DevReaderPage({ searchParams }: { searchParams: Pr
       {scrollTop > 0 || visual ? <DevReaderScroll top={scrollTop} visual={visual} /> : null}
       <ReaderView
         title={bloc.titre}
+        thumbnailSrc={`/da/mini/b${bloc.displayNumber}.jpg`}
+        tier="full"
+        userId="dev-lecteur"
         toolbarTitle={`Bloc ${bloc.displayNumber}`}
         backLabel="Planche"
         backHref="/dev/schemas?cours=coffre"
@@ -110,12 +113,15 @@ export default async function DevReaderPage({ searchParams }: { searchParams: Pr
       number: String(index + 1).padStart(2, "0"),
       title: CHAPTER_META[chapter.path]?.displayTitle ?? chapter.path.replace(/\.md$/, ""),
       summary: CHAPTER_META[chapter.path]?.summary,
-      markdown: chapter.path === selected.path ? chapter.markdown : undefined,
+      markdown: chapter.markdown,
     }));
     return <DaRoot className="da-app">
       {scrollTop > 0 || visual ? <DevReaderScroll top={scrollTop} visual={visual} /> : null}
       <ReaderView
         title="Hermes Agent"
+        thumbnailSrc="/da/mini/hermes.jpg"
+        tier="full"
+        userId="dev-lecteur"
         toolbarTitle="Hermes Agent"
         backLabel="Planche"
         backHref="/dev/schemas?cours=hermes"
@@ -166,6 +172,9 @@ export default async function DevReaderPage({ searchParams }: { searchParams: Pr
     {scrollTop > 0 || typeof query.nom === "string" ? <DevReaderScroll top={scrollTop} visual={typeof query.nom === "string" ? query.nom : undefined} /> : null}
     <ReaderView
       title="Fondations"
+      thumbnailSrc="/da/mini/fondations-1.jpg"
+      tier="full"
+      userId="dev-lecteur"
       toolbarTitle="Fondations"
       backLabel="Planche"
       backHref="/dev/schemas"

@@ -1,91 +1,41 @@
 ---
 id: build-agentique-entreprise-06
-titre: Fais passer un prospect de la pub au suivi client
+titre: Accompagne un client de la première pub au merci
 ordre: 18
+resultat: Le trajet complet d'un client, et le prochain morceau à améliorer
+duree: 1 h
 ---
 
-## Le travail utile traverse plusieurs outils
+Une femme voit ta vidéo dans le bus. Elle clique, elle remplit trois lignes, elle reçoit une réponse, vous parlez, elle achète, elle a un souci, tu le règles, elle en parle à sa sœur.
 
-Jeudi, 14 h. Une personne clique sur ta publicité Instagram. Elle remplit un formulaire. Sa fiche arrive dans le CRM (le carnet où tu notes tes prospects). Tu lui réponds, tu fais un devis, tu livres, puis elle écrit au support.
-
-Si personne ne garde le même dossier d'un bout à l'autre, chaque outil raconte l'histoire à sa façon, et la personne doit tout répéter.
-
-## Tu vas construire un workflow complet de métier
-
-À la fin, tu sauras dire qui fait quoi entre toi, ton agent et les outils, à chaque étape. Et tu auras posé une validation de ta main avant chaque engagement : une publication, une dépense, un prix.
+Pour elle, c'est **une** histoire. Chez toi, il y a sept outils, quatre métiers, et une vingtaine d'endroits où l'histoire peut s'arrêter.
 
 [[schema:ParcoursProspectComplet]]
 
-## Marketing : de la veille à la publication
+## Suis-la
 
-Le matin, `Perplexity` cherche des sources sur ton sujet. `Notion` garde les idées retenues. Ton agent prépare trois angles de post. `Instagram` ou `YouTube` ne reçoit que le contenu que tu as validé.
-
-Toi, tu choisis l'angle, la preuve et l'heure de publication.
-
-[[schema:WorkflowMarketing]]
-
-## Ads : de la recherche au rapport
-
-L'agent rassemble les créations concurrentes que tu as le droit de consulter, classe les angles et prépare des variantes. Tu finalises les visuels dans `Figma`. La plateforme publicitaire ne reçoit la campagne qu'après ton accord.
-
-Chaque lundi, il prépare un tableau : dépenses de la semaine, écarts par rapport au prévu, trois pistes. Tu décides du budget et du changement.
-
-[[schema:WorkflowAds]]
-
-## CRM, support et devis : la personne reste visible
-
-Quand le prospect écrit, `Gmail` ou `WhatsApp` reçoit la demande. `Notion` garde sa fiche. `Google Agenda` garde le rendez-vous. `Stripe` confirme l'acompte.
-
-Au support, l'agent cherche la réponse dans tes documents et prépare le message. Pour le devis, il vérifie les pièces reçues et remplit le modèle. Toi, tu valides le geste commercial, le prix et l'envoi.
-
-[[schema:WorkflowCRMDevisSupport]]
-
-==L'agent fait circuler le dossier. Chaque métier garde sa décision.==
-
-## Garde la même identité du début à la fin
-
-Le dossier porte un numéro (par exemple « D-0142 »), sa version, son état (en attente, en cours, terminé) et le nom du prochain responsable. Chaque outil ajoute ce qu'il sait sans effacer l'origine.
+- **La vidéo.** Elle parlait de quoi ? Garde cette information avec la personne. C'est avec ces mots qu'elle est arrivée.
+- **La demande.** L'agent crée la fiche et cherche ce qui manque.
+- **La réponse.** Il la prépare. Tu la lis, tu l'envoies.
+- **L'échange.** Tu parles, il prend des notes si elle est d'accord, et il prépare la proposition.
+- **Le oui.** Le paiement arrive, le projet s'ouvre avec tout ce qui a été dit. Elle n'a rien à répéter.
+- **Après.** Une question ? Il cherche la réponse dans tes documents, et toi tu gardes les cas délicats.
+- **Et ça revient au début.** Ce qu'elle a aimé, ses mots, ses doutes : c'est ta prochaine vidéo.
 
 [[schema:WorkflowCrossPoleDiagram]]
 
-:::exemple Une coach suit un prospect sans le harceler
-Une publicité mène vers un formulaire. Le CRM reçoit le besoin et la date souhaitée.
+La dernière flèche est la plus rentable et presque personne ne la branche. La phrase qu'une cliente te dit en partant vend mieux que tout ce que tu écriras seul.
 
-L'agent prépare une réponse et propose un rendez-vous. La coach relit et valide le message. Après l'appel, il prépare le devis, sans choisir le prix.
+## N'automatise pas l'histoire entière
 
-Si la personne dit non, la raison reste écrite dans sa fiche. Aucune relance ne repart sans une règle que la coach a posée.
+Fais-la d'abord vivre à la main, avec un tableau. Regarde où elle casse. Répare cet endroit. Tu auras envie de tout brancher un dimanche soir, et lundi tu ne sauras plus quel morceau envoie des messages à qui.
+
+:::fais Suis une vraie personne
+1. Choisis un client récent et reconstruis son histoire, date par date.
+2. Marque chaque endroit où il a dû répéter quelque chose, ou attendre.
+3. Choisis le pire et répare-le, avec un agent si c'est utile.
+4. Ajoute « d'où elle vient » et « ses mots » sur ta fiche.
+5. Une fois par mois, donne ces mots à celui qui fait tes contenus. Quand quelqu'un t'écrit « on dirait que tu parles de moi », la boucle est fermée.
 :::
 
-## À toi de jouer
-
-Compte une heure.
-
-1. Dessine sur une feuille le chemin d'un prospect réel, de la pub au suivi.
-2. Place un seul outil par opération.
-3. Écris à chaque passage qui décide.
-4. Ajoute trois cas qui cassent : un refus, un doublon, une coupure en plein envoi.
-
-À la fin, tu as un workflow complet que ton équipe peut relire.
-
-## Version pour ton IA
-
-```text
-Voici le parcours actuel d'un prospect : [étapes].
-
-Transforme-le en workflow complet.
-Pour chaque étape, indique :
-1. l'objet transmis ;
-2. l'outil utilisé ;
-3. ce que je fais ;
-4. ce que l'agent prépare ;
-5. ce que l'outil exécute ;
-6. l'endroit où une personne valide ;
-7. la suite en cas de refus ou de coupure.
-
-Garde le même identifiant de dossier.
-Ne propose aucune publication, dépense ou relance sans accord.
-```
-
-## La suite
-
-Ton parcours est dessiné de bout en bout. Au chapitre suivant, tu le lances sur quelques vrais dossiers, et tu n'élargis que ce qui tient.
+Tout marche sur un cas. Faire grandir, c'est un autre exercice, et ça se fait par petites marches.

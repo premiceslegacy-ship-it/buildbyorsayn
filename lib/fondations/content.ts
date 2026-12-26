@@ -7,6 +7,11 @@ const CONTENT_ROOT = path.join(process.cwd(), "content", "fondations");
 
 const CHAPTER_FILES = {
   mindset: "mindset.md",
+  role: "role.md",
+  vision: "vision.md",
+  bruit: "bruit.md",
+  "methode-ia": "methode-ia.md",
+  masse: "masse.md",
   psychologie: "psychologie.md",
   vente: "vente.md",
   copywriting: "copywriting.md",
@@ -49,7 +54,7 @@ export function foundationIntroductionMarkdown(introductionId: FoundationIntrodu
 }
 
 export function foundationIntroductionForSection(sectionId: BeginnerSectionId): string | undefined {
-  if (["mindset", "psychologie", "vente", "copywriting", "marketing"].includes(sectionId)) {
+  if (["mindset", "role", "vision", "bruit", "methode-ia", "masse", "psychologie", "vente", "copywriting", "marketing"].includes(sectionId)) {
     return foundationIntroductionMarkdown("ce-qui-ne-change-pas");
   }
   if (["penser", "environnement", "visuels", "site-web", "url"].includes(sectionId)) {

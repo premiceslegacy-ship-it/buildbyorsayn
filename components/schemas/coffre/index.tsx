@@ -34,6 +34,7 @@ import { intro_4_VISUALS } from "./intro-4";
 import { intro_5_VISUALS } from "./intro-5";
 import { intro_6_VISUALS } from "./intro-6";
 import { intro_7_VISUALS } from "./intro-7";
+import { TRAJET_VISUALS } from "./trajets";
 import { createCoffreVisualComponent } from "./render";
 
 export const COFFRE_VISUAL_DEFINITIONS = [
@@ -72,6 +73,7 @@ export const COFFRE_VISUAL_DEFINITIONS = [
   ...intro_4_VISUALS,
   ...intro_5_VISUALS,
   ...intro_6_VISUALS,
+  ...TRAJET_VISUALS,
   ...intro_7_VISUALS,
 ] as const;
 

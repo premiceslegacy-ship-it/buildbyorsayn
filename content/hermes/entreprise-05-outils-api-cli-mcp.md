@@ -1,92 +1,40 @@
 ---
 id: build-agentique-entreprise-05
-titre: Connecte les bons outils, pas tous les outils
+titre: Branche les outils de l'équipe, un geste à la fois
 ordre: 17
+resultat: Une liste de gestes autorisés et un interdit vérifié
+duree: 40 min
 ---
 
-## Trois portes peuvent mener au même logiciel
+Tu ouvres la liste des connecteurs. Gmail, Notion, Stripe, l'agenda, le drive. Tu coches tout, « on verra bien ».
 
-Ton skill de devis est prêt. Pour travailler, il doit lire un mail dans Gmail et remplir une fiche dans Notion. Il y a trois façons de lui ouvrir ces logiciels.
+Ton agent a maintenant deux cents actions possibles. Il en a besoin de quatre. À chaque question, il relit les deux cents, il choisit parfois la mauvaise, et tu paies la lecture.
 
-Une API, c'est le guichet par lequel deux logiciels se parlent : ton programme envoie une demande, le service répond. Une CLI est une commande que tu tapes dans le terminal, par exemple `gh` pour GitHub. MCP présente des outils à un agent dans un format commun, comme une prise standard.
+## Pense en gestes
 
-Le nom de la porte change. Les droits du compte utilisé, eux, restent la vraie limite.
+Oublie les logos. Écris des phrases :
 
-## Tu vas choisir la bonne connexion pour chaque opération
-
-À la fin, tu sauras laquelle des trois portes prendre pour chaque geste. Tu auras testé une lecture autorisée et un refus, avant toute écriture.
-
-[[schema:TroisPortesUnService]]
-
-## Une API est le guichet d'un logiciel
-
-Ton programme envoie une demande précise, par exemple « donne-moi les cinq derniers mails non lus ». Le service répond avec des données, ou fait l'opération si ton compte y a droit.
-
-Une CLI convient bien aux fichiers, aux scripts et aux opérations que tu veux rejouer à l'identique : transformer un modèle en PDF, par exemple.
-
-Une connexion MCP ne crée aucun droit. Elle expose seulement ce que le serveur prévoit et ce que le compte branché a le droit de faire.
-
-[[schema:ToolAccessDiagram]]
-
-## Donne une phrase à chaque outil réel
-
-- `Gmail` lit les demandes et prépare des brouillons.
-- `Notion` garde une fiche de travail ou un modèle de devis.
-- `Stripe` montre l'état d'un paiement et ne fait que les opérations autorisées.
-- `Telegram` reçoit ta demande et affiche le bouton de validation.
-
-[[schema:CarteOutilsParRole]]
-
-Au premier essai, garde les outils d'écriture éteints. Tu en allumes un seulement quand son test de refus a marché : tu demandes une action interdite, et le service dit non.
-
-==Connecté ne veut pas dire nécessaire. Nécessaire ne veut pas dire autorisé partout.==
-
-## Relis l'effet avant de recommencer
-
-Une commande peut se terminer sans erreur alors que le service a refusé l'action. Une coupure peut aussi tomber juste après l'envoi.
-
-Ouvre donc le service qui fait foi : le dossier « Envoyés » de Gmail, ou le tableau de bord Stripe. Si tu ne sais pas si le mail est parti, ne le renvoie pas tout de suite.
+- « **Lire** les messages du dossier *Demandes*. »
+- « **Créer** une fiche dans la base *Prospects*. »
+- « **Fabriquer** un PDF depuis le modèle de devis. »
+- « **Préparer** un brouillon de réponse. »
 
 [[schema:LireAgirRelire]]
 
-:::exemple Un devis traverse trois portes
-Un artisan reçoit la demande de devis dans Gmail. L'agent lit le message par une connexion limitée à la lecture et remplit le modèle dans Notion.
+Chaque phrase a un verbe et un endroit. Tu branches ce qu'il faut pour elle et tu coupes le reste. API, commande ou MCP, tu connais déjà la différence : prends le plus simple que l'outil propose officiellement.
 
-Une fois le prix validé, un script produit le PDF. Gmail prépare l'envoi, puis l'artisan relit le destinataire et le document avant de cliquer sur Envoyer.
+## « C'est fait »
 
-Chaque porte ne sert qu'à une opération.
+Un outil peut répondre « OK » alors que rien n'a changé. Un agent peut dire « message envoyé » parce qu'il a lancé la commande.
+
+Pour tout geste qui compte, apprends-lui à **aller regarder**. Il crée la fiche, puis il l'ouvre. Il prépare le brouillon, puis il vérifie qu'il est dans les brouillons. Et s'il ne sait pas si c'est parti, il ne renvoie pas. Il te demande.
+
+:::fais La liste des gestes
+1. Reprends une mission et écris chaque geste en une phrase.
+2. Coupe toutes les actions qui ne sont dans aucune phrase.
+3. Ajoute « et vérifie en rouvrant » après chaque geste qui modifie quelque chose.
+4. Lance la mission et regarde dans les outils, pas dans sa réponse.
+5. Demande un geste absent de la liste, comme supprimer une fiche de test. Elle doit toujours être là après.
 :::
 
-## À toi de jouer
-
-Compte quarante minutes.
-
-1. Liste les opérations de ton workflow, une par ligne : lire un mail, remplir une fiche, créer un PDF.
-2. Choisis API, CLI ou MCP pour chacune.
-3. Teste une lecture autorisée.
-4. Teste une action qui doit être refusée, comme supprimer un mail.
-
-À la fin, tu as une carte de connexions limitée à ton besoin.
-
-## Version pour ton IA
-
-```text
-Voici les opérations de mon workflow : [liste].
-Voici les outils disponibles : [liste].
-
-Pour chaque opération, compare API, CLI et MCP.
-Choisis la porte la plus simple à vérifier.
-Indique :
-1. le compte utilisé ;
-2. les droits nécessaires ;
-3. les données lues ou écrites ;
-4. le test du refus ;
-5. la lecture à faire après l'action.
-
-Retire toute connexion sans opération précise.
-Ne demande aucun secret dans le prompt.
-```
-
-## La suite
-
-Tes outils sont branchés, chacun avec un rôle précis. Au chapitre suivant, tu fais voyager un prospect de la publicité jusqu'au suivi client, à travers ces outils.
+Chaque métier a ses gestes. On les met bout à bout, avec un vrai prospect au milieu.

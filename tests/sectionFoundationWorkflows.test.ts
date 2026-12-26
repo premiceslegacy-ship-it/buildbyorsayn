@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { ANGLE_MORT, SECTIONS } from "../app/beginner/sections.data";
+import { ANGLE_MORT, SECTIONS, SOCLE_COUNT } from "../app/beginner/sections.data";
 import {
   allFoundationIntroductions,
   allFoundationMarkdown,
@@ -15,6 +15,11 @@ const read = (relativePath: string) => readFileSync(new URL(`../${relativePath}`
 test("les Fondations suivent l'ordre validé sans changer les identifiants", () => {
   assert.deepEqual(SECTIONS.map((section) => section.id), [
     "mindset",
+    "role",
+    "vision",
+    "bruit",
+    "methode-ia",
+    "masse",
     "psychologie",
     "vente",
     "copywriting",
@@ -25,15 +30,15 @@ test("les Fondations suivent l'ordre validé sans changer les identifiants", () 
     "site-web",
     "url",
   ]);
-  assert.equal(ANGLE_MORT.num, "12");
-  assert.deepEqual(SECTIONS.map((section) => section.num), ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]);
+  assert.equal(SECTIONS[SOCLE_COUNT].id, "penser");
+  assert.deepEqual([...SECTIONS, ANGLE_MORT].map((section) => Number(section.num)), [...SECTIONS, ANGLE_MORT].map((_, index) => index + 1));
   assert.equal(ANGLE_MORT.id, "angle-mort");
 });
 
 test("les fichiers Markdown publics excluent les notes internes et le titre déjà rendu", () => {
   const chapters = allFoundationMarkdown();
   const introductions = allFoundationIntroductions();
-  assert.equal(chapters.length, 11);
+  assert.equal(chapters.length, SECTIONS.length + 1);
   assert.equal(introductions.length, 2);
 
   for (const { id, content } of [...chapters, ...introductions]) {
@@ -42,6 +47,7 @@ test("les fichiers Markdown publics excluent les notes internes et le titre déj
     assert.doesNotMatch(content, /^## Inventaire des idées/m, `${id}: inventaire interne exposé`);
     assert.doesNotMatch(content, /^## Spécifications? (?:des |du )?(?:schémas|maquettes)/m, `${id}: spécification interne exposée`);
     assert.doesNotMatch(content, /[\u2013\u2014]/, `${id}: tiret interdit`);
+    assert.doesNotMatch(content, /^(?:~~~|```)text/m, `${id}: prompt à recopier`);
   }
 
   assert.match(foundationMarkdown("copywriting"), /:::avant-apres/);
@@ -66,13 +72,13 @@ test("le lecteur commun reçoit le Markdown après la garde d'accès", () => {
 
 test("la recherche et le corpus utilisent le nouveau texte sans l'exposer au palier gratuit", async () => {
   const beginnerCatalog = buildSearchCatalog("beginner");
-  assert.ok(searchCatalog(beginnerCatalog, "sac préparé dans le noir").some((item) => item.id === "chapter-copywriting"));
-  assert.deepEqual(searchCatalog(buildSearchCatalog("free"), "sac préparé dans le noir"), []);
+  assert.ok(searchCatalog(beginnerCatalog, "médecin où tu as mal").some((item) => item.id === "chapter-vente"));
+  assert.deepEqual(searchCatalog(buildSearchCatalog("free"), "médecin où tu as mal"), []);
 
   const documents = await collectFondationsDocuments();
-  assert.equal(documents.length, 13);
+  assert.equal(documents.length, SECTIONS.length + 3);
   assert.ok(documents.every((document) => document.source === "fondations" && document.tier === "beginner"));
-  assert.match(documents.find((document) => document.sourceId === "vente")?.content ?? "", /Le premier objectif d'une vente est de comprendre si tu dois vendre/);
+  assert.match(documents.find((document) => document.sourceId === "vente")?.content ?? "", /Pense à ton médecin/);
 });
 
 test("les actifs publics n'exposent pas de connexion interne ni de preuve sociale non étayée", () => {

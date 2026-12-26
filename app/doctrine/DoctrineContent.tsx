@@ -7,7 +7,6 @@ import {
   splitDoctrineAnnex,
   type DoctrineFile,
 } from "./markdown";
-import { DoctrineCopyButton } from "./DoctrineCopyButton";
 import "./doctrine.css";
 
 const PARTS = [
@@ -102,7 +101,6 @@ export function DoctrineContent({ files, selectedIndex }: { files: readonly Doct
     <section aria-label={chapterTitle(selected)} className="doctrine-chapter" tabIndex={-1}>
       <div className="doctrine-chapter-bar">
         <p>Partie {selectedPartIndex + 1} sur {PARTS.length}, chapitre {selectedIndex + 1} sur {files.length}</p>
-        <DoctrineCopyButton content={`# ${chapterTitle(selected)}\n\n${chapter.content.trim()}`} />
       </div>
       <h1>{chapterTitle(selected)}</h1>
       <div className="doctrine-markdown"><ReaderProse section={{ content: chapter.content }} /></div>

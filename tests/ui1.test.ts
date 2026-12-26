@@ -5,11 +5,13 @@ import test from "node:test";
 import { APP_SPRINGS, spring } from "../lib/ui/motion";
 import { APP_SOUNDS, SOUND_STORAGE_KEY } from "../lib/ui/sound";
 import { completedBlocCount, programmeForTier } from "../lib/programme";
+import { buildParcours, firstParcoursChapter } from "../lib/parcours";
+import { blocIdFromDisplayNumber } from "../lib/blocCatalog";
 import { buildSearchCatalog, searchCatalog } from "../lib/search/catalog";
 import { groupVideosByMonth } from "../lib/nouveautes/videos";
 import { buildContinueRail } from "../lib/dashboard/today";
 import { TOOL_LOGOS, toolLogoSrc } from "../lib/tools/registry";
-import { navItemsFor } from "../components/NavBar";
+import { navItemsFor } from "../components/da/MemberTabbar";
 
 test("le programme projette les accès réels pour chaque palier", () => {
   const byTier = Object.fromEntries(["free", "preview", "beginner", "full"].map((tier) => [tier, programmeForTier(tier)]));
@@ -24,6 +26,14 @@ test("le programme projette les accès réels pour chaque palier", () => {
   assert.ok(byTier.full.flatMap((section) => section.cards).every((card) => !card.locked));
   assert.equal(completedBlocCount(["b1-s0", "b1-s1", "b1-s2", "b1-s3", "b1-s4b", "b1-s4"]), 1);
   assert.equal(completedBlocCount(["b1-s0", "b1-s1"]), 0);
+});
+
+test("la reprise saute les chapitres terminés sans ouvrir les étapes payantes", () => {
+  const progress = { "fondations-1": 100, "fondations-2": 100, "bloc-1": 17 };
+  const stages = buildParcours("beginner", progress, undefined, new Set(["b1-s0"]));
+  assert.equal(firstParcoursChapter(stages)?.chapter.id, "b1-s1");
+  assert.ok(stages.slice(2).every(stage => stage.state === "locked" && stage.href === "/checkout"));
+  assert.equal(buildParcours("full", { hermes: 100 }).find(stage => stage.id === "deleguer")?.state, "done");
 });
 
 test("la section Fondations est à part, en tête, ouverte à tous les membres (débutant comme avancé)", () => {
@@ -43,7 +53,7 @@ test("la recherche ne renvoie que les vidéos, chapitres et skills du catalogue 
   assert.ok(catalog.length > 0);
   assert.deepEqual([...new Set(catalog.map((item) => item.kind))].sort(), ["Chapitre", "Skill", "Vidéo"]);
   assert.equal(catalog.some((item) => /EXEMPLE|fichier/i.test(item.title)), false);
-  assert.ok(searchCatalog(catalog, "stack").some((item) => item.href === "/blocs/2"));
+  assert.ok(searchCatalog(catalog, "outils projet").some((item) => item.href === "/blocs/2"));
   assert.ok(searchCatalog(catalog, "oracle").some((item) => item.kind === "Skill"));
   assert.equal(buildSearchCatalog("free").some((item) => item.id === "video-hermes"), false);
 });
@@ -97,7 +107,7 @@ test("Aujourd'hui reprend les chapitres en cours, texte et vidéo, puis la suite
   assert.equal(full[0].progress, 0.42);
   assert.equal(full[1].href, "/blocs/1/lire?chapter=b1-s2");
   assert.equal(full[2].href, "/blocs/5?video=3");
-  assert.equal(full[2].heroNumber, "3");
+  assert.equal(blocIdFromDisplayNumber(Number(full[2].heroNumber)), videos[0].blocId);
   assert.equal(full[2].progress, 0.07);
   assert.deepEqual(buildContinueRail(rows, "beginner", none, new Map(), videos).map((item) => item.id), ["reprendre:fondations:vente", "suivre:bloc:b1-s2", "reprendre:bloc:video-5-s3"]);
   assert.deepEqual(buildContinueRail(rows, "free", none, new Map(), videos), []);
@@ -106,10 +116,8 @@ test("Aujourd'hui reprend les chapitres en cours, texte et vidéo, puis la suite
 });
 
 test("navigation et pages exposent les liens, accès et états attendus sans ancien libellé", async () => {
-  const [nav, dashboard, programme, nouveautes, searchRoute] = await Promise.all([
+  const [nav, nouveautes, searchRoute] = await Promise.all([
     Promise.all([readFile("components/NavBar.tsx", "utf8"), readFile("components/da/MemberTabbar.tsx", "utf8")]).then((files) => files.join("\n")),
-    readFile("app/dashboard/page.tsx", "utf8"),
-    readFile("app/programme/page.tsx", "utf8"),
     readFile("components/da/NouveautesView.tsx", "utf8"),
     readFile("app/api/search/route.ts", "utf8"),
   ]);
@@ -119,8 +127,6 @@ test("navigation et pages exposent les liens, accès et états attendus sans anc
   assert.match(nav, /formatNouveautesBadge/);
   assert.equal(nav.match(/data-testid="nouveautes-badge"/g)?.length, 2);
   assert.doesNotMatch(nav, /unseenCount > 99/);
-  assert.match(dashboard, /lead \?/);
-  assert.match(programme, /programmeForTier/);
   assert.match(nouveautes, /feed\.status === "error"/);
   assert.match(nouveautes, /groups\.length === 0/);
   assert.match(searchRoute, /supabase\.auth\.getUser\(\)/);

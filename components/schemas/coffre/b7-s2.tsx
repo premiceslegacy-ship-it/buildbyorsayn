@@ -22,28 +22,7 @@ export function VoirLeTravailReelDiagram() {
   />;
 }
 
-export function DemandeVersTableurDiagram() {
-  return <Chat
-    title="Toutes les demandes, mêmes champs"
-    description="Exemple : une demande WhatsApp passe par un formulaire commun avant d'arriver dans le tableur."
-    legend="Le client garde son canal ; ce sont les champs qui deviennent communs."
-    ariaLabel="Un client écrit sur WhatsApp pour une fuite sous l'évier. L'entreprise lui envoie un formulaire qui demande l'adresse, une photo et ses disponibilités. Ensuite, une ligne complète arrive dans le tableur sans recopie, et le patron décide seul de l'urgence."
-    accent={EM}
-    platform="WhatsApp"
-    contact="Un client"
-    messages={[
-      { from: "person", text: "Bonjour, j'ai une fuite sous l'évier. Vous passez quand ?", time: "09:12" },
-      { from: "agent", text: "Bonjour ! Remplissez ce court formulaire : adresse, photo et disponibilités.", time: "09:14" },
-      { from: "person", text: "C'est fait, la photo est dedans.", time: "09:21" },
-    ]}
-    backstageTitle="Ensuite, sans recopie"
-    actions={[
-      { label: "Le formulaire réunit adresse, photo et dispo" },
-      { label: "Une ligne complète arrive dans le tableur" },
-      { label: "Le patron décide seul de l'urgence", humanValidation: true },
-    ]}
-  />;
-}
+
 
 export function MesureAvantApresDiagram() {
   return <BigNumber
@@ -60,57 +39,28 @@ export function MesureAvantApresDiagram() {
 
 export function EchelleDesReponsesDiagram() {
   return <Ladder
-    title="La plus petite réponse qui suffit"
-    description="Six réponses possibles à un problème, de la règle simple au workflow adaptatif."
+    title="La réponse la plus simple"
+    description="Cinq options vont de la règle claire à l'agent qui s'adapte."
     legend="Monte d'une marche seulement si la précédente ne suffit pas."
-    ariaLabel="Une échelle de six réponses, de la plus simple à la plus complexe. Règle, une consigne claire, marche mise en avant. Mieux utiliser l'outil actuel. Connecter deux outils. Automatiser un enchaînement fixe. Assister avec un brouillon à valider. Adapter avec un workflow qui s'ajuste."
+    ariaLabel="Cinq réponses, de la plus simple à la plus complexe : écrire une règle, activer une option de l'outil, relier deux outils avec un script, demander un brouillon à une IA et le valider, puis adapter le travail avec un agent. La règle est mise en avant."
     accent={EM}
     accentIndex={0}
     lowLabel="Plus simple"
     highLabel="Plus complexe"
     rungs={[
-      { label: "Règle", detail: "Une consigne claire" },
-      { label: "Mieux utiliser", detail: "L'outil actuel, bien réglé" },
-      { label: "Connecter", detail: "Deux outils reliés" },
-      { label: "Automatiser", detail: "Un enchaînement fixe" },
-      { label: "Assister", detail: "Un brouillon à valider" },
-      { label: "Adapter", detail: "Un workflow qui s'ajuste" },
+      { label: "Règle", detail: "Écrire une consigne claire" },
+      { label: "Option", detail: "Activer l'outil actuel" },
+      { label: "Script", detail: "Relier deux outils" },
+      { label: "Brouillon", detail: "L'IA prépare, tu valides" },
+      { label: "Agent", detail: "Les étapes changent" },
     ]}
   />;
 }
 
-export function PiloteSansEffetExterneDiagram() {
-  return <FileCard
-    title="Un pilote sans effet dehors"
-    description="Exemple : un pilote de relances tourne sur des cas préparés, avec les envois bloqués."
-    legend="Ouvre ensuite un seul geste à la fois, quand le résultat tient."
-    ariaLabel="Le fichier d'un pilote de relances de paiement. Les données sont des cas préparés, sans vrai client. L'envoi d'e-mails et l'écriture dans le logiciel sont bloqués. Trois cas montrent une relance proposée, un litige écarté et un paiement déjà reçu. Une personne relit chaque résultat."
-    accent={EM}
-    filename="pilote-relances.md"
-    lines={[
-      { text: "# Pilote : relances de paiement", tone: "heading" },
-      { text: "Données : cas préparés, aucun vrai client" },
-      { text: "Envoi d'e-mails : bloqué" },
-      { text: "Écriture dans le logiciel : bloquée" },
-      { text: "" },
-      { text: "Cas A : relance proposée, à relire" },
-      { text: "Cas B : litige repéré, pas de relance" },
-      { text: "Cas C : déjà payé, pas de relance" },
-      { text: "Chaque résultat est relu par une personne" },
-    ]}
-    annotations={[
-      { line: 2, label: "Des cas préparés, pas de vrais clients" },
-      { line: 3, label: "Rien ne part dehors" },
-      { line: 7, label: "Le litige reste hors des relances" },
-      { line: 9, label: "Une personne regarde tout" },
-    ]}
-  />;
-}
+
 
 export const b7_s2_VISUALS = [
   { name: "VoirLeTravailReel", kind: "schema", chapter: "b7-s2", component: VoirLeTravailReelDiagram },
-  { name: "DemandeVersTableur", kind: "schema", chapter: "b7-s2", component: DemandeVersTableurDiagram },
   { name: "MesureAvantApres", kind: "schema", chapter: "b7-s2", component: MesureAvantApresDiagram },
   { name: "EchelleDesReponses", kind: "schema", chapter: "b7-s2", component: EchelleDesReponsesDiagram },
-  { name: "PiloteSansEffetExterne", kind: "maquette", chapter: "b7-s2", component: PiloteSansEffetExterneDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

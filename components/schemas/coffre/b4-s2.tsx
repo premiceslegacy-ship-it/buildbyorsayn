@@ -3,21 +3,7 @@ import type { HandcraftedVisual } from "./types";
 
 const EM = "#22d96e";
 
-export function SkillsEnDossiersParentsDiagram() {
-  return <Fork
-    title="Le dossier design oriente"
-    description="Un dossier parent envoie vers le bon skill proche, sans recopier leurs instructions."
-    legend="Comme un standard téléphonique : il passe l'appel au bon service, sans faire son travail."
-    ariaLabel="Une demande de design arrive dans le dossier parent Design. Pour une marque à créer, il oriente vers le skill identité. Pour un écran à dessiner, vers le skill interface. Pour un rendu à relire, vers le skill revue visuelle."
-    accent={EM}
-    situation="Une demande de design arrive"
-    outcomes={[
-      { label: "Identité", condition: "Une marque à créer" },
-      { label: "Interface", condition: "Un écran à dessiner" },
-      { label: "Revue visuelle", condition: "Un rendu à relire" },
-    ]}
-  />;
-}
+
 
 export function ChaineSkillsProduitDiagram() {
   return <Workflow
@@ -38,32 +24,7 @@ export function ChaineSkillsProduitDiagram() {
   />;
 }
 
-export function PassationAnnoteeMockup() {
-  return <FileCard
-    title="Une passation qui répond d'avance"
-    description="Exemple : le cadrage passe le brief au design avec tout ce qu'il faut pour continuer."
-    legend="Le destinataire reçoit de quoi continuer sans inventer, pas le projet entier."
-    ariaLabel="Un fichier de passation du cadrage vers le design. Il nomme le livrable BRIEF.md, sa version 3 qui remplace la 2, la décision d'une seule offre en page d'accueil, le prix qui reste à confirmer, le contrôle déjà fait et la personne destinataire."
-    accent={EM}
-    filename="PASSATION.md"
-    lines={[
-      { text: "# Du cadrage vers le design", tone: "heading" },
-      { text: "Livrable : BRIEF.md" },
-      { text: "Version : v3, remplace la v2" },
-      { text: "Décidé : une seule offre en accueil" },
-      { text: "À confirmer : le prix affiché" },
-      { text: "Contrôle fait : brief relu et validé" },
-      { text: "Pour : la personne qui dessine" },
-    ]}
-    annotations={[
-      { line: 2, label: "Quel fichier ouvrir" },
-      { line: 3, label: "Quelle version lire" },
-      { line: 5, label: "Ce qui reste ouvert" },
-      { line: 6, label: "Ce qui est déjà vérifié" },
-      { line: 7, label: "Pour qui" },
-    ]}
-  />;
-}
+
 
 export function UneSourceOuCinqCopiesDiagram() {
   return <Compare
@@ -82,29 +43,9 @@ export function UneSourceOuCinqCopiesDiagram() {
   />;
 }
 
-export function CabinetComptableDeBoutEnBoutDiagram() {
-  return <Steps
-    title="Toute la chaîne d'un cabinet comptable"
-    description="Exemple : la chaîne complète d'un logiciel qui prépare les rendez-vous d'un cabinet."
-    legend="Chaque étape reprend la décision d'avant au lieu de la réinventer."
-    ariaLabel="Six étapes pour un cabinet comptable qui veut préparer ses rendez-vous. La recherche décrit les questions fréquentes. Le cadrage choisit le premier usage. Le design dessine le parcours. La construction relie les dossiers. La qualité vérifie les comptes et les refus. La prise en main reprend seulement les fonctions livrées."
-    accent={EM}
-    accentIndex={5}
-    items={[
-      { label: "Recherche", detail: "Les questions fréquentes" },
-      { label: "Cadrage", detail: "Le premier usage choisi" },
-      { label: "Design", detail: "Le parcours dessiné" },
-      { label: "Construction", detail: "Les dossiers reliés" },
-      { label: "Qualité", detail: "Comptes et refus vérifiés" },
-      { label: "Prise en main", detail: "Seulement ce qui est livré" },
-    ]}
-  />;
-}
+
 
 export const b4_s2_VISUALS = [
-  { name: "SkillsEnDossiersParents", kind: "schema", chapter: "b4-s2", component: SkillsEnDossiersParentsDiagram },
   { name: "ChaineSkillsProduit", kind: "schema", chapter: "b4-s2", component: ChaineSkillsProduitDiagram },
-  { name: "PassationAnnotee", kind: "maquette", chapter: "b4-s2", component: PassationAnnoteeMockup },
   { name: "UneSourceOuCinqCopies", kind: "schema", chapter: "b4-s2", component: UneSourceOuCinqCopiesDiagram },
-  { name: "CabinetComptableDeBoutEnBout", kind: "schema", chapter: "b4-s2", component: CabinetComptableDeBoutEnBoutDiagram },
 ] as const satisfies readonly HandcraftedVisual[];

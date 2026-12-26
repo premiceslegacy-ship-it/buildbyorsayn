@@ -5,19 +5,16 @@ const EM = "#22d96e";
 
 export function UnOutilUnRoleDiagram() {
   return <ToolMap
-    title="Un outil, un rôle"
-    description="Six rôles autour de ton projet, et un seul outil principal pour tenir chacun d'eux."
+    title="Un outil par besoin"
+    description="Six rôles se rangent en trois gestes, avec un outil principal pour chaque rôle."
     legend="Si tu ne sais pas dire pourquoi un logo est là, il sort de la carte."
-    ariaLabel="Une carte de six rôles avec un outil chacun. Chercher avec NotebookLM, Penser avec Claude, Dessiner avec Figma, Construire avec Claude Code, Données avec Supabase, Livrer avec Vercel, mis en avant."
+    ariaLabel="Trois groupes : chercher et penser avec NotebookLM et Claude ; dessiner et construire avec Figma et Claude Code ; gérer les données et livrer avec Supabase et Vercel. La livraison est mise en avant."
     accent={EM}
-    accentGroup={5}
+    accentGroup={2}
     groups={[
-      { role: "Chercher", tools: [{ name: "NotebookLM", description: "Lire tes sources" }] },
-      { role: "Penser", tools: [{ name: "Claude", description: "Clarifier le projet" }] },
-      { role: "Dessiner", tools: [{ name: "Figma", description: "Poser les écrans" }] },
-      { role: "Construire", tools: [{ name: "Claude Code", description: "Écrire le code" }] },
-      { role: "Données", tools: [{ name: "Supabase", description: "Garder les données" }] },
-      { role: "Livrer", tools: [{ name: "Vercel", description: "Mettre en ligne" }] },
+      { role: "Chercher + penser", tools: [{ name: "NotebookLM", description: "Lire tes sources" }, { name: "Claude", description: "Clarifier le projet" }] },
+      { role: "Dessiner + construire", tools: [{ name: "Figma", description: "Poser les écrans" }, { name: "Claude Code", description: "Construire l'outil" }] },
+      { role: "Données + livrer", tools: [{ name: "Supabase", description: "Garder les données" }, { name: "Vercel", description: "Mettre en ligne" }] },
     ]}
   />;
 }

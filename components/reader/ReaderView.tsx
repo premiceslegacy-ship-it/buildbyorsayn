@@ -1,12 +1,14 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Copy, List, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, KeyRound, List, RotateCcw, X } from "lucide-react";
+import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { useAuth } from "@/components/AuthProvider";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { useTextPosition } from "@/hooks/useTextPosition";
 import { textPositionKey, type TextScope } from "@/lib/lessons/textPosition";
@@ -30,6 +32,7 @@ import {
   resolveReaderMode,
   serializeReaderMarkdown,
   type ReaderMode,
+  readerOpeningDetails,
 } from "./readerModel";
 import styles from "./reader.module.css";
 
@@ -77,6 +80,8 @@ type ReaderViewProps = {
   videoIntroductionMarkdown?: string;
   /** Remembers the reading position of each chapter in text mode, for Aujourd'hui and the next visit. */
   readingScope?: TextScope;
+  tier?: string | null;
+  userId?: string;
 };
 
 type ReaderSize = "small" | "normal" | "large";
@@ -182,8 +187,12 @@ export function ReaderView({
   thumbnailSrc,
   videoIntroductionMarkdown,
   readingScope,
+  tier,
+  userId,
 }: ReaderViewProps) {
   const router = useRouter();
+  const { user } = useAuth();
+  const readerUserId = userId ?? user?.id ?? null;
   const reduceMotion = useReducedMotion();
   const initialIndex = resolveChapterIndex(sections.map((section) => section.id), initialChapter);
   const hasVideoMode = !textOnly && (showUpcomingVideo || sections.some((section) => Boolean(section.lesson || section.video)));
@@ -200,6 +209,7 @@ export function ReaderView({
   const copyButton = useRef<HTMLButtonElement>(null);
   const current = sections[selected];
   const currentMarkdown = current ? chapterMarkdown(current) : null;
+  const openingDetails = readerOpeningDetails(currentMarkdown ?? "");
   const completedCount = sections.filter((section) => completedIds.includes(section.id)).length;
   const allDeliveredComplete = sections.length > 0 && completedCount === sections.length;
   const hasLockedChapters = sections.length < totalSections;
@@ -207,15 +217,6 @@ export function ReaderView({
   const totalDuration = sections.reduce((sum, section) => sum + (section.lesson?.durationSeconds ?? 0), 0);
   const readingKey = readingScope && mode === "texte" && current ? textPositionKey(readingScope, current.id) : null;
   useTextPosition(readingKey);
-
-  const markdown = useMemo(() => {
-    if (copyMarkdown) return copyMarkdown;
-    const markdownSections = sections.flatMap((section) => {
-      const content = chapterMarkdown(section);
-      return content ? [{ title: section.title, content }] : [];
-    });
-    return markdownSections.length > 0 ? serializeReaderMarkdown(title, markdownSections) : null;
-  }, [copyMarkdown, sections, title]);
 
   // L'adresse n'est relue qu'à l'ouverture d'une liste de chapitres (montage ou autre bloc). Après cela, l'état du lecteur fait foi :
   // Next réconcilie l'URL de façon asynchrone après un replaceState, relire l'adresse à chaque rendu renvoyait au chapitre d'origine.
@@ -337,7 +338,9 @@ export function ReaderView({
 
   const copyAll = async () => {
     const fallback = article.current?.innerText.trim() ?? "";
-    const text = markdown ?? `# ${title}\n\n${fallback}`;
+    const text = copyMarkdown ?? (currentMarkdown
+      ? serializeReaderMarkdown(title, [{ title: current.title, content: currentMarkdown }])
+      : `# ${current.title}\n\n${fallback}`);
     try {
       await navigator.clipboard.writeText(text);
       setCopyState("done");
@@ -367,9 +370,10 @@ export function ReaderView({
         </div>
         {hasVideoMode ? <ModeSwitch mode={mode} onChange={setReaderMode} /> : null}
         <div className={styles.toolbarSide}>
+          {readerUserId ? <AssistantLauncher tier={tier ?? null} userId={readerUserId} chapter={{ id: current.id, title: current.title, href: current.href }} /> : null}
           {mode === "texte" ? <>
             <button className={styles.iconButton} type="button" aria-label="Changer la taille du texte" onClick={cycleSize}><span aria-hidden="true">Aa</span></button>
-            <button ref={copyButton} className={styles.toolButton} type="button" data-sfx="none" onClick={() => void copyAll()}><Copy aria-hidden="true" /><span>{copyState === "done" ? "Copié" : copyState === "error" ? "Réessayer" : "Envoyer à mon IA"}</span></button>
+            <button ref={copyButton} className={styles.toolButton} type="button" data-sfx="none" aria-label="Copier le chapitre" onClick={() => void copyAll()}><Copy aria-hidden="true" /><span>{copyState === "done" ? "Copié" : copyState === "error" ? "Réessayer" : "Copier le chapitre"}</span></button>
             <button className={`${styles.iconButton} ${styles.mobileOutlineButton}`} type="button" aria-label={outlineOpen ? "Fermer le sommaire" : "Ouvrir le sommaire"} aria-expanded={outlineOpen} aria-controls="reader-outline" data-sfx="none" onClick={toggleOutline}><List aria-hidden="true" /></button>
           </> : showChapterNavigation ? <>
             {sections[selected - 1]?.href
@@ -401,7 +405,7 @@ export function ReaderView({
           <h1>{title.replace(/^Bloc \d+\s*:\s*/, "")}</h1>
           <p className={styles.videoMeta}>{toolbarTitle}{totalDuration > 0 ? `, ${formatLessonDuration(totalDuration)}` : ""} en {sections.length} chapitre{sections.length > 1 ? "s" : ""}</p>
           {current.summary ? <p className={styles.videoSummary}>{current.summary}</p> : null}
-          {videoIntroductionMarkdown ? <div className={`${styles.prose} ${styles.videoIntroduction}`}><ReaderProse section={{ content: videoIntroductionMarkdown }} /></div> : null}
+          {videoIntroductionMarkdown ? <div className={`${styles.prose} ${styles.videoIntroduction}`}><ReaderProse section={{ content: videoIntroductionMarkdown, userId: readerUserId ?? undefined, chapterId: current.id, tier }} /></div> : null}
         </header>
         {current.lesson ? <div className={styles.lessonMeta}><LessonMeta lesson={current.lesson} /></div> : null}
         <div className={styles.chapterHeading}><h2>Chapitres</h2><span>{sections.length} chapitre{sections.length > 1 ? "s" : ""}</span></div>
@@ -421,10 +425,19 @@ export function ReaderView({
             </motion.aside>
           </> : null}
         </AnimatePresence>
-        <motion.article key={current.id} ref={article} className={styles.article} data-size={size} data-focus-ring="none" data-reading-key={readingKey ?? undefined} tabIndex={-1} aria-label={`Lecture de ${current.title}`} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 }}>
-          <header className={`${styles.articleHeader} ${current.hideArticleHeader ? styles.articleHeaderLabelOnly : ""}`}><span>Chapitre {selected + 1}</span>{!current.hideArticleHeader ? <><h1>{current.title}</h1>{current.summary ? <p>{current.summary}</p> : null}</> : null}</header>
+        <motion.article key={current.id} ref={article} className={styles.article} data-size={size} data-chapter-complete={completedIds.includes(current.id) ? "true" : undefined} data-focus-ring="none" data-reading-key={readingKey ?? undefined} tabIndex={-1} aria-label={`Lecture de ${current.title}`} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 }}>
+          <header className={`${styles.articleHeader} ${current.hideArticleHeader ? styles.articleHeaderLabelOnly : ""}`}>
+            <span className={styles.articleOpeningMeta}>Chapitre {selected + 1}{!openingDetails.resultat && openingDetails.duree ? <span className={styles.articleDuration}>{openingDetails.duree}</span> : null}</span>
+            {!current.hideArticleHeader ? <>
+              <h1>{current.title}</h1>
+              {openingDetails.resultat ? <div className={styles.articleOutcome}>
+                <i aria-hidden="true"><KeyRound size={25} /></i>
+                <div><p>{openingDetails.resultat}</p>{openingDetails.duree ? <span className={styles.articleDuration}>{openingDetails.duree}</span> : null}</div>
+              </div> : current.summary ? <p>{current.summary}</p> : null}
+            </> : null}
+          </header>
           <div className={styles.prose}>
-            {currentMarkdown ? <ReaderProse section={{ content: currentMarkdown, skillFiles: current.skillFiles }} allowedLocalPaths={markdownLocalPaths} localBaseHref={markdownBaseHref} /> : current.content}
+            {currentMarkdown ? <ReaderProse section={{ content: currentMarkdown, skillFiles: current.skillFiles, userId: readerUserId ?? undefined, chapterId: current.id, tier }} allowedLocalPaths={markdownLocalPaths} localBaseHref={markdownBaseHref} /> : current.content}
             {current.diagram ? <div className={styles.diagramSlot}>{current.diagram}</div> : null}
             {current.afterContent}
           </div>
@@ -433,11 +446,11 @@ export function ReaderView({
             {nextChapter ? nextChapter.href
               ? <Link className={styles.nextCard} href={withMode(nextChapter.href, mode)}>
                 {thumbnailSrc ? <span className={styles.nextArtwork}><Image src={thumbnailSrc} alt="" fill sizes="(min-width: 735px) 240px, 100vw" /></span> : null}
-                <span className={styles.nextCopy}><small>Chapitre suivant</small><strong>{nextChapter.title}</strong><span>{chapterReadingTime(nextChapter)}</span><b>Lire</b></span>
+                <span className={styles.nextCopy}><small>Chapitre suivant</small><strong>{nextChapter.title}</strong><b>Continuer <ArrowRight size={17} aria-hidden="true" /></b></span>
               </Link>
               : <button className={styles.nextCard} type="button" data-sfx="none" onClick={() => chooseChapter(selected + 1)}>
                 {thumbnailSrc ? <span className={styles.nextArtwork}><Image src={thumbnailSrc} alt="" fill sizes="(min-width: 735px) 240px, 100vw" /></span> : null}
-                <span className={styles.nextCopy}><small>Chapitre suivant</small><strong>{nextChapter.title}</strong><span>{chapterReadingTime(nextChapter)}</span><b>Lire</b></span>
+                <span className={styles.nextCopy}><small>Chapitre suivant</small><strong>{nextChapter.title}</strong><b>Continuer <ArrowRight size={17} aria-hidden="true" /></b></span>
               </button> : null}
           </footer>
         </motion.article>

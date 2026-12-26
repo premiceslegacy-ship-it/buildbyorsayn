@@ -125,15 +125,12 @@
 .da .ui3-skill-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--noir); }
 .da .ui3-skill-image img { width: 100%; height: 100%; object-fit: cover; }
 .da .ui3-skill-badge { position: absolute; top: 12px; right: 12px; min-height: 28px; display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; background: rgba(5,8,6,.78); color: var(--t1); font: 600 12px/1.2 var(--font); box-shadow: inset 0 0 0 1px rgba(241,245,242,.24); }
-.da .ui3-skill-body { display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 12px; padding: 20px; }
+.da .ui3-skill-body { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; padding: 20px; }
 .da .ui3-skill-body h3 { font: 600 21px/1.2 var(--font-t); letter-spacing: -.02em; color: var(--encre); }
 .da .ui3-skill-body > p { font: 400 17px/1.4 var(--font); color: var(--t2); }
-.da .ui3-skill-label { font: 600 14px/1.2 var(--font); color: var(--menthe); }
 .da .ui3-prompt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 12px 12px 12px 14px; border-radius: var(--r-s); background: var(--nuit); }
 .da .ui3-prompt p { font: 400 14px/1.45 var(--font); color: var(--t1); overflow-wrap: anywhere; }
 .da .ui3-prompt button { min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(241,245,242,.12); font: 600 14px/1 var(--font); }
-.da .ui3-skill-adapt { font-size: 14px !important; }
-.da .ui3-skill-adapt strong { color: var(--t1); }
 .da .ui3-skill-action { align-self: end; display: grid; gap: 8px; }
 .da .ui3-skill-action .btn { width: 100%; }
 .da .ui3-skill-status { font: 500 14px/1.4 var(--font); color: var(--menthe); }

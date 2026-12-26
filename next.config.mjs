@@ -26,7 +26,8 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/api/mcp/showcase-asset": ["./private/brand-assets/build-mcp-connector-characters.webp"],
     "/api/mcp/logo": ["./public/mcp/build-logo.png", "./public/mcp/build-logo-192.png"],
-    "/api/search": ["./content/fondations/*.md"],
+    "/api/search": ["./content/**/*.md"],
+    "/api/assistant/chat": ["./content/**/*.md", "./app/protocole/content/*.md"],
     "/beginner/*": ["./content/fondations/*.md"],
   },
 

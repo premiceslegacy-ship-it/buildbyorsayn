@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SOCLE_COUNT } from "@/app/beginner/sections.data";
 import { ReaderView, type ReaderChapter } from "./ReaderView";
 import type { ReaderMode } from "./readerModel";
 
@@ -19,6 +20,8 @@ export function FoundationReader({
   markdown,
   introductionMarkdown,
   afterContent,
+  tier,
+  userId,
 }: {
   title: string;
   summary: string;
@@ -31,6 +34,8 @@ export function FoundationReader({
   markdown: string;
   introductionMarkdown?: string;
   afterContent?: ReactNode;
+  tier?: string | null;
+  userId?: string;
 }) {
   const currentIndex = chapters.findIndex((chapter) => chapter.id === currentId);
   const sections: ReaderChapter[] = chapters.map((chapter) => ({
@@ -53,8 +58,10 @@ export function FoundationReader({
     initialChapter={currentId}
     showUpcomingVideo
     videoIntroductionMarkdown={introductionMarkdown}
+    tier={tier}
+    userId={userId}
     syncAddress={false}
-    thumbnailSrc={currentIndex >= 0 && currentIndex < 5 ? "/da/mini/fondations-1.jpg" : "/da/mini/fondations-2.jpg"}
+    thumbnailSrc={currentIndex >= 0 && currentIndex < SOCLE_COUNT ? "/da/mini/fondations-1.jpg" : "/da/mini/fondations-2.jpg"}
     readingScope="fondations"
   />;
 }
