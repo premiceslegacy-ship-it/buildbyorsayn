@@ -24,12 +24,12 @@ export function Steps({ items, accentIndex, legend, ...frame }: StepsProps) {
     keys={accent ? [{ swatch: "accent", label: "En vert : l'étape sur laquelle ce passage insiste" }] : undefined}
   >
     <ol className={styles.track} data-count={items.length}>
-      {items.map((item, index) => <li className={index === accentIndex ? styles.isAccent : undefined} key={`${item.label}-${index}`}>
+      {items.map((item, index) => <li className={index === accentIndex ? styles.isAccent : undefined} key={`${item.label}-${index}`} style={{ "--order": index } as React.CSSProperties}>
         <span className={styles.trackDot}>{index + 1}</span>
         <div className={styles.trackCard}>
           <strong>{item.label}</strong>
           {item.detail ? <p>{item.detail}</p> : null}
-          {item.tools?.length ? <div className={styles.trackTools}>{item.tools.map((tool) => <ToolMark key={tool} name={tool} size={28} />)}</div> : null}
+          {item.tools?.length ? <div className={styles.trackTools}>{item.tools.map((tool) => <ToolMark key={tool} name={tool} size={40} />)}</div> : null}
         </div>
       </li>)}
     </ol>

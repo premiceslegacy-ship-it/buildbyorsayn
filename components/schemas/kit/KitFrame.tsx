@@ -44,6 +44,9 @@ export function KitFrame({ title, description, ariaLabel, accent = "#22d96e", ki
     initial={{ opacity: 1, y: 12, scale: .985 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: .15 }}
+    onViewportEnter={(entry) => {
+      if (!reduceMotion) entry?.target.setAttribute("data-arrived", "");
+    }}
     transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 158, damping: 25, mass: 1 }}
   >
     <div className={styles.canvas}>
